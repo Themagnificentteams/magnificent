@@ -37,7 +37,7 @@ header{position:sticky}
 #menu{position:absolute;top:100%;left:12px;background:var(--bg);color:var(--ink);border-radius:0 0 14px 14px;box-shadow:0 12px 30px #0005;min-width:240px;max-width:calc(100vw - 24px);padding:6px;z-index:6}
 #menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600}
 #menu a:hover{background:var(--card)}#menu a[aria-current]{background:var(--acc);color:#fff}
-@media(max-width:760px){#mbtn{display:inline-flex}nav{display:none}header .wrap{justify-content:space-between}.crest img{height:38px}}
+@media(max-width:760px){#mbtn{display:inline-flex;flex:0 1 auto;min-width:0;max-width:none}nav{display:none}header .wrap{flex-wrap:nowrap;gap:8px}body.editing header .wrap{flex-wrap:wrap}.crest{margin-right:auto}.crest img{height:34px}#login,#tog,#clubbtn{flex:none;padding:0 12px;font-size:15px}.ch h3{font-size:21px;white-space:nowrap}}
 #login{background:transparent;color:#fff;border:1px solid #ffffff60}
 #tog{background:#ffffff22;color:#fff;border:1px solid #ffffff60}
 body.editing #tog{background:var(--acc);border-color:#fff}
@@ -324,13 +324,13 @@ function team(t){
 const tcol=t=>isColor(S.teams[t]?.kleur)?S.teams[t].kleur:'#0b9a9e';
 function spelers(){
  const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!isTeam(p.team):p.team===fil));
- const mos=[...all.filter(p=>p.foto),...all.filter(p=>!p.foto)].slice(0,12);
+ const mos=all.filter(p=>p.foto).slice(0,12);
  const groups=[...POS,''].map(p=>[p,ps.filter(x=>p?x.positie===p:!POS.includes(x.positie))]).filter(g=>g[1].length);
  const chips=[['','Alle spelers'],...TEAMS.map(t=>[t,tname(t)]),...(all.some(p=>!isTeam(p.team))?[['none','Nog geen ploeg']]:[])];
  return `<section class="hero"><div class="wrap tg"><div><p class="kick">${esc(cname())}</p><h1>Onze spelers</h1>
  <p style="font-size:18px;max-width:52ch;margin:0">${esc(S.club.over||`Maak kennis met de ${all.length} spelers van ${cname()}.`)}</p>
  <div class="tcount">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}<span><b>${all.filter(p=>p.team===t).length}</b> ${esc(tname(t))}</span></a>`).join('')}</div>${note()}${msg()}</div>
- ${!all.some(p=>p.foto)?`<div class="duo">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}</a>`).join('')}</div>`:''}<div class="mos" ${all.some(p=>p.foto)?'':'hidden'}>${mos.length?mos.map(p=>`<div style="--tc:${tcol(p.team)}">${p.foto?`<img src="${esc(src(p.foto))}" alt="${esc(p.naam)}">`:`<span>${esc(p.nummer)}</span>`}</div>`).join(''):''}</div></div></section>
+ ${all.filter(p=>p.foto).length<4?`<div class="duo">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}</a>`).join('')}</div>`:''}<div class="mos" ${all.filter(p=>p.foto).length<4?'hidden':''}>${mos.length?mos.map(p=>`<div style="--tc:${tcol(p.team)}">${p.foto?`<img src="${esc(src(p.foto))}" alt="${esc(p.naam)}">`:`<span>${esc(p.nummer)}</span>`}</div>`).join(''):''}</div></div></section>
  <section class="s"><div class="wrap"><div class="top"><div class="chips">${chips.map(([v,l])=>`<button class="chip" data-fil="${v}" aria-pressed="${fil===v}">${esc(l)}</button>`).join('')}</div>
  <div class="btns"><button class="add" data-edit>${edit?'Klaar met bewerken':'Spelers bewerken'}</button><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  <p class="hint" style="margin:-8px 0 8px">${edit?'Tik op een speler om naam, foto, positie, ploeg en omschrijving aan te passen.':`${ps.length} spelers`}</p>
