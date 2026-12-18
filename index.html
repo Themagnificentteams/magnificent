@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Magnificent</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1712);--ink:light-dark(#14201a,#eef3ef);--mute:light-dark(#56665d,#9fb0a6);--line:light-dark(#dde5df,#24342b);--card:light-dark(#f2f6f3,#15211a);--pitch:light-dark(#1d6a3a,#134a28);--grass:#1d6a3a;--acc:#0b9a9e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.num{font-family:"Barlow Condensed",Impact,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,6vw,48px)}
+a{color:inherit}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{cursor:pointer;min-height:44px;border-radius:10px;border:0;padding:0 16px;font-weight:600}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.ed{display:none!important}body:not(.admin) #tog{display:none!important}body.editing .ed{display:inline-flex!important;align-items:center}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--pitch);color:#fff;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--acc)}
+header .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding-block:8px}
+.crest{display:flex;gap:4px;align-items:center;flex:none;text-decoration:none}.crest img{height:44px;width:auto;display:block}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;flex:none;white-space:nowrap}
+nav a:hover{background:#ffffff22}nav a[aria-current]{background:#fff;color:#14201a}
+header{position:sticky}
+#mbtn{display:none;align-items:center;gap:8px;background:#ffffff22;color:#fff;border:1px solid #ffffff60;padding:0 12px;max-width:60vw}
+#mbtn span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#menu{position:absolute;top:100%;left:12px;background:var(--bg);color:var(--ink);border-radius:0 0 14px 14px;box-shadow:0 12px 30px #0005;min-width:240px;max-width:calc(100vw - 24px);padding:6px;z-index:6}
+#menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600}
+#menu a:hover{background:var(--card)}#menu a[aria-current]{background:var(--acc);color:#fff}
+@media(max-width:760px){#mbtn{display:inline-flex}nav{display:none}header .wrap{justify-content:space-between}.crest img{height:38px}}
+#login{background:transparent;color:#fff;border:1px solid #ffffff60}
+#tog{background:#ffffff22;color:#fff;border:1px solid #ffffff60}
+body.editing #tog{background:var(--acc);border-color:#fff}
+</style>
+<header><div class="wrap">
+<button id="mbtn" aria-expanded="false" aria-controls="menu"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 5h16M2 10h16M2 15h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg><span id="mcur">Home</span><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+<a class="crest" href="#home" id="crest" aria-label="Home"></a>
+<nav id="nav"><a href="#home">Home</a><a href="#ploeg-1">The Magnificent 7</a><a href="#ploeg-2">The Magnificent 6.9</a></nav>
+<button id="clubbtn" class="ed" data-new="club" style="background:#fff;color:#14201a">Clubnaam en teksten</button><button id="tog" aria-pressed="false">✎ Bewerken</button><button id="login">Inloggen</button>
+</div><div id="menu" hidden></div></header>
+
+<style>
+.hero{background:var(--pitch);color:#fff;padding:28px 0 40px}
+.kick{opacity:.85;font-weight:600;margin:0 0 8px}
+.hero h1{font-size:clamp(36px,7vw,56px);margin-bottom:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.board{background:#0b2414;border-radius:16px;padding:18px;border:2px solid #ffffff30}
+.board h3{font-size:24px;margin-bottom:10px}
+.score{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;text-align:center}
+.score .t{font:700 clamp(17px,2.6vw,22px)/1.1 "Barlow Condensed",sans-serif}
+.score .n{font:800 clamp(48px,9vw,78px)/1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums}
+.meta{text-align:center;margin:10px 0 0;font-size:15px}
+.go{display:inline-block;margin-top:12px;font-weight:600}
+.badge{display:inline-block;padding:2px 10px;border-radius:99px;font-weight:700;font-size:14px}
+.W{background:#1fa055;color:#fff}.G{background:#e8b923;color:#1a1a1a}.V{background:var(--acc);color:#fff}
+.note{font-size:13px;opacity:.8;margin:12px 0 0}
+.tg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:28px;align-items:center}
+@media(max-width:760px){.tg{grid-template-columns:minmax(0,1fr)}}
+.next{margin-top:14px;background:#ffffff14;border-radius:12px;padding:14px 16px}
+.next b{font:700 22px "Barlow Condensed",sans-serif}
+.pw svg{width:100%;max-height:72vh;display:block}
+.cap{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:8px;font-size:15px}
+.wb{background:#fff;color:#14201a}
+section.s{padding:48px 0}
+section.alt{background:var(--card)}
+.top{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.add{background:var(--acc);color:#fff}
+.dark{background:var(--ink);color:var(--bg)}
+.pos{margin:26px 0 10px;font-size:22px;color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:12px}
+.pc{background:var(--card);border-radius:14px;padding:14px;display:flex;gap:14px;align-items:flex-start;border-top:4px solid var(--acc)}
+.av{width:72px;height:72px;border-radius:50%;flex:none;background:var(--acc);color:#fff;display:grid;place-items:center;font:800 28px "Barlow Condensed",sans-serif;overflow:hidden;position:relative}
+.av img{width:100%;height:100%;object-fit:cover;display:block}
+.pc h3{font-size:23px}.pc .nr{color:var(--acc);font:800 20px "Barlow Condensed",sans-serif}
+.pc p{margin:4px 0 0;color:var(--mute);font-size:15px}
+.sm{background:transparent;color:var(--ink);border:1px solid var(--line);min-height:36px;padding:0 12px;font-size:14px}
+.empty{color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:12px 0 18px}
+.stats div{background:var(--bg);border-radius:12px;padding:10px 4px;text-align:center}
+.stats .num{font-size:32px;display:block}.stats span{font-size:13px;color:var(--mute)}
+.ml{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ml li{background:var(--bg);border-radius:12px;padding:12px 14px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center}
+.ml .d{font-size:14px;color:var(--mute);width:6.5em}
+.ml .m{font-weight:600}.ml .c{font-size:13px;color:var(--mute);font-weight:400}
+.ml .r{font:800 24px "Barlow Condensed",sans-serif;text-align:right;white-space:nowrap}
+.ml .b{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.th{font-size:28px}
+.sub{font-size:22px;margin:28px 0 10px;color:var(--mute)}
+@media(max-width:520px){.stats .num{font-size:26px}.ml li{grid-template-columns:minmax(0,1fr) auto}.ml .d{grid-column:1/-1;width:auto}}
+.cols{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px}
+@media(max-width:760px){.cols{grid-template-columns:minmax(0,1fr)}}
+.post{border-bottom:1px solid var(--line);padding:18px 0}
+.post h3{font-size:26px}.post time{font-size:14px;color:var(--mute)}
+.post p{margin:8px 0 0;white-space:pre-line;max-width:70ch}
+.prac{background:var(--card);border-radius:16px;padding:20px;border-left:6px solid var(--acc);align-self:start;margin:0}
+.prac dt{font-weight:700;margin-top:14px}.prac dt:first-child{margin-top:0}
+.prac dd{margin:2px 0 0;white-space:pre-line;color:var(--mute)}
+.tcount{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.tcount a{background:#ffffff18;border-radius:12px;padding:10px 14px;text-decoration:none;font-weight:600}
+.tcount b{font:800 26px "Barlow Condensed",sans-serif;margin-right:4px}
+.mos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:center}.duo img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 24px #0007)}
+.mos div{aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--tc);display:grid;place-items:center;border:2px solid #ffffff40}
+.mos img{width:100%;height:100%;object-fit:cover}
+.mos span{font:800 clamp(28px,5vw,44px) "Barlow Condensed",sans-serif;color:#fff}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.sc{background:var(--card);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.sc .ph{aspect-ratio:4/5;background:var(--pitch);position:relative;display:grid;place-items:center}
+.sc .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sc .ph span{font:800 72px "Barlow Condensed",sans-serif;color:#ffffffc0}
+.sc .nb{position:absolute;left:12px;bottom:12px;background:var(--acc);color:#fff;font:800 24px/1 "Barlow Condensed",sans-serif;padding:6px 10px;border-radius:8px}
+.sc .bd{padding:14px 16px 16px}
+body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2px}
+.sc h3{font-size:26px}
+.sc p{margin:6px 0 0;font-size:15px;white-space:pre-line}
+.sc .ps{color:var(--mute);font-weight:600}
+.tt{color:var(--tc);filter:brightness(1.1)}
+.bh{display:flex;align-items:center;gap:10px}.bh img{height:40px}
+.th a{display:inline-flex;align-items:center;gap:10px;text-decoration:none}.th img{height:36px}
+.tt1{display:flex;align-items:center;gap:16px;margin-bottom:16px}.tt1 h1{margin:0}.tt1 img.big{height:clamp(84px,14vw,128px);flex:none;filter:drop-shadow(0 6px 14px #0006)}
+.tcount a{display:inline-flex;align-items:center;gap:10px}.tcount img{height:40px}
+.tt{display:inline-flex;align-items:center;gap:5px;vertical-align:middle}.tt img{height:20px}
+#menu a img{height:28px;margin-right:10px}
+.fl{display:flex;gap:10px;margin-bottom:10px}.fl img{height:48px}
+.cal{background:var(--bg);color:var(--ink);border-radius:16px;padding:14px;max-width:760px}
+.ch{display:flex;align-items:center;gap:8px;margin-bottom:10px}.ch h3{flex:1;font-size:26px}.ch .sm{margin:0;min-height:44px;min-width:44px;font-size:18px}
+.cg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cg>b{text-align:center;font-size:13px;color:var(--mute);padding:4px 0}
+.cd{background:var(--card);color:var(--ink);min-height:54px;padding:6px 2px;border-radius:10px;display:flex;flex-direction:column;align-items:center;gap:4px;font-weight:600}
+.cd i{display:flex;gap:3px}.cd em,.kl em{width:8px;height:8px;border-radius:50%;display:inline-block}
+.cd.tdy{outline:2px solid var(--acc)}.cd.sel{background:var(--ink);color:var(--bg)}
+.kl{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:12px 0 0}.kl span{display:inline-flex;align-items:center;gap:6px}
+.cl .ci{grid-template-columns:4em minmax(0,1fr);border-left:5px solid var(--kc)}
+.cl .ct{font:800 20px "Barlow Condensed",sans-serif}.cl .cu{font:800 18px "Barlow Condensed",sans-serif;margin-left:6px}
+.cl .ii{display:block;font-size:14px;color:var(--mute);white-space:pre-line;margin-top:4px}
+.cl .cdh{background:none;padding:10px 2px 0;display:block;font-weight:700;color:var(--mute)}
+.ag{color:var(--mute);font-weight:600;font-size:15px}
+@media(max-width:520px){.cl .ci{grid-template-columns:3.6em minmax(0,1fr)}.cd{min-height:46px}}
+footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
+</style>
+<main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
+<footer><div class="wrap" id="foot">The Magnificent</div></footer>
+
+<style>
+.ov{position:fixed;inset:0;background:#000a;display:none;place-items:center;z-index:20;padding:12px}
+.ov.open{display:grid}
+.panel{background:var(--bg);color:var(--ink);border-radius:16px;padding:20px;width:min(560px,100%);max-height:92vh;overflow:auto;display:grid;gap:12px}
+.panel h3{font-size:28px}
+.panel label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.panel label.ck{display:flex;align-items:center;gap:10px}
+.panel input:not([type=checkbox]),.panel select,.panel textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.panel input[type=checkbox]{width:22px;height:22px}
+.panel input[type=color]{padding:4px;height:48px}
+.panel textarea{min-height:90px;resize:vertical}
+.hint{font-size:14px;color:var(--mute);margin:0;font-weight:400}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.del{background:transparent;color:var(--acc);border:1px solid var(--acc);margin-right:auto}
+.cancel{background:var(--card);color:var(--ink)}
+.err{color:var(--acc);font-size:14px;margin:0}
+.phrow{display:flex;gap:12px;align-items:center}
+#lu .panel{width:min(760px,100%)}
+#lupitch{background:var(--grass);border-radius:12px;padding:8px}
+#lupitch svg{width:100%;max-height:60vh;display:block}
+.bank{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.bank .av{width:52px;height:52px;font-size:20px}
+.bank figure{margin:0;text-align:center;font-size:13px;width:64px}
+.sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
+.sel label{font-size:13px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:30;max-width:90vw}
+</style>
+<div class="ov" id="dlg"><form class="panel" id="f" novalidate><h3 id="ft"></h3><div id="ff" style="display:grid;gap:12px"></div><p class="err" id="err"></p>
+<div class="acts"><button type="button" class="del" id="del">Verwijderen</button><button type="button" class="cancel" data-close>Annuleren</button><button type="submit" class="add" id="save">Opslaan</button></div></form></div>
+
+<div class="ov" id="lu"><div class="panel"><h3 id="lut">Opstelling</h3><p class="hint" id="luh"></p>
+<div id="lupitch"></div>
+<div><b>Wissels</b><div class="bank" id="lubank"></div></div>
+<div id="lusel" class="sel"></div><p class="err" id="luerr"></p>
+<div class="acts"><button type="button" class="cancel" data-close>Sluiten</button><button type="button" class="add" id="lusave">Opstelling opslaan</button></div></div></div>
+
+<div class="ov" id="imp"><div class="panel"><h3>Spelers importeren</h3>
+<p class="hint">Eén speler per regel: rugnummer; naam; positie. Positie is Doelman, Verdediger, Middenvelder of Aanvaller (mag ook leeg).</p>
+<label>Spelerslijst<textarea id="imptxt" style="min-height:200px" placeholder="1; Tom Janssens; Doelman&#10;9; Kobe Jacobs; Aanvaller"></textarea></label>
+<p class="err" id="imperr"></p>
+<div class="acts"><button type="button" class="cancel" data-close>Annuleren</button><button type="button" class="add" id="impgo">Importeren</button></div></div></div>
+
+<div class="ov" id="bulk"><div class="panel"><h3>Foto's in bulk</h3>
+<p class="hint">Kies alle foto's tegelijk. Geef elk bestand de naam of het rugnummer van de speler, bijvoorbeeld "Tom Janssens.jpg" of "9.jpg". Foto's worden automatisch verkleind.</p>
+<label>Foto's<input type="file" id="bulkf" accept="image/*" multiple></label>
+<p class="hint" id="bulkr" style="white-space:pre-line"></p>
+<div class="acts"><button type="button" class="cancel" data-close>Sluiten</button><button type="button" class="add" id="bulkgo">Uploaden</button></div></div></div>
+<div class="ov" id="auth"><form class="panel" id="af" novalidate><h3>Inloggen voor beheerders</h3>
+<p class="hint">Alleen nodig om spelers, uitslagen en de kalender aan te passen. Bekijken kan iedereen zonder account.</p>
+<label>E-mailadres<input type="email" id="ae" autocomplete="username" required></label>
+<label>Wachtwoord<input type="password" id="ap" autocomplete="current-password" required></label>
+<p class="err" id="aerr"></p>
+<div class="acts"><button type="button" class="cancel" data-close>Annuleren</button><button type="submit" class="add">Inloggen</button></div></form></div>
+<div id="toast" role="status"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const POS=['Doelman','Verdediger','Middenvelder','Aanvaller'];
+const PL={Doelman:'Doelmannen',Verdediger:'Verdedigers',Middenvelder:'Middenvelders',Aanvaller:'Aanvallers'};
+const TEAMS=['t1','t2'],HASH={t1:'ploeg-1',t2:'ploeg-2'},DEF={t1:'The Magnificent 7',t2:'The Magnificent 6.9'};
+const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4'];
+const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[200,205],[280,205],[115,95],[205,95]];
+const S={players:[],matches:[],news:[],events:[],teams:{},club:{},msg:'Gegevens laden…'};
+let db=null,assets=null,cur=null,lu=null,edit=false;
+const F={
+ players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
+ matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text']]],
+ news:['bericht',[['titel','Titel','text'],['datum','Datum','date'],['tekst','Bericht','textarea']]],
+ events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
+ team:['Ploeginfo',[['naam','Naam van de ploeg','text'],['kleur','Ploegkleur','color'],['over','Over de ploeg','textarea'],['training','Trainingen','textarea'],['terrein','Terrein en adres','textarea'],['contact','Contact','textarea']]],
+ club:['Clubnaam en teksten',[['naam','Naam van de club (header, titel en voettekst)','text'],['kleur','Clubkleur','color'],['over','Voorstelling van de club (spelerspagina)','textarea'],['voet','Voettekst onderaan (leeg = clubnaam)','textarea']]]
+};
+const age=b=>{if(!b||!/^\d{4}-\d\d-\d\d$/.test(b))return null;const t=new Date(),[y,m,d]=b.split('-').map(Number);let a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a>=0&&a<120?a:null};
+const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
+const fmt=d=>{if(!d)return'';const x=new Date(d+'T12:00');return isNaN(x)?d:x.toLocaleDateString('nl-BE',{weekday:'short',day:'numeric',month:'short'})};
+const fmtY=d=>{if(!d)return'';const x=new Date(d+'T12:00');return isNaN(x)?d:x.toLocaleDateString('nl-BE',{day:'numeric',month:'long',year:'numeric'})};
+const has=v=>v!==null&&v!==undefined&&v!=='';
+const played=m=>has(m.voor)&&has(m.tegen);
+const res=m=>+m.voor>+m.tegen?'W':+m.voor<+m.tegen?'V':'G';
+const RN={W:'Winst',G:'Gelijk',V:'Verlies'};
+const tname=t=>S.teams[t]?.naam||DEF[t];
+const LOGO={t1:'logo-7.png',t2:'logo-69.png'};
+const logo=(t,c='')=>`<img src="${LOGO[t]}" alt="Logo ${esc(tname(t))}" class="${c}">`;
+const cname=()=>S.club.naam||'The Magnificent';
+const sides=m=>m.thuis?[tname(m.team),m.tegenstander,m.voor,m.tegen]:[m.tegenstander,tname(m.team),m.tegen,m.voor];
+const src=id=>/^https:\/\//.test(id)?id:/^[\w-]+$/.test(id)?'fotos/'+id+'.jpg':String(id);
+const short=n=>{const w=String(n||'').trim().split(/\s+/);return (w.length>1?w.slice(1).join(' '):w[0]||'').slice(0,12)};
+const byNr=(a,b)=>(has(a.nummer)?+a.nummer:999)-(has(b.nummer)?+b.nummer:999)||String(a.naam||'').localeCompare(String(b.naam||''),'nl',{numeric:true});
+const tp=t=>S.players.filter(p=>p.team===t).sort(byNr);
+const tm=t=>S.matches.filter(m=>m.team===t);
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':'home'};
+const isTeam=v=>v==='t1'||v==='t2';
+let fil='';
+const isColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
+const toast=t=>{const e=$('#toast');e.textContent=t;e.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>e.style.display='none',3500)};
+const edBtn=(k,id)=>`<button class="sm ed" data-k="${k}" data-id="${esc(id)}">Bewerken</button>`;
+const avHTML=p=>`<div class="av">${p.foto?`<img src="${esc(src(p.foto))}" alt="" loading="lazy">`:esc(p.nummer||short(p.naam).slice(0,1))}</div>`;
+
+function svgAv(p,x,y,r,pre,i){
+ let g=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--acc)"/>`;
+ if(p.foto)g+=`<clipPath id="${pre}${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="${esc(src(p.foto))}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${pre}${i})"/>`;
+ else g+=`<text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed" font-weight="800" font-size="18">${esc(p.nummer)}</text>`;
+ g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
+ if(p.foto&&has(p.nummer))g+=`<circle cx="${x+r*.78}" cy="${y-r*.78}" r="9" fill="#fff"/><text x="${x+r*.78}" y="${y-r*.78+4}" text-anchor="middle" fill="#14201a" font-family="Barlow Condensed" font-weight="800" font-size="12">${esc(p.nummer)}</text>`;
+ return g+`<text x="${x}" y="${y+r+15}" text-anchor="middle" fill="#fff" font-family="Barlow" font-weight="600" font-size="12">${esc(short(p.naam))}</text>`;
+}
+function pitch(arr,pre){
+ const by=Object.fromEntries(S.players.map(p=>[p.id,p]));
+ let g=`<svg viewBox="0 0 320 460" role="img" aria-label="Opstelling 4-4-2"><rect width="320" height="460" rx="12" fill="#1d6a3a"/>${[0,1,2,3,4,5,6,7,8].map(i=>i%2?`<rect y="${i*51.1}" width="320" height="51.1" fill="#ffffff0d"/>`:'').join('')}<g fill="none" stroke="#ffffff90" stroke-width="2"><rect x="6" y="6" width="308" height="448" rx="4"/><line x1="6" y1="230" x2="314" y2="230"/><circle cx="160" cy="230" r="40"/><rect x="80" y="6" width="160" height="64"/><rect x="80" y="390" width="160" height="64"/><rect x="125" y="6" width="70" height="24"/><rect x="125" y="430" width="70" height="24"/></g><text x="300" y="448" text-anchor="end" fill="#ffffffb0" font-family="Barlow Condensed" font-weight="700" font-size="16">4-4-2</text>`;
+ XY.forEach(([x,y],i)=>{const p=by[(arr||[])[i]];g+=p?svgAv(p,x,y,20,pre,i):`<circle cx="${x}" cy="${y}" r="20" fill="#ffffff14" stroke="#ffffff80" stroke-width="2" stroke-dasharray="4 4"/>`});
+ return g+'</svg>';
+}
+function board(m,title,link,t){
+ const head=title?`<h3 class="bh">${t?logo(t):''}${esc(title)}</h3>`:'';
+ if(!m)return `<div class="board">${head}<p>Nog geen uitslagen.</p>${link||''}</div>`;
+ const[a,b,x,y]=sides(m),r=res(m);
+ return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta"><span class="badge ${r}">${RN[r]}</span> · ${esc(fmtY(m.datum))}${m.competitie?' · '+esc(m.competitie):''}</p>${link||''}</div>`;
+}
+function stats(t){
+ const pl=tm(t).filter(played),c={W:0,G:0,V:0};let gv=0,gt=0;
+ pl.forEach(m=>{c[res(m)]++;gv+=+m.voor;gt+=+m.tegen});const ds=gv-gt;
+ return `<div class="stats">${[[pl.length,'Gespeeld'],[c.W,'Winst'],[c.G,'Gelijk'],[c.V,'Verlies'],[(ds>0?'+':'')+ds,'Doelsaldo']].map(s=>`<div><span class="num">${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div>`;
+}
+function li(m,tools){
+ const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
+ return `<li><span class="d">${esc(fmt(m.datum))}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+}
+const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
+const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
+const msg=()=>S.msg?`<p class="note">${esc(S.msg)}</p>`:'';
+
+function home(){
+ return `<section class="hero"><div class="wrap"><p class="kick">Laatste uitslagen</p><h1>${esc(cname())}</h1>
+ <div class="two">${TEAMS.map(t=>board(playedDesc(t)[0],tname(t),`<a class="go" href="#${HASH[t]}">Naar ${esc(tname(t))} →</a>`,t)).join('')}</div>${note()}${msg()}</div></section>
+ <section class="s alt"><div class="wrap"><div class="top"><h2>Alle uitslagen</h2></div>
+ <div class="two">${TEAMS.map(t=>{const l=playedDesc(t);return `<div><h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a></h3>${stats(t)}<ul class="ml">${l.length?l.map(m=>li(m)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul></div>`}).join('')}</div></div></section>`;
+}
+function team(t){
+ const T=S.teams[t]||{},ms=tm(t).sort((a,b)=>(a.datum||'').localeCompare(b.datum||'')),td=today();
+ const next=ms.find(m=>!played(m)&&(m.datum||'')>=td),last=playedDesc(t)[0];
+ const withL=m=>m&&(m.opstelling||[]).some(Boolean);
+ const feat=withL(next)?next:[...ms].reverse().find(withL)||next||last;
+ const ps=tp(t);
+ const groups=[...POS,''].map(p=>[p,ps.filter(x=>p?x.positie===p:!POS.includes(x.positie))]).filter(g=>g[1].length);
+ const up=ms.filter(m=>!played(m)),dn=playedDesc(t);
+ const news=S.news.filter(n=>n.team===t).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
+ const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
+ return `<section class="hero"><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
+ ${board(last,'Laatste uitslag')}
+ <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${note()}${msg()}</div>
+ <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
+ <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div><span class="nr">${esc(x.nummer)}</span>${age(x.geboren)!==null?` <span class="ag">· ${age(x.geboren)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
+ </div></section>
+ <section class="s alt"><div class="wrap"><div class="top"><h2>Wedstrijden</h2><button class="add ed" data-new="matches">+ Wedstrijd</button></div>${stats(t)}
+ <h3 class="sub">Komende wedstrijden</h3><ul class="ml">${up.length?up.map(m=>li(m,1)).join(''):'<li class="empty">Geen komende wedstrijden.</li>'}</ul>
+ <h3 class="sub">Gespeeld</h3><ul class="ml">${dn.length?dn.map(m=>li(m,1)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul></div></section>
+ <section class="s"><div class="wrap"><div class="top"><h2>Nieuws en info</h2><div class="btns"><button class="add ed" data-new="news">+ Bericht</button><button class="dark ed" data-new="team">Ploeginfo</button></div></div>
+ <div class="cols"><div>${news.length?news.map(n=>`<article class="post"><time>${esc(fmtY(n.datum))}</time><h3>${esc(n.titel)}</h3><p>${esc(n.tekst)}</p>${edBtn('news',n.id)}</article>`).join(''):'<p class="empty">Nog geen nieuws.</p>'}</div>
+ <dl class="prac">${rows.length?rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join(''):'<dd class="empty">Nog geen ploeginfo.</dd>'}</dl></div></div></section>`;
+}
+const tcol=t=>isColor(S.teams[t]?.kleur)?S.teams[t].kleur:'#0b9a9e';
+function spelers(){
+ const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!isTeam(p.team):p.team===fil));
+ const mos=[...all.filter(p=>p.foto),...all.filter(p=>!p.foto)].slice(0,12);
+ const groups=[...POS,''].map(p=>[p,ps.filter(x=>p?x.positie===p:!POS.includes(x.positie))]).filter(g=>g[1].length);
+ const chips=[['','Alle spelers'],...TEAMS.map(t=>[t,tname(t)]),...(all.some(p=>!isTeam(p.team))?[['none','Nog geen ploeg']]:[])];
+ return `<section class="hero"><div class="wrap tg"><div><p class="kick">${esc(cname())}</p><h1>Onze spelers</h1>
+ <p style="font-size:18px;max-width:52ch;margin:0">${esc(S.club.over||`Maak kennis met de ${all.length} spelers van ${cname()}.`)}</p>
+ <div class="tcount">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}<span><b>${all.filter(p=>p.team===t).length}</b> ${esc(tname(t))}</span></a>`).join('')}</div>${note()}${msg()}</div>
+ ${!all.some(p=>p.foto)?`<div class="duo">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}</a>`).join('')}</div>`:''}<div class="mos" ${all.some(p=>p.foto)?'':'hidden'}>${mos.length?mos.map(p=>`<div style="--tc:${tcol(p.team)}">${p.foto?`<img src="${esc(src(p.foto))}" alt="${esc(p.naam)}">`:`<span>${esc(p.nummer)}</span>`}</div>`).join(''):''}</div></div></section>
+ <section class="s"><div class="wrap"><div class="top"><div class="chips">${chips.map(([v,l])=>`<button class="chip" data-fil="${v}" aria-pressed="${fil===v}">${esc(l)}</button>`).join('')}</div>
+ <div class="btns"><button class="add" data-edit>${edit?'Klaar met bewerken':'Spelers bewerken'}</button><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
+ <p class="hint" style="margin:-8px 0 8px">${edit?'Tik op een speler om naam, foto, positie, ploeg en omschrijving aan te passen.':`${ps.length} spelers`}</p>
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,age(x.geboren)!==null?age(x.geboren)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
+ </div></section>`;
+}
+
+let calM=new Date(new Date().getFullYear(),new Date().getMonth(),1),calSel='';
+const pad=n=>String(n).padStart(2,'0');
+const KIND={Wedstrijd:'#e8b923',Training:'#0b9a9e',Activiteit:'#d9467a',Vergadering:'#7a5cd6',Andere:'#8a9a90'};
+function allItems(){
+ return [...S.matches.map(m=>({k:'matches',id:m.id,datum:m.datum,tijd:m.tijd||'',titel:`${sides(m)[0]} – ${sides(m)[1]}`,team:m.team,soort:'Wedstrijd',plaats:(m.thuis?'Thuis':'Uit')+(m.competitie?' · '+m.competitie:''),uit:played(m)?`${sides(m)[2]}–${sides(m)[3]}`:''})),
+  ...S.events.map(e=>({k:'events',id:e.id,datum:e.datum,tijd:e.tijd||'',titel:e.titel,team:e.team,soort:e.soort||'Andere',plaats:e.plaats||'',info:e.info||''}))]
+  .filter(i=>i.datum).sort((a,b)=>(a.datum+a.tijd).localeCompare(b.datum+b.tijd));
+}
+function calLi(i){
+ return `<li class="ci" style="--kc:${KIND[i.soort]||KIND.Andere}"><span class="ct">${esc(i.tijd||'—')}</span><span><b>${esc(i.titel)}</b>${i.uit?` <span class="cu">${esc(i.uit)}</span>`:''}<br><span class="c">${isTeam(i.team)?`<span class="tt">${logo(i.team)}${esc(tname(i.team))}</span> · `:'Club · '}${esc(i.soort)}${i.plaats?' · '+esc(i.plaats):''}</span>${i.info?`<span class="ii">${esc(i.info)}</span>`:''}<span class="b">${edBtn(i.k,i.id)}</span></span></li>`;
+}
+function kalender(){
+ const y=calM.getFullYear(),m=calM.getMonth(),td=today();
+ const start=(new Date(y,m,1).getDay()+6)%7,days=new Date(y,m+1,0).getDate();
+ const its=allItems(),by={};its.forEach(i=>(by[i.datum]=by[i.datum]||[]).push(i));
+ let cells='';for(let i=0;i<start;i++)cells+='<span></span>';
+ for(let d=1;d<=days;d++){const iso=`${y}-${pad(m+1)}-${pad(d)}`,l=by[iso]||[];
+  cells+=`<button class="cd${iso===td?' tdy':''}${iso===calSel?' sel':''}" data-day="${iso}" aria-label="${d}${l.length?', '+l.length+' gepland':''}"><span>${d}</span><i>${l.slice(0,3).map(x=>`<em style="background:${KIND[x.soort]||KIND.Andere}"></em>`).join('')}</i></button>`}
+ const up=its.filter(i=>i.datum>=td).slice(0,12),sel=calSel?(by[calSel]||[]):null;
+ return `<section class="hero"><div class="wrap"><div class="top" style="margin-bottom:14px"><div><p class="kick">${esc(cname())}</p><h1 style="margin:0">Kalender</h1></div><button class="add ed" data-new="events">+ Activiteit</button></div>
+ <div class="cal"><div class="ch"><button class="sm" data-cal="-1" aria-label="Vorige maand">‹</button><h3>${calM.toLocaleDateString('nl-BE',{month:'long',year:'numeric'})}</h3><button class="sm" data-cal="0">Vandaag</button><button class="sm" data-cal="1" aria-label="Volgende maand">›</button></div>
+ <div class="cg">${['ma','di','wo','do','vr','za','zo'].map(d=>`<b>${d}</b>`).join('')}${cells}</div>
+ <p class="kl">${Object.entries(KIND).slice(0,4).map(([k,c])=>`<span><em style="background:${c}"></em>${k}</span>`).join('')}</p></div>${note()}${msg()}</div></section>
+ ${sel?`<section class="s" id="dag"><div class="wrap"><h2 style="margin-bottom:18px">${esc(fmtY(calSel))}</h2><ul class="ml cl">${sel.length?sel.map(calLi).join(''):'<li class="empty">Niets gepland op deze dag.</li>'}</ul></div></section>`:''}
+ <section class="s alt"><div class="wrap"><h2 style="margin-bottom:18px">Binnenkort</h2><ul class="ml cl">${up.length?up.map((i,n)=>(n===0||up[n-1].datum!==i.datum?`<li class="cdh">${esc(fmt(i.datum))}</li>`:'')+calLi(i)).join(''):'<li class="empty">Nog niets gepland. Voeg wedstrijden toe op de ploegpagina\'s, of activiteiten via Bewerken.</li>'}</ul></div></section>`;
+}
+function render(){
+ const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
+ document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
+ const ch=isTeam(v)?HASH[v]:v;
+ const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],...TEAMS.map(t=>[HASH[t],tname(t)])];
+ const lk=withLogo=>links.map(([h,l])=>{const t=TEAMS.find(x=>HASH[x]===h);return `<a href="#${h}" ${ch===h?'aria-current="page"':''}>${withLogo&&t?logo(t):''}${esc(l)}</a>`}).join('');
+ $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
+ $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
+ $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname());
+ $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():team(v);
+ if(lu&&$('#lu').classList.contains('open'))luPreview();
+}
+const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
+$('#mbtn').addEventListener('click',e=>{e.stopPropagation();menu($('#menu').hidden)});
+document.addEventListener('click',e=>{if(!e.target.closest('#menu,#mbtn'))menu(false)});
+$('#menu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('hashchange',()=>{menu(false);render();scrollTo(0,0)});
+
+function setEdit(v){edit=v;document.body.classList.toggle('editing',v);$('#tog').setAttribute('aria-pressed',v);$('#tog').textContent=v?'Klaar':'✎ Bewerken';if(view()==='spelers')render();if(v&&!db)toast('Log in als beheerder om te bewerken.')}
+$('#tog').addEventListener('click',()=>setEdit(!edit));
+const open=id=>$('#'+id).classList.add('open');
+const close=el=>{el.classList.remove('open');if(el.id==='dlg')cur=null;if(el.id==='lu')lu=null};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-close]');if(c)return close(c.closest('.ov'));
+ if(e.target.classList.contains('ov'))return close(e.target);
+ const n=e.target.closest('[data-new]');if(n)return openDlg(n.dataset.new);
+ const k=e.target.closest('[data-k]');if(k)return openDlg(k.dataset.k,k.dataset.id);
+ const l=e.target.closest('[data-lu]');if(l)return openLu(l.dataset.lu);
+ if(e.target.closest('[data-edit]'))return setEdit(!edit);
+ const cd=e.target.closest('[data-card]');if(cd&&edit)return openDlg('players',cd.dataset.card);
+ const cb=e.target.closest('[data-cal]');if(cb){const d=+cb.dataset.cal;calM=d?new Date(calM.getFullYear(),calM.getMonth()+d,1):new Date(new Date().getFullYear(),new Date().getMonth(),1);if(!d)calSel=today();return render()}
+ const db2=e.target.closest('[data-day]');if(db2){calSel=db2.dataset.day;render();return document.getElementById('dag')?.scrollIntoView({block:'start'})}
+ const fb=e.target.closest('[data-fil]');if(fb){fil=fb.dataset.fil;return render()}
+ const o=e.target.closest('[data-open]');if(o){$('#imperr').textContent='';$('#bulkr').textContent='';open(o.dataset.open)}
+});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.ov.open').forEach(close)});
+const failMsg=e=>/perm|denied|forbidden|403|not.?found/i.test(String(e?.message||e))?'Je hebt geen beheerrechten. Vraag de beheerder om je e-mailadres toe te voegen.':'Opslaan mislukt. Probeer opnieuw.';
+const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+
+async function shrink(file){
+ try{const bm=await createImageBitmap(file),s=Math.min(1,480/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+  c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+  return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',.85))}catch(e){return file}
+}
+async function upload(file){if(!assets)throw new Error('geen uploadrechten');const r=await assets.upload(await shrink(file));return r.id}
+
+function item(k,id){
+ if(k==='team')return S.teams[view()]||{naam:DEF[view()]};
+ if(k==='club')return S.club;
+ return id?S[k].find(x=>x.id===id):null;
+}
+function openDlg(k,id,vals){
+ const it=vals||item(k,id)||(k==='matches'?{thuis:true,datum:today()}:k==='news'?{datum:today()}:{});
+ const dt=isTeam(view())?view():view()==='spelers'?(isTeam(fil)?fil:''):view()==='kalender'?'':'t1';
+ cur={k,id:id||null,team:id||vals?(it.team||''):dt,foto:it.foto||''};
+ $('#ft').textContent=k==='team'||k==='club'?F[k][0]:(id?'Bewerk ':(k==='players'||k==='matches'?'Nieuwe ':'Nieuw: '))+F[k][0];
+ $('#ff').innerHTML=F[k][1].map(([f,l,t,opt])=>{const v=it[f];
+  if(t==='photo')return assets?`<label>${l}<span class="phrow"><span class="av" id="phprev">${cur.foto?`<img src="${esc(src(cur.foto))}" alt="">`:''}</span><input type="file" id="x_foto" accept="image/*"></span></label>${cur.foto?'<label class="ck"><input type="checkbox" id="x_nofoto"> Foto verwijderen</label>':''}`:'<p class="hint">Alleen bewerkers van de app kunnen foto\'s uploaden.</p>';
+  if(t==='teamsel')return `<label>${l}<select id="x_${f}">${[['','Nog geen ploeg'],...TEAMS.map(x=>[x,tname(x)])].map(([x,n])=>`<option value="${x}" ${x===cur.team?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+  if(t==='checkbox')return `<label class="ck"><input type="checkbox" id="x_${f}" ${v?'checked':''}> ${l}</label>`;
+  if(t==='textarea')return `<label>${l}<textarea id="x_${f}">${esc(v)}</textarea></label>`;
+  if(t==='select')return `<label>${l}<select id="x_${f}">${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
+  return `<label>${l}<input type="${t}" id="x_${f}" value="${esc(t==='color'&&!isColor(v)?'#d71920':v)}" ${t==='number'?'min="0" inputmode="numeric"':''}></label>`}).join('');
+ $('#x_foto')?.addEventListener('change',e=>{const fl=e.target.files[0];if(fl)$('#phprev').innerHTML=`<img src="${URL.createObjectURL(fl)}" alt="">`});
+ $('#del').hidden=!id;$('#del').textContent='Verwijderen';$('#err').textContent='';$('#save').disabled=false;
+ open('dlg');
+}
+function collect(){
+ const o={};if(!cur)return o;
+ for(const[k,,t]of F[cur.k][1]){if(t==='photo')continue;const e=$('#x_'+k);if(!e)continue;o[k]=t==='checkbox'?e.checked:t==='number'?(e.value===''?null:+e.value):e.value.trim()}
+ return o;
+}
+$('#f').addEventListener('submit',async e=>{
+ e.preventDefault();if(!cur)return;
+ if(!db){$('#err').textContent='Log in als beheerder om te bewerken.';return}
+ const o=collect(),{k,id}=cur,need={players:'naam',matches:'tegenstander',news:'titel',events:'titel',team:'naam',club:'naam'}[k];
+ if(!o[need]){$('#err').textContent='Vul minstens het eerste veld in.';return}
+ $('#save').disabled=true;$('#err').textContent='Bezig met opslaan…';
+ try{
+  if(k==='club')await db.doc('club/info').set({...o,voorbeeld:false});
+  else if(k==='team')await db.doc('teams/'+cur.team).set(o);
+  else{
+   if(k!=='players'&&k!=='events')o.team=cur.team;
+   if(k==='players'){const fl=$('#x_foto')?.files?.[0];o.foto=fl?await upload(fl):$('#x_nofoto')?.checked?'':cur.foto}
+   if(k==='matches'&&id)o.opstelling=item(k,id)?.opstelling||[];
+   await db.doc(k+'/'+(id||newId())).set(o);
+  }
+  close($('#dlg'));toast('Opgeslagen');
+ }catch(x){$('#err').textContent=failMsg(x);$('#save').disabled=false}
+});
+$('#del').addEventListener('click',async()=>{
+ const b=$('#del');if(b.textContent!=='Zeker weten?'){b.textContent='Zeker weten?';return}
+ try{await db.doc(cur.k+'/'+cur.id).delete();close($('#dlg'));toast('Verwijderd')}catch(x){$('#err').textContent=failMsg(x)}
+});
+
+function openLu(id,draft){
+ const m=S.matches.find(x=>x.id===id);if(!m)return;
+ lu={id,draft:draft||[...(m.opstelling||[]),...Array(15).fill('')].slice(0,15)};
+ $('#lut').textContent=`${sides(m)[0]} – ${sides(m)[1]}`;
+ $('#luerr').textContent='';
+ const ps=tp(m.team),opts=v=>`<option value="">— leeg —</option>`+ps.map(p=>`<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${esc(p.nummer)} · ${esc(p.naam)}${p.positie?' ('+esc(p.positie)+')':''}</option>`).join('');
+ const can=edit&&db;
+ $('#lusel').innerHTML=can?SLOT.map((s,i)=>`<label>${s}<select data-slot="${i}">${opts(lu.draft[i])}</select></label>`).join(''):'';
+ $('#lusave').hidden=!can;
+ $('#luh').textContent=`${fmtY(m.datum)} · 4-4-2 · maximaal 15 spelers (11 basisspelers en 4 wissels)`+(can?'':(edit?'':' · Zet Bewerken aan om de opstelling te wijzigen.'))+(can&&!ps.length?' · Voeg eerst spelers toe aan deze ploeg.':'');
+ luPreview();open('lu');
+}
+function luPreview(){
+ if(!lu)return;const by=Object.fromEntries(S.players.map(p=>[p.id,p]));
+ $('#lupitch').innerHTML=pitch(lu.draft,'l');
+ const b=lu.draft.slice(11).map(id=>by[id]).filter(Boolean);
+ $('#lubank').innerHTML=(b.length?b.map(p=>`<figure>${avHTML(p)}<figcaption>${esc(short(p.naam))}</figcaption></figure>`).join(''):'<span class="hint">Geen wissels</span>')+`<span class="hint" style="margin-left:auto">${lu.draft.filter(Boolean).length}/15 geselecteerd</span>`;
+}
+$('#lusel').addEventListener('change',e=>{
+ const s=e.target.closest('select[data-slot]');if(!s||!lu)return;const i=+s.dataset.slot,v=s.value;
+ if(v)lu.draft.forEach((x,j)=>{if(j!==i&&x===v){lu.draft[j]='';const o=$(`#lusel select[data-slot="${j}"]`);if(o)o.value=''}});
+ lu.draft[i]=v;luPreview();
+});
+$('#lusave').addEventListener('click',async()=>{
+ if(!lu||!db)return;$('#luerr').textContent='Bezig met opslaan…';
+ try{await db.doc('matches/'+lu.id).update({opstelling:lu.draft});close($('#lu'));toast('Opstelling opgeslagen')}catch(x){$('#luerr').textContent=failMsg(x)}
+});
+
+const posOf=s=>{s=(s||'').toLowerCase();return /doel|keep|gk/.test(s)?'Doelman':/verd|def|back/.test(s)?'Verdediger':/mid/.test(s)?'Middenvelder':/aanv|spits|fw|forw|vleug/.test(s)?'Aanvaller':''};
+$('#impgo').addEventListener('click',async()=>{
+ const v=view(),t=isTeam(v)?v:isTeam(fil)?fil:'';if(v==='home'||!db)return;
+ const rows=$('#imptxt').value.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>{const p=l.split(/\s*[;\t,]\s*/);let nr=null;if(/^\d+$/.test(p[0]))nr=+p.shift();return{naam:p[0]||'',nummer:nr,positie:posOf(p[1]),over:'',foto:'',team:t}}).filter(r=>r.naam);
+ if(!rows.length){$('#imperr').textContent='Geen spelers gevonden.';return}
+ let n=0;$('#impgo').disabled=true;
+ try{for(const r of rows){await db.doc('players/'+newId()).set(r);n++;$('#imperr').textContent=`${n}/${rows.length} toegevoegd…`}
+  $('#imptxt').value='';close($('#imp'));toast(`${n} spelers toegevoegd`)}catch(x){$('#imperr').textContent=failMsg(x)}
+ $('#impgo').disabled=false;
+});
+const norm=s=>String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+$('#bulkgo').addEventListener('click',async()=>{
+ const t=view(),files=[...$('#bulkf').files];if(t==='home'||!files.length)return;
+ if(!db)return;
+ if(!assets){$('#bulkr').textContent='Alleen bewerkers van de app kunnen foto\'s uploaden.';return}
+ const ps=isTeam(t)?tp(t):[...S.players],ok=[],miss=[];$('#bulkgo').disabled=true;
+ for(const f of files){
+  const b=norm(f.name.replace(/\.[^.]+$/,'')),nr=(b.match(/^(\d+)\b/)||[])[1];
+  const p=ps.find(x=>norm(x.naam)===b)||(nr?ps.find(x=>String(x.nummer)===nr&&(b===nr||b.includes(norm(x.naam).split(' ').pop()))):null)||(nr?ps.find(x=>String(x.nummer)===nr):null)||ps.find(x=>b.includes(norm(x.naam)));
+  if(!p){miss.push(f.name);continue}
+  try{const id=await upload(f);await db.doc('players/'+p.id).update({foto:id});ok.push(p.naam)}catch(x){miss.push(f.name+' (fout)')}
+  $('#bulkr').textContent=`${ok.length+miss.length}/${files.length} verwerkt…`;
+ }
+ $('#bulkr').textContent=`${ok.length} foto's gekoppeld.`+(miss.length?`\nNiet herkend: ${miss.join(', ')}`:'');
+ $('#bulkgo').disabled=false;$('#bulkf').value='';
+});
+
+const h=window.claude?.hot;
+h?.snapshot?.(()=>({edit,dlg:cur?{k:cur.k,id:cur.id,vals:{...item(cur.k,cur.id),...collect()}}:null,lu:lu?{id:lu.id,draft:lu.draft}:null}));
+const start=d=>{d=d||{};if(d.edit)setEdit(true);if(d.dlg)openDlg(d.dlg.k,d.dlg.id,d.dlg.vals);if(d.lu)S._lu=d.lu};
+render();
+h?.ready?h.ready(start):start(h?.data);
+
+const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events'];let sb=null,admin=false,session=null;
+async function load(t){const{data,error}=await sb.from(t).select('*');if(error)throw error;
+ if(t==='club')S.club=data[0]||{};else if(t==='teams')S.teams=Object.fromEntries(data.map(r=>[r.id,r]));else S[t]=data;}
+const clean=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=v===undefined?null:v;delete r.id;return r};
+const mkdb=()=>({doc:path=>{const[t,id0]=path.split('/'),id=t==='club'?1:id0;
+ const go=async q=>{const{data,error}=await q.select('id');if(error)throw error;if(!data?.length)throw new Error('permission');await load(t);render()};
+ return{set:o=>go(sb.from(t).upsert({...clean(o),id})),update:o=>go(sb.from(t).update(clean(o)).eq('id',id)),delete:()=>go(sb.from(t).delete().eq('id',id))}}});
+const mkassets=()=>({upload:async blob=>{const p=newId()+'.jpg';const{error}=await sb.storage.from('fotos').upload(p,blob,{contentType:blob.type||'image/jpeg'});if(error)throw error;return{id:sb.storage.from('fotos').getPublicUrl(p).data.publicUrl}}});
+async function checkAdmin(){
+ session=(await sb.auth.getSession()).data.session;admin=false;
+ if(session){const{data}=await sb.from('admins').select('email').eq('email',String(session.user.email||'').toLowerCase());admin=!!data?.length;if(!admin)toast('Dit account heeft geen beheerrechten.')}
+ db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);
+ $('#login').textContent=session?'Uitloggen':'Inloggen';if(!admin&&edit)setEdit(false);
+}
+$('#login').addEventListener('click',async()=>{if(!sb)return;if(session){await sb.auth.signOut();await checkAdmin();toast('Uitgelogd')}else{$('#aerr').textContent='';open('auth');setTimeout(()=>$('#ae').focus(),30)}});
+$('#af').addEventListener('submit',async e=>{e.preventDefault();$('#aerr').textContent='Bezig…';
+ const{error}=await sb.auth.signInWithPassword({email:$('#ae').value.trim(),password:$('#ap').value});
+ if(error){$('#aerr').textContent='Inloggen mislukt. Controleer je e-mailadres en wachtwoord.';return}
+ $('#ap').value='';close($('#auth'));await checkAdmin();if(admin){toast('Ingelogd. Tik op Bewerken om aan te passen.')}});
+(async()=>{
+ if(!CFG.url||!CFG.key||!window.supabase){S.msg='De website is nog niet gekoppeld aan de database.';render();return}
+ sb=window.supabase.createClient(CFG.url,CFG.key);
+ try{await Promise.all(TB.map(load));S.msg=''}catch(e){S.msg='Kon de gegevens niet laden. Probeer het later opnieuw.'}
+ render();await checkAdmin();
+})();
+}
+</script>
+</body>
+</html>
