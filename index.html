@@ -160,6 +160,10 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .ts .tg{font:800 34px "Barlow Condensed",sans-serif}
 .gr{display:grid;grid-template-columns:minmax(0,1fr) 5em 44px;gap:8px;margin-bottom:8px}.panel .gr .sm{min-height:44px;font-size:20px;padding:0}
 .gs{color:var(--ink)!important}
+.kc{display:inline-block;width:10px;height:14px;border-radius:2px;margin-right:5px;vertical-align:-2px;box-shadow:0 0 0 1px #0002}.ky{background:#f2c200}.kr{background:#d71920}
+.kt li{grid-template-columns:52px minmax(0,1fr) auto auto;background:var(--bg)}.kt b{font-size:17px}
+.kn{font:800 26px "Barlow Condensed",sans-serif;min-width:2.6em;text-align:right}.kn .kc{width:14px;height:20px;vertical-align:-1px;margin-right:6px}
+.gr select{min-height:44px}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -235,7 +239,7 @@ const S={players:[],matches:[],news:[],events:[],teams:{},club:{},msg:'Gegevens 
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
  players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
- matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text'],['doelpunten','Doelpuntenmakers','goals']]],
+ matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text'],['doelpunten','Doelpuntenmakers','goals'],['kaarten','Gele en rode kaarten','cards']]],
  news:['bericht',[['titel','Titel','text'],['datum','Datum','date'],['tekst','Bericht','textarea']]],
  events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
  team:['Ploeginfo',[['naam','Naam van de ploeg','text'],['kleur','Ploegkleur','color'],['over','Over de ploeg','textarea'],['training','Trainingen','textarea'],['terrein','Terrein en adres','textarea'],['contact','Contact','textarea']]],
@@ -289,6 +293,14 @@ function scorers(t){const map={};tm(t).forEach(m=>(m.doelpunten||[]).forEach(g=>
 function topHTML(t){const l=scorers(t),max=l[0]?.g||1,ps=tp(t),nn=x=>String(x||'').toLowerCase().trim();
  return `<section class="s"><div class="wrap"><div class="top"><h2>Topschutters</h2>${l.length?`<span class="hint">${l.reduce((a,s)=>a+s.g,0)} doelpunten · ${l.length} doelpuntenmakers</span>`:''}</div>
  ${l.length?`<ol class="ts">${l.map((s,i)=>{const p=ps.find(x=>nn(x.naam)===nn(s.naam));return `<li${i>=10?' class="more" hidden':''}><span class="rk">${i+1}</span>${p?avHTML(p):`<div class="av">${esc(s.naam.slice(0,1).toUpperCase())}</div>`}<div><b>${esc(s.naam)}</b><span class="tsub">${s.w} ${s.w===1?'wedstrijd':'wedstrijden'} met een doelpunt</span><span class="bar"><i style="width:${(s.g/max*100).toFixed(1)}%"></i></span></div><span class="tg">${s.g}</span></li>`}).join('')}</ol>${l.length>10?`<button class="sm" style="margin-top:12px" data-moresc>Toon alle ${l.length}</button>`:''}`:'<p class="empty">Nog geen doelpuntenmakers ingevuld. Vul ze in bij een wedstrijd via Bewerken.</p>'}</div></section>`}
+const crow=(n,k)=>`<div class="gr"><input class="gn" list="dlp" value="${esc(n)}" placeholder="Naam speler" aria-label="Naam speler met kaart"><select class="ck2" aria-label="Kleur kaart"><option value="geel" ${k!=='rood'?'selected':''}>Geel</option><option value="rood" ${k==='rood'?'selected':''}>Rood</option></select><button type="button" class="sm" data-delgoal aria-label="Verwijderen">×</button></div>`;
+const kc=k=>`<i class="kc ${k==='rood'?'kr':'ky'}" aria-label="${k==='rood'?'rode':'gele'} kaart"></i>`;
+const kl=m=>(m.kaarten||[]).filter(c=>c&&c.naam).map(c=>kc(c.kleur)+esc(c.naam)).join(', ');
+function cardsHTML(t){const map={},ps=tp(t),nn=x=>String(x||'').toLowerCase().trim();
+ tm(t).forEach(m=>(m.kaarten||[]).forEach(c=>{const n=String(c?.naam||'').trim();if(!n)return;const k=n.toLowerCase();(map[k]=map[k]||{naam:n,y:0,r:0})[c.kleur==='rood'?'r':'y']++}));
+ const l=Object.values(map).sort((a,b)=>b.r-a.r||b.y-a.y||a.naam.localeCompare(b.naam,'nl')),ty=l.reduce((a,x)=>a+x.y,0),tr=l.reduce((a,x)=>a+x.r,0);
+ return `<section class="s alt"><div class="wrap"><div class="top"><h2>Kaarten</h2>${l.length?`<span class="hint">${kc('geel')}${ty} geel · ${kc('rood')}${tr} rood</span>`:''}</div>
+ ${l.length?`<ul class="ts kt">${l.map(x=>{const p=ps.find(q=>nn(q.naam)===nn(x.naam));return `<li>${p?avHTML(p):`<div class="av">${esc(x.naam.slice(0,1).toUpperCase())}</div>`}<b>${esc(x.naam)}</b><span class="kn">${kc('geel')}${x.y}</span><span class="kn">${kc('rood')}${x.r}</span></li>`}).join('')}</ul>`:'<p class="empty">Nog geen kaarten ingevuld. Vul ze in bij een wedstrijd via Bewerken.</p>'}</div></section>`}
 function board(m,title,link,t){
  const head=title?`<h3 class="bh">${t?logo(t):''}${esc(title)}</h3>`:'';
  if(!m)return `<div class="board">${head}<p>Nog geen uitslagen.</p>${link||''}</div>`;
@@ -302,7 +314,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${scl(m)?`<br><span class="c gs">Doelpunten: ${scl(m)}</span>`:''}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${scl(m)?`<br><span class="c gs">Doelpunten: ${scl(m)}</span>`:''}${kl(m)?`<br><span class="c gs">Kaarten: ${kl(m)}</span>`:''}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
@@ -335,7 +347,8 @@ function team(t){
  <h3 class="sub">Komende wedstrijden</h3><ul class="ml">${up.length?up.map(m=>li(m,1)).join(''):'<li class="empty">Geen komende wedstrijden.</li>'}</ul>
  <h3 class="sub">Gespeeld</h3><ul class="ml">${dn.length?dn.map(m=>li(m,1)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul></div></section>
  ${topHTML(t)}
- <section class="s alt"><div class="wrap"><div class="top"><h2>Nieuws en info</h2><div class="btns"><button class="add ed" data-new="news">+ Bericht</button><button class="dark ed" data-new="team">Ploeginfo</button></div></div>
+ ${cardsHTML(t)}
+ <section class="s"><div class="wrap"><div class="top"><h2>Nieuws en info</h2><div class="btns"><button class="add ed" data-new="news">+ Bericht</button><button class="dark ed" data-new="team">Ploeginfo</button></div></div>
  <div class="cols"><div>${news.length?news.map(n=>`<article class="post"><time>${esc(fmtY(n.datum))}</time><h3>${esc(n.titel)}</h3><p>${esc(n.tekst)}</p>${edBtn('news',n.id)}</article>`).join(''):'<p class="empty">Nog geen nieuws.</p>'}</div>
  <dl class="prac">${rows.length?rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join(''):'<dd class="empty">Nog geen ploeginfo.</dd>'}</dl></div></div></section>`;
 }
@@ -412,6 +425,7 @@ document.addEventListener('click',e=>{
  const n=e.target.closest('[data-new]');if(n)return openDlg(n.dataset.new);
  const k=e.target.closest('[data-k]');if(k)return openDlg(k.dataset.k,k.dataset.id);
  const l=e.target.closest('[data-lu]');if(l)return openLu(l.dataset.lu);
+ if(e.target.closest('[data-addcard]')){$('#cards').insertAdjacentHTML('beforeend',crow('','geel'));$('#cards .gr:last-child .gn').focus();return}
  if(e.target.closest('[data-addgoal]')){$('#goals').insertAdjacentHTML('beforeend',grow('',1));$('#goals .gr:last-child .gn').focus();return gcount()}
  const dg=e.target.closest('[data-delgoal]');if(dg){dg.closest('.gr').remove();return gcount()}
  if(e.target.closest('[data-edit]'))return setEdit(!edit);
@@ -444,6 +458,7 @@ function openDlg(k,id,vals){
  cur={k,id:id||null,team:id||vals?(it.team||''):dt,foto:it.foto||''};
  $('#ft').textContent=k==='team'||k==='club'?F[k][0]:(id?'Bewerk ':(k==='players'||k==='matches'?'Nieuwe ':'Nieuw: '))+F[k][0];
  $('#ff').innerHTML=F[k][1].map(([f,l,t,opt])=>{const v=it[f];
+  if(t==='cards')return `<div><b style="font-size:15px">${l}</b><div id="cards" style="margin-top:6px">${(v||[]).map(c=>crow(c.naam,c.kleur)).join('')}</div><button type="button" class="sm" data-addcard>+ Kaart</button></div>`;
   if(t==='goals'){const ns=tp(cur.team).map(p=>p.naam).filter(Boolean);return `<div><b style="font-size:15px">${l}</b><datalist id="dlp">${ns.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div id="goals" style="margin-top:6px">${(v||[]).map(g=>grow(g.naam,g.aantal)).join('')}</div><button type="button" class="sm" data-addgoal>+ Doelpuntenmaker</button><p class="hint" id="gcount" style="margin-top:6px"></p></div>`}
   if(t==='photo')return assets?`<label>${l}<span class="phrow"><span class="av" id="phprev">${cur.foto?`<img src="${esc(src(cur.foto))}" alt="">`:''}</span><input type="file" id="x_foto" accept="image/*"></span></label>${cur.foto?'<label class="ck"><input type="checkbox" id="x_nofoto"> Foto verwijderen</label>':''}`:'<p class="hint">Alleen bewerkers van de app kunnen foto\'s uploaden.</p>';
   if(t==='teamsel')return `<label>${l}<select id="x_${f}">${[['','Nog geen ploeg'],...TEAMS.map(x=>[x,tname(x)])].map(([x,n])=>`<option value="${x}" ${x===cur.team?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
@@ -458,7 +473,7 @@ function openDlg(k,id,vals){
 }
 function collect(){
  const o={};if(!cur)return o;
- for(const[k,,t]of F[cur.k][1]){if(t==='photo')continue;if(t==='goals'){o[k]=[...document.querySelectorAll('#goals .gr')].map(r=>({naam:r.querySelector('.gn').value.trim(),aantal:Math.max(1,parseInt(r.querySelector('.ga').value)||1)})).filter(g=>g.naam);continue}const e=$('#x_'+k);if(!e)continue;o[k]=t==='checkbox'?e.checked:t==='number'?(e.value===''?null:+e.value):e.value.trim()}
+ for(const[k,,t]of F[cur.k][1]){if(t==='photo')continue;if(t==='cards'){o[k]=[...document.querySelectorAll('#cards .gr')].map(r=>({naam:r.querySelector('.gn').value.trim(),kleur:r.querySelector('.ck2').value==='rood'?'rood':'geel'})).filter(c=>c.naam);continue}if(t==='goals'){o[k]=[...document.querySelectorAll('#goals .gr')].map(r=>({naam:r.querySelector('.gn').value.trim(),aantal:Math.max(1,parseInt(r.querySelector('.ga').value)||1)})).filter(g=>g.naam);continue}const e=$('#x_'+k);if(!e)continue;o[k]=t==='checkbox'?e.checked:t==='number'?(e.value===''?null:+e.value):e.value.trim()}
  return o;
 }
 $('#f').addEventListener('submit',async e=>{
