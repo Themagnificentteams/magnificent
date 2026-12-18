@@ -164,6 +164,18 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .kt li{grid-template-columns:52px minmax(0,1fr) auto auto;background:var(--bg)}.kt b{font-size:17px}
 .kn{font:800 26px "Barlow Condensed",sans-serif;min-width:2.6em;text-align:right}.kn .kc{width:14px;height:20px;vertical-align:-1px;margin-right:6px}
 .gr select{min-height:44px}
+.kline{display:block;margin-top:12px;background:#ffffff1f;border-radius:12px;padding:12px 16px;text-decoration:none;font-weight:600}.kline b{font:800 22px "Barlow Condensed",sans-serif;margin-right:4px}
+.vd{display:inline-flex;gap:4px;vertical-align:middle}.vd i{width:12px;height:12px;border-radius:50%;display:inline-block}.vd-w{background:#1fa055}.vd-g{background:#e8b923}.vd-v{background:#d71920}
+.kbig{display:flex;gap:16px;align-items:center}.kbig .num{font-size:clamp(56px,10vw,84px);line-height:1}
+.kh{display:flex;align-items:center;gap:14px;margin-bottom:18px}.kh img{height:64px}.kh small{display:block;font:600 16px Barlow,sans-serif;color:var(--mute);margin-top:4px}
+.ktw{overflow-x:auto;background:var(--bg);border-radius:14px;border:1px solid var(--line)}
+.ktab{width:100%;border-collapse:collapse;font-size:15px}.ktab th{font-size:13px;color:var(--mute);font-weight:600;text-align:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.ktab td{text-align:center;padding:10px 6px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.ktab tr:last-child td{border-bottom:0}
+.ktab .kt-t{text-align:left;font-weight:600}.ktab .kp{font:800 18px "Barlow Condensed",sans-serif;color:var(--mute)}.ktab .kpt{font:800 20px "Barlow Condensed",sans-serif}
+.ktab tr.me td{background:color-mix(in srgb,var(--acc) 16%,transparent)}.ktab tr.me .kp,.ktab tr.me .kt-t{color:var(--ink)}.ktab tr.me td:first-child{box-shadow:inset 4px 0 var(--acc)}
+.ds{color:var(--mute);font-size:13px}
+@media(max-width:600px){.kh2{display:none}.ktab{font-size:14px}.kh img{height:48px}}
+@media(max-width:380px){.kh3{display:none}}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -263,7 +275,7 @@ const short=n=>{const w=String(n||'').trim().split(/\s+/);return (w.length>1?w.s
 const byNr=(a,b)=>(has(a.nummer)?+a.nummer:999)-(has(b.nummer)?+b.nummer:999)||String(a.naam||'').localeCompare(String(b.naam||''),'nl',{numeric:true});
 const tp=t=>S.players.filter(p=>p.team===t).sort(byNr);
 const tm=t=>S.matches.filter(m=>m.team===t);
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':'home'};
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':'home'};
 const isTeam=v=>v==='t1'||v==='t2';
 let fil='';
 const isColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
@@ -322,7 +334,7 @@ const msg=()=>S.msg?`<p class="note">${esc(S.msg)}</p>`:'';
 
 function home(){
  return `<section class="hero"><div class="wrap"><p class="kick">Laatste uitslagen</p><h1>${esc(cname())}</h1>
- <div class="two">${TEAMS.map(t=>board(playedDesc(t)[0],tname(t),`<a class="go" href="#${HASH[t]}">Naar ${esc(tname(t))} →</a>`,t)).join('')}</div>${note()}${msg()}</div></section>
+ <div class="two">${TEAMS.map(t=>board(playedDesc(t)[0],tname(t),`${kLine(t)}<a class="go" href="#${HASH[t]}">Naar ${esc(tname(t))} →</a>`,t)).join('')}</div>${note()}${msg()}</div></section>
  <section class="s alt"><div class="wrap"><div class="top"><h2>Alle uitslagen</h2></div>
  <div class="two">${TEAMS.map(t=>{const l=playedDesc(t);return `<div><h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a></h3>${stats(t)}<ul class="ml">${l.length?l.map(m=>li(m)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul></div>`}).join('')}</div></div></section>`;
 }
@@ -338,7 +350,7 @@ function team(t){
  const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
  return `<section class="hero"><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
- <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${note()}${msg()}</div>
+ <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div><span class="nr">${esc(x.nummer)}</span>${age(x.geboren)!==null?` <span class="ag">· ${age(x.geboren)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
@@ -395,17 +407,35 @@ function kalender(){
  ${sel?`<section class="s" id="dag"><div class="wrap"><h2 style="margin-bottom:18px">${esc(fmtY(calSel))}</h2><ul class="ml cl">${sel.length?sel.map(calLi).join(''):'<li class="empty">Niets gepland op deze dag.</li>'}</ul></div></section>`:''}
  <section class="s alt"><div class="wrap"><h2 style="margin-bottom:18px">Binnenkort</h2><ul class="ml cl">${up.length?up.map((i,n)=>(n===0||up[n-1].datum!==i.datum?`<li class="cdh">${esc(fmt(i.datum))}</li>`:'')+calLi(i)).join(''):'<li class="empty">Nog niets gepland. Voeg wedstrijden toe op de ploegpagina\'s, of activiteiten via Bewerken.</li>'}</ul></div></section>`;
 }
+
+const K={data:null,err:false,busy:false};
+const kn=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
+const afd=x=>String(x||'').toLowerCase().split(' ').map((w,i)=>i===0?w.charAt(0).toUpperCase()+w.slice(1):w.length===1?w.toUpperCase():w).join(' ');
+async function loadK(){if(K.busy||!CFG.url)return;K.busy=true;try{const r=await fetch(CFG.url+'/functions/v1/klassement');const d=await r.json();if(!r.ok||!d.afdelingen)throw 0;K.data=d;K.err=false}catch(e){K.err=true}K.busy=false;render()}
+function kTeam(t){if(!K.data)return null;for(const a of K.data.afdelingen){const r=a.rijen.find(x=>kn(x.team)===kn(tname(t)));if(r)return{afd:a,rij:r}}return null}
+const vormHTML=v=>`<span class="vd">${(v||[]).map(x=>`<i class="vd-${x}" title="${x==='w'?'Gewonnen':x==='v'?'Verloren':'Gelijk'}"></i>`).join('')}</span>`;
+const kLine=t=>{const k=kTeam(t);return k?`<a class="kline" href="#klassement"><b>${k.rij.pos}e</b> in ${esc(afd(k.afd.naam))} · ${k.rij.pt} punten</a>`:''};
+function klassement(){
+ const when=K.data?.bijgewerkt?new Date(K.data.bijgewerkt).toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'}):'';
+ const body=K.data?TEAMS.map(t=>{const k=kTeam(t);if(!k)return '';return `<section class="s${t==='t2'?' alt':''}"><div class="wrap"><h2 class="kh">${logo(t)}<span>${esc(tname(t))}<small>${esc(afd(k.afd.naam))}</small></span></h2>
+  <div class="ktw"><table class="ktab"><thead><tr><th>#</th><th class="kt-t">Ploeg</th><th>Gesp</th><th class="kh2">W</th><th class="kh2">G</th><th class="kh2">V</th><th class="kh2">Doelp.</th><th>Pt</th><th class="kh3">Vorm</th></tr></thead>
+  <tbody>${k.afd.rijen.map(r=>{const me=kn(r.team)===kn(tname(t)),ds=r.dv-r.dt;return `<tr${me?' class="me"':''}><td class="kp">${r.pos}</td><td class="kt-t">${esc(r.team)}</td><td>${r.gesp}</td><td class="kh2">${r.w}</td><td class="kh2">${r.g}</td><td class="kh2">${r.v}</td><td class="kh2">${r.dv}-${r.dt} <span class="ds">(${ds>0?'+':''}${ds})</span></td><td class="kpt">${r.pt}</td><td class="kh3">${vormHTML(r.vorm)}</td></tr>`}).join('')}</tbody></table></div></div></section>`}).join(''):`<section class="s"><div class="wrap"><p class="empty">${K.err?`Het klassement is tijdelijk niet beschikbaar. Bekijk het op <a href="https://www.vriendenclubsantwerpen.be/index.php?view=klassement_db&id=7">vriendenclubsantwerpen.be</a>.`:'Klassement laden…'}</p></div></section>`;
+ if(!K.data&&!K.err)loadK();
+ return `<section class="hero"><div class="wrap"><p class="kick">${esc(cname())}</p><h1 style="margin:0 0 10px">Klassement</h1>
+ <div class="two">${TEAMS.map(t=>{const k=kTeam(t);return `<div class="board"><h3 class="bh">${logo(t)}${esc(tname(t))}</h3>${k?`<div class="kbig"><span class="num">${k.rij.pos}e</span><span>${esc(afd(k.afd.naam))}<br><b>${k.rij.pt} punten</b> uit ${k.rij.gesp} wedstrijden</span></div><p class="meta">Laatste 5 wedstrijden, recentste eerst: ${vormHTML(k.rij.vorm)}</p>`:`<p>${K.err?'Niet beschikbaar':'Laden…'}</p>`}</div>`}).join('')}</div>
+ <p class="note">Live van AVVV Vriendenclubs Antwerpen${when?' · bijgewerkt om '+when:''} · <a href="https://www.vriendenclubsantwerpen.be/index.php?view=klassement_db&id=7">bron</a></p></div></section>${body}`;
+}
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
  const ch=isTeam(v)?HASH[v]:v;
- const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],...TEAMS.map(t=>[HASH[t],tname(t)])];
+ const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...TEAMS.map(t=>[HASH[t],tname(t)])];
  const lk=withLogo=>links.map(([h,l])=>{const t=TEAMS.find(x=>HASH[x]===h);return `<a href="#${h}" ${ch===h?'aria-current="page"':''}>${withLogo&&t?logo(t):''}${esc(l)}</a>`}).join('');
  $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
  $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
  $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
- document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname());
- $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():team(v);
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname());
+ $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
 }
 const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
@@ -583,7 +613,7 @@ $('#af').addEventListener('submit',async e=>{e.preventDefault();$('#aerr').textC
  if(!CFG.url||!CFG.key||!window.supabase){S.msg='De website is nog niet gekoppeld aan de database.';render();return}
  sb=window.supabase.createClient(CFG.url,CFG.key);
  try{await Promise.all(TB.map(load));S.msg=''}catch(e){S.msg='Kon de gegevens niet laden. Probeer het later opnieuw.'}
- render();await checkAdmin();
+ render();loadK();await checkAdmin();
 })();
 }
 </script>
