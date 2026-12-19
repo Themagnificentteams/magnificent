@@ -180,6 +180,20 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .chip{display:inline-flex;align-items:center;gap:5px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 9px 2px 6px;font-size:13px;font-weight:500;line-height:1.2;color:var(--ink)}
 .chip em{font-style:italic}.chip .x{font-weight:800;color:var(--mute)}.chip .kc{margin-right:0}.chip .ball{color:#14201a;flex:none}
 .bev .evs{justify-content:center;margin-top:12px}.board .chip{background:#ffffff1a;border-color:#ffffff38;color:#fff}.board .chip .x{color:#ffffffb0}.board .chip .ball{color:#14201a}
+.more,.go2{font-weight:600;color:var(--ink);text-decoration-color:var(--acc);text-underline-offset:3px}.go2{display:inline-block;margin-top:12px}
+.nx{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.nx li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px}
+.nx li.empty{display:block}.nx .nd{background:var(--pitch);color:#fff;border-radius:10px;text-align:center;padding:6px 0;font-size:13px;line-height:1.1}.nx .nd b{display:block;font:800 24px "Barlow Condensed",sans-serif}
+.nx .c,.hk .c,.nwc .c{display:block;font-size:14px;color:var(--mute)}
+.hk{background:var(--bg);border-radius:16px;padding:16px}
+.hkk{display:flex;gap:14px;align-items:center;margin:4px 0 14px}.hkk .num{font-size:56px;line-height:1}
+.hk h4{margin:0 0 8px;font-size:15px;color:var(--mute)}
+.t3{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.t3 li{display:grid;grid-template-columns:1.4em 40px minmax(0,1fr) auto;gap:10px;align-items:center}
+.t3 .av{width:40px;height:40px;font-size:17px}.t3 .rk{font:800 20px "Barlow Condensed",sans-serif;color:var(--mute)}.t3 b{font:800 24px "Barlow Condensed",sans-serif}
+.nw{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.nwc{background:var(--card);border-radius:16px;padding:18px;border-top:4px solid var(--acc)}.nwc h3{font-size:24px;margin:6px 0}
+.nwc .nt{margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -339,10 +353,27 @@ const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze v
 const msg=()=>S.msg?`<p class="note">${esc(S.msg)}</p>`:'';
 
 function home(){
+ const td=today();
+ const upc=t=>tm(t).filter(m=>!played(m)&&(m.datum||'')>=td).sort((a,b)=>((a.datum||'')+(a.tijd||'')).localeCompare((b.datum||'')+(b.tijd||''))).slice(0,3);
+ const news=[...S.news].sort((a,b)=>(b.datum||'').localeCompare(a.datum||'')).slice(0,3);
+ const hd=(t,extra='')=>`<h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a>${extra}</h3>`;
  return `<section class="hero"><div class="wrap"><p class="kick">Laatste uitslagen</p><h1>${esc(cname())}</h1>
  <div class="two">${TEAMS.map(t=>board(playedDesc(t)[0],tname(t),`${kLine(t)}<a class="go" href="#${HASH[t]}">Naar ${esc(tname(t))} →</a>`,t)).join('')}</div>${note()}${msg()}</div></section>
- <section class="s alt"><div class="wrap"><div class="top"><h2>Alle uitslagen</h2></div>
- <div class="two">${TEAMS.map(t=>{const l=playedDesc(t);return `<div><h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a></h3>${stats(t)}<ul class="ml">${l.length?l.map(m=>li(m)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul></div>`}).join('')}</div></div></section>`;
+
+ <section class="s"><div class="wrap"><div class="top"><h2>Volgende wedstrijden</h2><a class="more" href="#kalender">Volledige kalender →</a></div>
+ <div class="two">${TEAMS.map(t=>{const l=upc(t);return `<div>${hd(t)}<ul class="nx">${l.length?l.map(m=>{const x=new Date((m.datum||'')+'T12:00');return `<li><span class="nd"><b>${isNaN(x)?'':x.getDate()}</b>${isNaN(x)?'':x.toLocaleDateString('nl-BE',{month:'short'})}</span><span><b>${esc(sides(m)[0])} – ${esc(sides(m)[1])}</b><span class="c">${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${m.thuis?'Thuis':'Uit'}</span></span></li>`}).join(''):'<li class="empty">Geen wedstrijden gepland.</li>'}</ul></div>`}).join('')}</div></div></section>
+
+ <section class="s alt"><div class="wrap"><div class="top"><h2>Klassement en topschutters</h2><a class="more" href="#klassement">Volledig klassement →</a></div>
+ <div class="two">${TEAMS.map(t=>{const k=kTeam(t),top=scorers(t).slice(0,3),ps=tp(t),nn=x=>String(x||'').toLowerCase().trim();
+  return `<div class="hk">${hd(t)}
+  <div class="hkk">${k?`<span class="num">${k.rij.pos}e</span><span>${esc(afd(k.afd.naam))}<br><b>${k.rij.pt} punten</b> · ${k.rij.w}W ${k.rij.g}G ${k.rij.v}V<br>${vormHTML(k.rij.vorm)}</span>`:`<span class="c">${K.err?'Klassement niet beschikbaar':'Klassement laden…'}</span>`}</div>
+  <h4>Topschutters</h4>${top.length?`<ol class="t3">${top.map((x,i)=>{const p=ps.find(q=>nn(q.naam)===nn(x.naam));return `<li><span class="rk">${i+1}</span>${p?avHTML(p):`<div class="av">${esc(x.naam.slice(0,1).toUpperCase())}</div>`}<em>${esc(x.naam)}</em><b>${x.g}</b></li>`}).join('')}</ol>`:'<p class="c">Nog geen doelpuntenmakers ingevuld.</p>'}
+  <a class="go2" href="#${HASH[t]}">Alle topschutters en kaarten →</a></div>`}).join('')}</div></div></section>
+
+ ${news.length?`<section class="s"><div class="wrap"><h2 style="margin-bottom:18px">Laatste nieuws</h2><div class="nw">${news.map(n=>`<article class="nwc"><p class="c">${isTeam(n.team)?`<span class="tt">${logo(n.team)}${esc(tname(n.team))}</span> · `:''}${esc(fmtY(n.datum))}</p><h3>${esc(n.titel)}</h3><p class="nt">${esc(n.tekst)}</p><a class="go2" href="#${isTeam(n.team)?HASH[n.team]:'home'}">Lees meer →</a></article>`).join('')}</div></div></section>`:''}
+
+ <section class="s alt"><div class="wrap"><div class="top"><h2>Uitslagen</h2></div>
+ <div class="two">${TEAMS.map(t=>{const l=playedDesc(t);return `<div>${hd(t)}${stats(t)}<ul class="ml">${l.length?l.slice(0,6).map(m=>li(m)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul>${l.length>6?`<a class="go2" href="#${HASH[t]}">Alle ${l.length} uitslagen →</a>`:''}</div>`}).join('')}</div></div></section>`;
 }
 function team(t){
  const T=S.teams[t]||{},ms=tm(t).sort((a,b)=>(a.datum||'').localeCompare(b.datum||'')),td=today();
