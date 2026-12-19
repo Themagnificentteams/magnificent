@@ -580,7 +580,7 @@ $('#f').addEventListener('submit',async e=>{
   if(k==='club')await db.doc('club/info').set({...o,voorbeeld:false});
   else if(k==='team')await db.doc('teams/'+cur.team).set(o);
   else{
-   if(k!=='players'&&k!=='events')o.team=cur.team;
+   if(k==='matches'||k==='news')o.team=cur.team;
    if(cur.pf){const fl=$('#x_foto')?.files?.[0];o[cur.pf]=fl?await upload(fl,k==='sponsors'):$('#x_nofoto')?.checked?'':cur.foto}
    if(k==='matches'&&id)o.opstelling=item(k,id)?.opstelling||[];
    await db.doc(k+'/'+(id||newId())).set(o);
