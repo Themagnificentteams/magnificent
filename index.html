@@ -176,6 +176,10 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .ds{color:var(--mute);font-size:13px}
 @media(max-width:600px){.kh2{display:none}.ktab{font-size:14px}.kh img{height:48px}}
 @media(max-width:380px){.kh3{display:none}}
+.evs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 11px 4px 7px;font-size:14px;font-weight:600;line-height:1.2;color:var(--ink)}
+.chip em{font-style:italic}.chip .x{font-weight:800;color:var(--mute)}.chip .kc{margin-right:0}.chip .ball{color:#14201a;flex:none}
+.bev .evs{justify-content:center;margin-top:12px}.board .chip{background:#ffffff1a;border-color:#ffffff38;color:#fff}.board .chip .x{color:#ffffffb0}.board .chip .ball{color:#14201a}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -300,14 +304,16 @@ function pitch(arr,pre){
 const grow=(n,a)=>`<div class="gr"><input class="gn" list="dlp" value="${esc(n)}" placeholder="Naam speler" aria-label="Naam doelpuntenmaker"><input class="ga" type="number" min="1" inputmode="numeric" value="${esc(a||1)}" aria-label="Aantal doelpunten"><button type="button" class="sm" data-delgoal aria-label="Verwijderen">×</button></div>`;
 function gcount(){const el=$('#gcount');if(!el)return;const n=[...document.querySelectorAll('#goals .gr')].reduce((s,r)=>s+(r.querySelector('.gn').value.trim()?Math.max(1,parseInt(r.querySelector('.ga').value)||1):0),0),v=$('#x_voor')?.value;el.textContent=v!==''&&v!=null?`${n} van ${v} doelpunten ingevuld`:(n?`${n} doelpunten ingevuld`:'')}
 document.addEventListener('input',e=>{if(e.target.closest('#ff'))gcount()});
-const scl=m=>(m.doelpunten||[]).filter(g=>g&&g.naam).map(g=>esc(g.naam)+((+g.aantal||1)>1?' ('+(+g.aantal)+')':'')).join(', ');
+const BALL='<svg class="ball" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="#fff" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.4l2.7 2-1 3.1H6.3l-1-3.1z" fill="currentColor"/></svg>';
+const scl=m=>(m.doelpunten||[]).filter(g=>g&&g.naam).map(g=>`<span class="chip" title="Doelpunt">${BALL}<em>${esc(g.naam)}</em>${(+g.aantal||1)>1?`<span class="x">×${+g.aantal}</span>`:''}</span>`).join('');
 function scorers(t){const map={};tm(t).forEach(m=>(m.doelpunten||[]).forEach(g=>{const n=String(g?.naam||'').trim();if(!n)return;const k=n.toLowerCase();(map[k]=map[k]||{naam:n,g:0,w:0}).g+=(+g.aantal||1);map[k].w++}));return Object.values(map).sort((a,b)=>b.g-a.g||a.naam.localeCompare(b.naam,'nl'))}
 function topHTML(t){const l=scorers(t),max=l[0]?.g||1,ps=tp(t),nn=x=>String(x||'').toLowerCase().trim();
  return `<section class="s"><div class="wrap"><div class="top"><h2>Topschutters</h2>${l.length?`<span class="hint">${l.reduce((a,s)=>a+s.g,0)} doelpunten · ${l.length} doelpuntenmakers</span>`:''}</div>
  ${l.length?`<ol class="ts">${l.map((s,i)=>{const p=ps.find(x=>nn(x.naam)===nn(s.naam));return `<li${i>=10?' class="more" hidden':''}><span class="rk">${i+1}</span>${p?avHTML(p):`<div class="av">${esc(s.naam.slice(0,1).toUpperCase())}</div>`}<div><b>${esc(s.naam)}</b><span class="tsub">${s.w} ${s.w===1?'wedstrijd':'wedstrijden'} met een doelpunt</span><span class="bar"><i style="width:${(s.g/max*100).toFixed(1)}%"></i></span></div><span class="tg">${s.g}</span></li>`}).join('')}</ol>${l.length>10?`<button class="sm" style="margin-top:12px" data-moresc>Toon alle ${l.length}</button>`:''}`:'<p class="empty">Nog geen doelpuntenmakers ingevuld. Vul ze in bij een wedstrijd via Bewerken.</p>'}</div></section>`}
 const crow=(n,k)=>`<div class="gr"><input class="gn" list="dlp" value="${esc(n)}" placeholder="Naam speler" aria-label="Naam speler met kaart"><select class="ck2" aria-label="Kleur kaart"><option value="geel" ${k!=='rood'?'selected':''}>Geel</option><option value="rood" ${k==='rood'?'selected':''}>Rood</option></select><button type="button" class="sm" data-delgoal aria-label="Verwijderen">×</button></div>`;
 const kc=k=>`<i class="kc ${k==='rood'?'kr':'ky'}" aria-label="${k==='rood'?'rode':'gele'} kaart"></i>`;
-const kl=m=>(m.kaarten||[]).filter(c=>c&&c.naam).map(c=>kc(c.kleur)+esc(c.naam)).join(', ');
+const kl=m=>(m.kaarten||[]).filter(c=>c&&c.naam).map(c=>`<span class="chip" title="${c.kleur==='rood'?'Rode':'Gele'} kaart">${kc(c.kleur)}<em>${esc(c.naam)}</em></span>`).join('');
+const evs=m=>scl(m)||kl(m)?`<span class="evs">${scl(m)}${kl(m)}</span>`:'';
 function cardsHTML(t){const map={},ps=tp(t),nn=x=>String(x||'').toLowerCase().trim();
  tm(t).forEach(m=>(m.kaarten||[]).forEach(c=>{const n=String(c?.naam||'').trim();if(!n)return;const k=n.toLowerCase();(map[k]=map[k]||{naam:n,y:0,r:0})[c.kleur==='rood'?'r':'y']++}));
  const l=Object.values(map).sort((a,b)=>b.r-a.r||b.y-a.y||a.naam.localeCompare(b.naam,'nl')),ty=l.reduce((a,x)=>a+x.y,0),tr=l.reduce((a,x)=>a+x.r,0);
@@ -317,7 +323,7 @@ function board(m,title,link,t){
  const head=title?`<h3 class="bh">${t?logo(t):''}${esc(title)}</h3>`:'';
  if(!m)return `<div class="board">${head}<p>Nog geen uitslagen.</p>${link||''}</div>`;
  const[a,b,x,y]=sides(m),r=res(m);
- return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta"><span class="badge ${r}">${RN[r]}</span> · ${esc(fmtY(m.datum))}${m.competitie?' · '+esc(m.competitie):''}</p>${scl(m)?`<p class="meta" style="opacity:.85">Doelpunten: ${scl(m)}</p>`:''}${link||''}</div>`;
+ return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta"><span class="badge ${r}">${RN[r]}</span> · ${esc(fmtY(m.datum))}${m.competitie?' · '+esc(m.competitie):''}</p>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}${link||''}</div>`;
 }
 function stats(t){
  const pl=tm(t).filter(played),c={W:0,G:0,V:0};let gv=0,gt=0;
@@ -326,7 +332,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${scl(m)?`<br><span class="c gs">Doelpunten: ${scl(m)}</span>`:''}${kl(m)?`<br><span class="c gs">Kaarten: ${kl(m)}</span>`:''}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${evs(m)}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
