@@ -203,6 +203,8 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .spc>a,.spc>img,.spc>span{display:grid;place-items:center;width:100%;height:100%;text-decoration:none}
 .spc img{max-width:100%;max-height:100%;object-fit:contain}.spc span{font:700 20px "Barlow Condensed",sans-serif;color:#14201a;text-align:center}
 .spc .ed{position:absolute;bottom:6px;right:6px;background:#fff}
+.ml .tm{display:block;font:800 18px "Barlow Condensed",sans-serif;color:var(--ink)}
+@media(max-width:520px){.ml .tm{display:inline;margin-left:6px}}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -347,7 +349,7 @@ function board(m,title,link,t){
  const head=title?`<h3 class="bh">${t?logo(t):''}${esc(title)}</h3>`:'';
  if(!m)return `<div class="board">${head}<p>Nog geen uitslagen.</p>${link||''}</div>`;
  const[a,b,x,y]=sides(m),r=res(m);
- return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta"><span class="badge ${r}">${RN[r]}</span> · ${esc(fmtY(m.datum))}${m.competitie?' · '+esc(m.competitie):''}</p>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}${link||''}</div>`;
+ return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta"><span class="badge ${r}">${RN[r]}</span> · ${esc(fmtY(m.datum))}${m.tijd?' · '+esc(m.tijd):''}${m.competitie?' · '+esc(m.competitie):''}</p>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}${link||''}</div>`;
 }
 function stats(t){
  const pl=tm(t).filter(played),c={W:0,G:0,V:0};let gv=0,gt=0;
@@ -356,7 +358,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${evs(m)}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${evs(m)}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
@@ -414,7 +416,7 @@ function team(t){
  const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
  return `<section class="hero"><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
- <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
+ <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div><span class="nr">${esc(x.nummer)}</span>${age(x.geboren)!==null?` <span class="ag">· ${age(x.geboren)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
