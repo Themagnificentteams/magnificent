@@ -205,6 +205,7 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .spc .ed{position:absolute;bottom:6px;right:6px;background:#fff}
 .ml .tm{display:block;font:800 18px "Barlow Condensed",sans-serif;color:var(--ink)}
 @media(max-width:520px){.ml .tm{display:inline;margin-left:6px}}
+.ml .loc{display:block}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -276,11 +277,11 @@ const PL={Doelman:'Doelmannen',Verdediger:'Verdedigers',Middenvelder:'Middenveld
 const TEAMS=['t1','t2'],HASH={t1:'ploeg-1',t2:'ploeg-2'},DEF={t1:'The Magnificent 7',t2:'The Magnificent 6.9'};
 const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4'];
 const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[200,205],[280,205],[115,95],[205,95]];
-const S={players:[],matches:[],news:[],events:[],sponsors:[],teams:{},club:{},msg:'Gegevens laden…'};
+const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],teams:{},club:{},msg:'Gegevens laden…'};
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
  players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
- matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text'],['doelpunten','Doelpuntenmakers','goals'],['kaarten','Gele en rode kaarten','cards']]],
+ matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['terrein','Terrein en adres','text'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text'],['doelpunten','Doelpuntenmakers','goals'],['kaarten','Gele en rode kaarten','cards']]],
  news:['bericht',[['titel','Titel','text'],['datum','Datum','date'],['tekst','Bericht','textarea']]],
  events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
  team:['Ploeginfo',[['naam','Naam van de ploeg','text'],['kleur','Ploegkleur','color'],['over','Over de ploeg','textarea'],['training','Trainingen','textarea'],['terrein','Terrein en adres','textarea'],['contact','Contact','textarea']]],
@@ -358,7 +359,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${evs(m)}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
@@ -389,7 +390,7 @@ function home(){
  <div class="two">${TEAMS.map(t=>board(playedDesc(t)[0],tname(t),`${kLine(t)}<a class="go" href="#${HASH[t]}">Naar ${esc(tname(t))} →</a>`,t)).join('')}</div>${note()}${msg()}</div></section>
 
  <section class="s"><div class="wrap"><div class="top"><h2>Volgende wedstrijden</h2><a class="more" href="#kalender">Volledige kalender →</a></div>
- <div class="two">${TEAMS.map(t=>{const l=upc(t);return `<div>${hd(t)}<ul class="nx">${l.length?l.map(m=>{const x=new Date((m.datum||'')+'T12:00');return `<li><span class="nd"><b>${isNaN(x)?'':x.getDate()}</b>${isNaN(x)?'':x.toLocaleDateString('nl-BE',{month:'short'})}</span><span><b>${esc(sides(m)[0])} – ${esc(sides(m)[1])}</b><span class="c">${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${m.thuis?'Thuis':'Uit'}</span></span></li>`}).join(''):'<li class="empty">Geen wedstrijden gepland.</li>'}</ul></div>`}).join('')}</div></div></section>
+ <div class="two">${TEAMS.map(t=>{const l=upc(t);return `<div>${hd(t)}<ul class="nx">${l.length?l.map(m=>{const x=new Date((m.datum||'')+'T12:00');return `<li><span class="nd"><b>${isNaN(x)?'':x.getDate()}</b>${isNaN(x)?'':x.toLocaleDateString('nl-BE',{month:'short'})}</span><span><b>${esc(sides(m)[0])} – ${esc(sides(m)[1])}</b><span class="c">${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${m.thuis?'Thuis':'Uit'}</span>${m.terrein?`<span class="c">${esc(m.terrein)}</span>`:''}</span></li>`}).join(''):'<li class="empty">Geen wedstrijden gepland.</li>'}</ul></div>`}).join('')}</div></div></section>
 
  <section class="s alt"><div class="wrap"><div class="top"><h2>Klassement en topschutters</h2><a class="more" href="#klassement">Volledig klassement →</a></div>
  <div class="two">${TEAMS.map(t=>{const k=kTeam(t),top=scorers(t).slice(0,3),ps=tp(t),nn=x=>String(x||'').toLowerCase().trim();
@@ -421,7 +422,7 @@ function team(t){
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div><span class="nr">${esc(x.nummer)}</span>${age(x.geboren)!==null?` <span class="ag">· ${age(x.geboren)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
  </div></section>
- <section class="s alt"><div class="wrap"><div class="top"><h2>Wedstrijden</h2><button class="add ed" data-new="matches">+ Wedstrijd</button></div>${stats(t)}
+ <section class="s alt"><div class="wrap"><div class="top"><div><h2>Wedstrijden</h2>${syncNote()}</div><div class="btns"><button class="dark ed" data-sync>Nu bijwerken vanaf AVVV</button><button class="add ed" data-new="matches">+ Wedstrijd</button></div></div>${stats(t)}
  <h3 class="sub">Komende wedstrijden</h3><ul class="ml">${up.length?up.map(m=>li(m,1)).join(''):'<li class="empty">Geen komende wedstrijden.</li>'}</ul>
  <h3 class="sub">Gespeeld</h3><ul class="ml">${dn.length?dn.map(m=>li(m,1)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul></div></section>
  ${topHTML(t)}
@@ -451,7 +452,7 @@ let calM=new Date(new Date().getFullYear(),new Date().getMonth(),1),calSel='';
 const pad=n=>String(n).padStart(2,'0');
 const KIND={Wedstrijd:'#e8b923',Training:'#0b9a9e',Activiteit:'#d9467a',Vergadering:'#7a5cd6',Andere:'#8a9a90'};
 function allItems(){
- return [...S.matches.map(m=>({k:'matches',id:m.id,datum:m.datum,tijd:m.tijd||'',titel:`${sides(m)[0]} – ${sides(m)[1]}`,team:m.team,soort:'Wedstrijd',plaats:(m.thuis?'Thuis':'Uit')+(m.competitie?' · '+m.competitie:''),uit:played(m)?`${sides(m)[2]}–${sides(m)[3]}`:''})),
+ return [...S.matches.map(m=>({k:'matches',id:m.id,datum:m.datum,tijd:m.tijd||'',titel:`${sides(m)[0]} – ${sides(m)[1]}`,team:m.team,soort:'Wedstrijd',plaats:(m.thuis?'Thuis':'Uit')+(m.terrein?' · '+m.terrein:''),uit:played(m)?`${sides(m)[2]}–${sides(m)[3]}`:''})),
   ...S.events.map(e=>({k:'events',id:e.id,datum:e.datum,tijd:e.tijd||'',titel:e.titel,team:e.team,soort:e.soort||'Andere',plaats:e.plaats||'',info:e.info||''}))]
   .filter(i=>i.datum).sort((a,b)=>(a.datum+a.tijd).localeCompare(b.datum+b.tijd));
 }
@@ -491,6 +492,12 @@ function klassement(){
  <div class="two">${TEAMS.map(t=>{const k=kTeam(t);return `<div class="board"><h3 class="bh">${logo(t)}${esc(tname(t))}</h3>${k?`<div class="kbig"><span class="num">${k.rij.pos}e</span><span>${esc(afd(k.afd.naam))}<br><b>${k.rij.pt} punten</b> uit ${k.rij.gesp} wedstrijden</span></div><p class="meta">Laatste 5 wedstrijden, recentste eerst: ${vormHTML(k.rij.vorm)}</p>`:`<p>${K.err?'Niet beschikbaar':'Laden…'}</p>`}</div>`}).join('')}</div>
  <p class="note">Live van AVVV Vriendenclubs Antwerpen${when?' · bijgewerkt om '+when:''} · <a href="https://www.vriendenclubsantwerpen.be/index.php?view=klassement_db&id=7">bron</a></p></div></section>${body}`;
 }
+
+function syncNote(){const st=S.sync_status?.[0];if(!st?.laatste)return '';const d=new Date(st.laatste);return `<p class="hint" style="margin:6px 0 0">Automatisch bijgewerkt vanaf AVVV · ${esc(d.toLocaleDateString('nl-BE',{day:'numeric',month:'short'}))} om ${esc(d.toLocaleTimeString('nl-BE',{hour:'2-digit',minute:'2-digit'}))}</p>`}
+async function syncNu(btn){if(!CFG.url)return;btn.disabled=true;btn.textContent='Bezig met bijwerken…';
+ try{const r=await fetch(CFG.url+'/functions/v1/avvv-sync?force=1',{method:'POST'});const d=await r.json();if(!r.ok||d.error)throw new Error(d.error||r.status);
+  await Promise.all(['matches','sync_status'].map(load));render();toast(d.overgeslagen?'Net nog bijgewerkt, alles is up-to-date.':'Bijgewerkt: '+(d.resultaat||'klaar'))}
+ catch(e){toast('Bijwerken mislukt. Probeer het later opnieuw.');btn.disabled=false;btn.textContent='Nu bijwerken vanaf AVVV'}}
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
@@ -521,6 +528,7 @@ document.addEventListener('click',e=>{
  const n=e.target.closest('[data-new]');if(n)return openDlg(n.dataset.new);
  const k=e.target.closest('[data-k]');if(k)return openDlg(k.dataset.k,k.dataset.id);
  const l=e.target.closest('[data-lu]');if(l)return openLu(l.dataset.lu);
+ const sy=e.target.closest('[data-sync]');if(sy)return syncNu(sy);
  if(e.target.closest('[data-addcard]')){$('#cards').insertAdjacentHTML('beforeend',crow('','geel'));$('#cards .gr:last-child .gn').focus();return}
  if(e.target.closest('[data-addgoal]')){$('#goals').insertAdjacentHTML('beforeend',grow('',1));$('#goals .gr:last-child .gn').focus();return gcount()}
  const dg=e.target.closest('[data-delgoal]');if(dg){dg.closest('.gr').remove();return gcount()}
@@ -656,8 +664,8 @@ const start=d=>{d=d||{};if(d.edit)setEdit(true);if(d.dlg)openDlg(d.dlg.k,d.dlg.i
 render();
 h?.ready?h.ready(start):start(h?.data);
 
-const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors'];let sb=null,admin=false,session=null;
-async function load(t){const{data,error}=await sb.from(t).select('*');if(error){if(t==='sponsors'){S.sponsors=[];return}throw error}
+const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status'];let sb=null,admin=false,session=null;
+async function load(t){const{data,error}=await sb.from(t).select('*');if(error){if(t==='sponsors'||t==='sync_status'){S[t]=[];return}throw error}
  if(t==='club')S.club=data[0]||{};else if(t==='teams')S.teams=Object.fromEntries(data.map(r=>[r.id,r]));else S[t]=data;}
 const clean=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=v===undefined?null:v;delete r.id;return r};
 const mkdb=()=>({doc:path=>{const[t,id0]=path.split('/'),id=t==='club'?1:id0;
