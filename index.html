@@ -411,7 +411,7 @@ function kalender(){
 const K={data:null,err:false,busy:false};
 const kn=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const afd=x=>String(x||'').toLowerCase().split(' ').map((w,i)=>i===0?w.charAt(0).toUpperCase()+w.slice(1):w.length===1?w.toUpperCase():w).join(' ');
-async function loadK(){if(K.busy||!CFG.url)return;K.busy=true;try{const r=await fetch(CFG.url+'/functions/v1/klassement');const d=await r.json();if(!r.ok||!d.afdelingen)throw 0;K.data=d;K.err=false}catch(e){K.err=true}K.busy=false;render()}
+async function loadK(){try{if(K.busy||!CFG.url)return}catch(e){return}K.busy=true;try{const r=await fetch(CFG.url+'/functions/v1/klassement');const d=await r.json();if(!r.ok||!d.afdelingen)throw 0;K.data=d;K.err=false}catch(e){K.err=true}K.busy=false;render()}
 function kTeam(t){if(!K.data)return null;for(const a of K.data.afdelingen){const r=a.rijen.find(x=>kn(x.team)===kn(tname(t)));if(r)return{afd:a,rij:r}}return null}
 const vormHTML=v=>`<span class="vd">${(v||[]).map(x=>`<i class="vd-${x}" title="${x==='w'?'Gewonnen':x==='v'?'Verloren':'Gelijk'}"></i>`).join('')}</span>`;
 const kLine=t=>{const k=kTeam(t);return k?`<a class="kline" href="#klassement"><b>${k.rij.pos}e</b> in ${esc(afd(k.afd.naam))} · ${k.rij.pt} punten</a>`:''};
