@@ -3,7 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>The Magnificent</title>
+<title>The Magnificent Teams</title>
+<meta name="description" content="Uitslagen, kalender, klassement en spelers van The Magnificent 7 en The Magnificent 6.9.">
+<meta name="theme-color" content="#1d6a3a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Magnificent Teams">
+<meta property="og:title" content="The Magnificent Teams">
+<meta property="og:description" content="Uitslagen, kalender, klassement en spelers van The Magnificent 7 en The Magnificent 6.9.">
+<meta property="og:url" content="https://themagnificentteams.github.io/magnificent/">
+<meta property="og:image" content="https://themagnificentteams.github.io/magnificent/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://themagnificentteams.github.io/magnificent/og.png">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-title" content="Magnificent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -232,6 +248,7 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .lvk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:6px}.lvk select{min-width:0}.kbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px}.kbtn .kc{width:12px;height:16px;margin:0}
 @media(max-width:420px){.lvk{grid-template-columns:1fr 1fr}.lvk select{grid-column:1/-1}}
 .livebtn{color:#d71920!important;border-color:#d71920!important}
+#priv p{margin:0}.fp{margin:14px 0 0}.plink{background:none;border:0;color:#fff;text-decoration:underline;padding:0;min-height:auto;font-weight:600;font-size:14px}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -284,6 +301,12 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 <label>Foto's<input type="file" id="bulkf" accept="image/*" multiple></label>
 <p class="hint" id="bulkr" style="white-space:pre-line"></p>
 <div class="acts"><button type="button" class="cancel" data-close>Sluiten</button><button type="button" class="add" id="bulkgo">Uploaden</button></div></div></div>
+<div class="ov" id="priv"><div class="panel"><h3>Privacy</h3>
+<p>Op deze website tonen we, om onze ploegen voor te stellen: de naam, foto, leeftijd, positie en ploeg van spelers en staf, en hun doelpunten, kaarten en opstellingen.</p>
+<p>De kalender, uitslagen, doelpuntenmakers, kaarten en het klassement komen van de openbare website van AVVV Vriendenclubs Antwerpen.</p>
+<p>Geboortedatums worden niet openbaar getoond: bezoekers zien alleen de leeftijd. Alleen de beheerders van de club kunnen de gegevens aanpassen.</p>
+<p>We gebruiken geen advertenties en geen volgcookies. Wil je dat je foto of gegevens worden aangepast of verwijderd? Laat het weten aan het bestuur<span id="privmail"></span>.</p>
+<div class="acts"><button type="button" class="cancel" data-close>Sluiten</button></div></div></div>
 <div class="ov" id="live"><div class="panel"><h3>Live score</h3><div id="lvbody" style="display:grid;gap:14px"></div></div></div>
 <div class="ov" id="auth"><form class="panel" id="af" novalidate><h3>Inloggen voor beheerders</h3>
 <p class="hint">Alleen nodig om spelers, uitslagen en de kalender aan te passen. Bekijken kan iedereen zonder account.</p>
@@ -315,6 +338,7 @@ const F={
  club:['Clubinfo',[['naam','Naam van de club (header, titel en voettekst)','text'],['kleur','Clubkleur','color'],['over','Voorstelling van de club (spelerspagina)','textarea'],['voet','Voettekst onderaan (leeg = clubnaam)','textarea'],['terrein','Terrein (naam)','text'],['adres','Adres van het terrein','textarea'],['contact','Contactpersoon','text'],['telefoon','Telefoon','text'],['email','E-mailadres','text'],['instagram','Instagram (link of @naam)','text'],['facebook','Facebook (link of paginanaam)','text']]],
  sponsors:['sponsor',[['naam','Naam sponsor','text'],['url','Website (https://…)','text'],['volgorde','Volgorde (1 = eerst)','number'],['logo','Logo','photo']]]
 };
+const pAge=x=>x&&x.leeftijd!=null?x.leeftijd:age(x?.geboren);
 const age=b=>{if(!b||!/^\d{4}-\d\d-\d\d$/.test(b))return null;const t=new Date(),[y,m,d]=b.split('-').map(Number);let a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a>=0&&a<120?a:null};
 const today=()=>{const t=new Date();return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0')};
 const fmt=d=>{if(!d)return'';const x=new Date(d+'T12:00');return isNaN(x)?d:x.toLocaleDateString('nl-BE',{weekday:'short',day:'numeric',month:'short'})};
@@ -480,7 +504,7 @@ function team(t){
  <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
- ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div>${isStaf(x)?`<span class="rbs rbi">${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${age(x.geboren)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${age(x.geboren)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div>${isStaf(x)?`<span class="rbs rbi">${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
  </div></section>
  <section class="s alt"><div class="wrap"><div class="top"><div><h2>Wedstrijden</h2>${syncNote()}</div><div class="btns"><button class="dark ed" data-sync>Nu bijwerken vanaf AVVV</button><button class="add ed" data-new="matches">+ Wedstrijd</button></div></div>${stats(t)}
  <h3 class="sub">Komende wedstrijden</h3><ul class="ml">${up.length?up.map(m=>li(m,1)).join(''):'<li class="empty">Geen komende wedstrijden.</li>'}</ul>
@@ -506,7 +530,7 @@ function spelers(){
  <section class="s"><div class="wrap"><div class="top"><div class="chips">${chips.map(([v,l])=>`<button class="chip" data-fil="${v}" aria-pressed="${fil===v}">${esc(l)}</button>`).join('')}</div>
  <div class="btns"><button class="add" data-edit>${edit?'Klaar met bewerken':'Spelers bewerken'}</button><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  <p class="hint" style="margin:-8px 0 8px">${edit?'Tik op een speler om naam, foto, positie, ploeg en omschrijving aan te passen.':`${ps.length} spelers`}</p>
- ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${isStaf(x)?`<span class="rbs">${rolB(x)}</span>`:''}${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,age(x.geboren)!==null?age(x.geboren)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${x.team==='beide'?` · <span class="tt">${TEAMS.map(t=>logo(t)).join('')}Beide ploegen</span>`:isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${isStaf(x)?`<span class="rbs">${rolB(x)}</span>`:''}${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,pAge(x)!==null?pAge(x)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${x.team==='beide'?` · <span class="tt">${TEAMS.map(t=>logo(t)).join('')}Beide ploegen</span>`:isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
  </div></section>`;
 }
 
@@ -569,7 +593,8 @@ function render(){
  $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
  $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
  $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
- document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'');
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-open="priv">Privacy</button></p>`;
+ {const pm=$('#privmail');if(pm)pm.textContent=S.club.email?' via '+S.club.email:'';}
  $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
 }
@@ -727,7 +752,7 @@ render();
 h?.ready?h.ready(start):start(h?.data);
 
 const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status'];let sb=null,admin=false,session=null;
-async function load(t){const{data,error}=await sb.from(t).select('*');if(error){if(t==='sponsors'||t==='sync_status'){S[t]=[];return}throw error}
+async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(t==='sponsors'||t==='sync_status'){S[t]=[];return}throw error}
  if(t==='club')S.club=data[0]||{};else if(t==='teams')S.teams=Object.fromEntries(data.map(r=>[r.id,r]));else S[t]=data;}
 const clean=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=v===undefined?null:v;delete r.id;return r};
 const mkdb=()=>({doc:path=>{const[t,id0]=path.split('/'),id=t==='club'?1:id0;
@@ -737,7 +762,7 @@ const mkassets=()=>({upload:async blob=>{const p=newId()+(blob.type==='image/png
 async function checkAdmin(){
  session=(await sb.auth.getSession()).data.session;admin=false;
  if(session){const{data}=await sb.from('admins').select('email').eq('email',String(session.user.email||'').toLowerCase());admin=!!data?.length;if(!admin)toast('Dit account heeft geen beheerrechten.')}
- db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);
+ db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);try{await load('players');render()}catch(e){}
  $('#login').textContent=session?'Uitloggen':'Inloggen';if(!admin&&edit)setEdit(false);
 }
 $('#login').addEventListener('click',async()=>{if(!sb)return;if(session){await sb.auth.signOut();await checkAdmin();toast('Uitgelogd')}else{$('#aerr').textContent='';open('auth');setTimeout(()=>$('#ae').focus(),30)}});
