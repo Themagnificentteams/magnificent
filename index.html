@@ -249,6 +249,19 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 @media(max-width:420px){.lvk{grid-template-columns:1fr 1fr}.lvk select{grid-column:1/-1}}
 .livebtn{color:#d71920!important;border-color:#d71920!important}
 #priv p{margin:0}.fp{margin:14px 0 0}.plink{background:none;border:0;color:#fff;text-decoration:underline;padding:0;min-height:auto;font-weight:600;font-size:14px}
+.rb-s{background:#d71920}.rb-w{background:#f08a00}
+.schb{background:var(--bg);border:1px solid var(--line);border-left:5px solid #d71920;border-radius:12px;padding:12px 14px;margin:0 0 16px;display:grid;gap:6px}.schb p{margin:0}p.schb{display:block}.schb .rb{display:inline-block}.schb .c{color:var(--mute);font-size:14px}
+[data-prof],.sc{cursor:pointer}
+#prof .panel,#profbody{width:min(620px,100%)}.prh{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
+.prp{width:110px;height:136px;border-radius:14px;overflow:hidden;background:var(--pitch);display:grid;place-items:center}.prp img{width:100%;height:100%;object-fit:cover}.prp span{font:800 48px "Barlow Condensed",sans-serif;color:#fff}
+#profbody h3{font-size:30px;margin:4px 0}#profbody .c{color:var(--mute);margin:2px 0;font-size:15px}#profbody .pre{white-space:pre-line;margin:0}
+.pst h4{margin:4px 0 6px;font-size:16px}.ps5{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:0 0 6px!important}.ps5 div{background:var(--card)!important}
+.pgl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
+.besbtn{border-color:var(--acc)!important}.bl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.bl li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:6px 6px 6px 12px}.bl li.c{background:none;color:var(--mute);padding:0}
+.mbl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.mbl li{background:var(--card);border-radius:14px;padding:14px;display:grid;gap:10px}.mbl b{display:block;font-size:18px;margin:2px 0}.mbl .c{display:block;color:var(--mute);font-size:14px}
+.mbb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mb{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-height:48px;font-size:15px}
+.mb-ja.on{background:#1fa055;border-color:#1fa055;color:#fff}.mb-misschien.on{background:#e8b923;border-color:#e8b923;color:#1a1a1a}.mb-nee.on{background:#d71920;border-color:#d71920;color:#fff}
+@media(max-width:520px){.prh{grid-template-columns:84px minmax(0,1fr)}.prp{width:84px;height:104px}.ps5 .num{font-size:24px}}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -307,6 +320,8 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 <p>Geboortedatums worden niet openbaar getoond: bezoekers zien alleen de leeftijd. Alleen de beheerders van de club kunnen de gegevens aanpassen.</p>
 <p>We gebruiken geen advertenties en geen volgcookies. Wil je dat je foto of gegevens worden aangepast of verwijderd? Laat het weten aan het bestuur<span id="privmail"></span>.</p>
 <div class="acts"><button type="button" class="cancel" data-close>Sluiten</button></div></div></div>
+<div class="ov" id="prof"><div class="panel" id="profbody"></div></div>
+<div class="ov" id="bes"><div class="panel"><h3>Beschikbaarheid</h3><div id="besbody" style="display:grid;gap:12px"></div></div></div>
 <div class="ov" id="live"><div class="panel"><h3>Live score</h3><div id="lvbody" style="display:grid;gap:14px"></div></div></div>
 <div class="ov" id="auth"><form class="panel" id="af" novalidate><h3>Inloggen voor beheerders</h3>
 <p class="hint">Alleen nodig om spelers, uitslagen en de kalender aan te passen. Bekijken kan iedereen zonder account.</p>
@@ -327,7 +342,7 @@ const PL={Doelman:'Doelmannen',Verdediger:'Verdedigers',Middenvelder:'Middenveld
 const TEAMS=['t1','t2'],HASH={t1:'ploeg-1',t2:'ploeg-2'},DEF={t1:'The Magnificent 7',t2:'The Magnificent 6.9'};
 const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4'];
 const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[200,205],[280,205],[115,95],[205,95]];
-const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],teams:{},club:{},msg:'Gegevens laden…'};
+const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],teams:{},club:{},msg:'Gegevens laden…'};
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
  players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['coach','Coach','checkbox'],['afgevaardigde','Afgevaardigde','checkbox'],['bestuur','Bestuur','checkbox'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
@@ -359,7 +374,7 @@ const inT=(p,t)=>p.team===t||p.team==='beide';
 const hasT=p=>isTeam(p.team)||p.team==='beide';
 const tp=t=>S.players.filter(p=>inT(p,t)).sort(byNr);
 const tm=t=>S.matches.filter(m=>m.team===t);
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':'home'};
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
 const isTeam=v=>v==='t1'||v==='t2';
 let fil='';
 const isColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
@@ -394,10 +409,10 @@ const crow=(n,k)=>`<div class="gr"><input class="gn" list="dlp" value="${esc(n)}
 const kc=k=>`<i class="kc ${k==='rood'?'kr':'ky'}" aria-label="${k==='rood'?'rode':'gele'} kaart"></i>`;
 const kl=m=>(m.kaarten||[]).filter(c=>c&&c.naam).map(c=>`<span class="kk">${kc(c.kleur)}<em>${esc(c.naam)}</em></span>`).join('<span class="sep">, </span>');
 const evs=m=>{const g=scl(m),k=kl(m);return g||k?`<span class="evs">${g?`<span class="evr"><span class="evl">${BALL}Doelpunten</span><span class="evv">${g}</span></span>`:''}${k?`<span class="evr"><span class="evl"><i class="kc ky"></i>Kaarten</span><span class="evv">${k}</span></span>`:''}</span>`:''};
-function cardsHTML(t){const map={},ps=tp(t),nn=x=>String(x||'').toLowerCase().trim();
+function cardsHTML(t){const map={},ps=tp(t);const sch=ps.filter(susp),warn=ps.filter(x=>!susp(x)&&cardCount(x).y%3===2);
  tm(t).forEach(m=>(m.kaarten||[]).forEach(c=>{const n=String(c?.naam||'').trim();if(!n)return;const k=n.toLowerCase();(map[k]=map[k]||{naam:n,y:0,r:0})[c.kleur==='rood'?'r':'y']++}));
  const l=Object.values(map).sort((a,b)=>b.r-a.r||b.y-a.y||a.naam.localeCompare(b.naam,'nl')),ty=l.reduce((a,x)=>a+x.y,0),tr=l.reduce((a,x)=>a+x.r,0);
- return `<section class="s alt"><div class="wrap"><div class="top"><h2>Kaarten</h2>${l.length?`<span class="hint">${kc('geel')}${ty} geel · ${kc('rood')}${tr} rood</span>`:''}</div>
+ return `<section class="s alt"><div class="wrap"><div class="top"><h2>Kaarten</h2>${l.length?`<span class="hint">${kc('geel')}${ty} geel · ${kc('rood')}${tr} rood</span>`:''}</div>${sch.length||warn.length?`<div class="schb">${sch.map(x=>`<p><span class="rb rb-s">Geschorst</span> <b>${esc(x.naam)}</b> <span class="c">${esc(susp(x).info||'')}</span></p>`).join('')}${warn.map(x=>`<p><span class="rb rb-w">Let op</span> <b>${esc(x.naam)}</b> <span class="c">heeft ${cardCount(x).y} gele kaarten: bij de volgende volgt een schorsing</span></p>`).join('')}<p class="hint">Schorsingen volgens de officiële lijst van AVVV, automatisch bijgewerkt.</p></div>`:''}
  ${l.length?`<ul class="ts kt">${l.map(x=>{const p=ps.find(q=>nn(q.naam)===nn(x.naam));return `<li>${p?avHTML(p):`<div class="av">${esc(x.naam.slice(0,1).toUpperCase())}</div>`}<b>${esc(x.naam)}</b><span class="kn">${kc('geel')}${x.y}</span><span class="kn">${kc('rood')}${x.r}</span></li>`}).join('')}</ul>`:'<p class="empty">Nog geen kaarten ingevuld. Vul ze in bij een wedstrijd via Bewerken.</p>'}</div></section>`}
 function board(m,title,link,t){
  const head=title?`<h3 class="bh">${t?logo(t):''}${esc(title)}</h3>`:'';
@@ -412,7 +427,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${tools?`<span class="b">${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${tools?`<span class="b">${isAdm()&&!p?(()=>{const t2=tp(m.team),c={ja:0,misschien:0,nee:0};t2.forEach(q=>{const b=besOf(m.id,q.id);if(b)c[b]++});return `<button class="sm besbtn" data-bes="${esc(m.id)}">Beschikbaar: ✓${c.ja} ?${c.misschien} ✗${c.nee}</button>`})():''}${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
@@ -504,7 +519,7 @@ function team(t){
  <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
- ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div>${isStaf(x)?`<span class="rbs rbi">${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc" data-prof="${esc(x.id)}">${avHTML(x)}<div>${isStaf(x)||warnB(x)?`<span class="rbs rbi">${warnB(x)}${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
  </div></section>
  <section class="s alt"><div class="wrap"><div class="top"><div><h2>Wedstrijden</h2>${syncNote()}</div><div class="btns"><button class="dark ed" data-sync>Nu bijwerken vanaf AVVV</button><button class="add ed" data-new="matches">+ Wedstrijd</button></div></div>${stats(t)}
  <h3 class="sub">Komende wedstrijden</h3><ul class="ml">${up.length?up.map(m=>li(m,1)).join(''):'<li class="empty">Geen komende wedstrijden.</li>'}</ul>
@@ -517,6 +532,17 @@ function team(t){
 }
 const rolB=x=>(x.coach?'<span class="rb rb-c">Coach</span>':'')+(x.afgevaardigde?'<span class="rb rb-a">Afgevaardigde</span>':'')+(x.bestuur?'<span class="rb rb-b">Bestuur</span>':'');
 const isStaf=x=>!!(x.coach||x.bestuur||x.afgevaardigde);
+
+const nn=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
+const susp=p=>S.schorsingen.find(x=>nn(x.naam)===nn(p.naam));
+function cardCount(p){let y=0,r=0;S.matches.forEach(m=>(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++}));return{y,r}}
+const warnB=x=>{const s2=susp(x);if(s2)return `<span class="rb rb-s" title="${esc(s2.info||'')}">Geschorst</span>`;const c=cardCount(x);return c.y%3===2?'<span class="rb rb-w" title="Nog één gele kaart tot een schorsing">Let op: 2× geel</span>':''};
+const besOf=(mid,pid)=>(S.beschikbaarheid.find(b=>b.match_id===mid&&b.player_id===pid)||{}).status||'';
+const BES={ja:'Ik ben er',misschien:'Misschien',nee:'Ik kan niet'};
+const isAdm=()=>{try{return admin}catch(e){return false}};
+const getSb=()=>{try{return sb}catch(e){return null}};
+const myTok=()=>{try{return localStorage.getItem('mag-token')||''}catch(e){return ''}};
+const meLink=p=>location.origin+location.pathname+'#mijn-'+p.token;
 const tcol=t=>isColor(S.teams[t]?.kleur)?S.teams[t].kleur:'#0b9a9e';
 function spelers(){
  const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!hasT(p):fil==='staf'?isStaf(p):inT(p,fil)));
@@ -530,7 +556,7 @@ function spelers(){
  <section class="s"><div class="wrap"><div class="top"><div class="chips">${chips.map(([v,l])=>`<button class="chip" data-fil="${v}" aria-pressed="${fil===v}">${esc(l)}</button>`).join('')}</div>
  <div class="btns"><button class="add" data-edit>${edit?'Klaar met bewerken':'Spelers bewerken'}</button><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  <p class="hint" style="margin:-8px 0 8px">${edit?'Tik op een speler om naam, foto, positie, ploeg en omschrijving aan te passen.':`${ps.length} spelers`}</p>
- ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${isStaf(x)?`<span class="rbs">${rolB(x)}</span>`:''}${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,pAge(x)!==null?pAge(x)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${x.team==='beide'?` · <span class="tt">${TEAMS.map(t=>logo(t)).join('')}Beide ploegen</span>`:isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${isStaf(x)||warnB(x)?`<span class="rbs">${warnB(x)}${rolB(x)}</span>`:''}${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,pAge(x)!==null?pAge(x)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${x.team==='beide'?` · <span class="tt">${TEAMS.map(t=>logo(t)).join('')}Beide ploegen</span>`:isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
  </div></section>`;
 }
 
@@ -584,18 +610,47 @@ async function syncNu(btn){if(!CFG.url)return;btn.disabled=true;btn.textContent=
  try{const r=await fetch(CFG.url+'/functions/v1/avvv-sync?force=1',{method:'POST'});const d=await r.json();if(!r.ok||d.error)throw new Error(d.error||r.status);
   await Promise.all(['matches','sync_status'].map(load));render();toast(d.overgeslagen?'Net nog bijgewerkt, alles is up-to-date.':'Bijgewerkt: '+(d.resultaat||'klaar'))}
  catch(e){toast('Bijwerken mislukt. Probeer het later opnieuw.');btn.disabled=false;btn.textContent='Nu bijwerken vanaf AVVV'}}
+
+function openProf(id){const p=S.players.find(x=>x.id===id);if(!p)return;const teams=p.team==='beide'?TEAMS:isTeam(p.team)?[p.team]:[];
+ const st=t=>{let basis=0,wissel=0,goals=0,y=0,r=0;const gl=[];tm(t).forEach(m=>{const i=(m.opstelling||[]).indexOf(p.id);if(i>-1)i<11?basis++:wissel++;(m.doelpunten||[]).forEach(g=>{if(nn(g.naam)===nn(p.naam)){goals+=(+g.aantal||1);gl.push([m,+g.aantal||1])}});(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++})});return{basis,wissel,goals,y,r,gl}};
+ const sp=susp(p),a=pAge(p);
+ $('#profbody').innerHTML=`<div class="prh"><div class="prp">${p.foto?`<img src="${esc(src(p.foto))}" alt="">`:`<span>${esc(p.nummer||'?')}</span>`}</div><div><div class="rbs rbi">${warnB(p)}${rolB(p)}</div><h3>${esc(p.naam)}</h3><p class="c">${[has(p.nummer)?'#'+esc(p.nummer):'',esc(p.positie||''),a!==null?a+' jaar':''].filter(Boolean).join(' · ')}</p><p class="c">${teams.map(t=>`<span class="tt">${logo(t)}${esc(tname(t))}</span>`).join(' ')}</p></div></div>
+ ${p.over?`<p class="pre">${esc(p.over)}</p>`:''}${sp?`<p class="schb"><span class="rb rb-s">Geschorst</span> ${esc(sp.info||'')}</p>`:''}
+ ${teams.map(t=>{const x=st(t);return `<div class="pst"><h4>${teams.length>1?esc(tname(t)):'Dit seizoen'}</h4><div class="stats ps5">${[[x.basis+x.wissel,'In de opstelling'],[x.goals,'Doelpunten'],[x.y,'Geel'],[x.r,'Rood']].map(q=>`<div><span class="num">${q[0]}</span><span>${q[1]}</span></div>`).join('')}</div>${x.basis+x.wissel?`<p class="c">${x.basis}× basis, ${x.wissel}× wissel</p>`:''}${x.gl.length?`<ul class="pgl">${x.gl.map(([m,n])=>`<li><span class="c">${esc(fmt(m.datum))}</span> ${esc(sides(m)[0])} – ${esc(sides(m)[1])}${n>1?` <b>${n}×</b>`:''}</li>`).join('')}</ul>`:''}</div>`}).join('')||'<p class="c">Nog niet aan een ploeg gekoppeld.</p>'}
+ <div class="acts">${isAdm()?`<button class="dark" data-k="players" data-id="${esc(p.id)}">Bewerken</button>`:''}<button class="cancel" data-close>Sluiten</button></div>`;
+ open('prof')}
+function openBes(mid){const m=S.matches.find(x=>x.id===mid);if(!m)return;const ps=tp(m.team),g={ja:[],misschien:[],nee:[],'':[]};ps.forEach(p=>g[besOf(mid,p.id)].push(p));
+ const row=p=>`<li><span>${esc(p.naam)}${susp(p)?' <span class="rb rb-s">Geschorst</span>':''}</span>${p.token?`<button class="sm" data-copy="${esc(meLink(p))}">Kopieer link</button>`:''}</li>`;
+ const all=ps.filter(p=>p.token).map(p=>`${p.naam}: ${meLink(p)}`).join('\n');
+ $('#besbody').innerHTML=`<p class="hint">${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${esc(sides(m)[0])} – ${esc(sides(m)[1])}</p>
+ ${[['ja','✓ Beschikbaar'],['misschien','? Misschien'],['nee','✗ Niet beschikbaar'],['','Nog niet geantwoord']].map(([k,l])=>`<div><b>${l} (${g[k].length})</b><ul class="bl">${g[k].map(row).join('')||'<li class="c">Niemand</li>'}</ul></div>`).join('')}
+ <p class="hint">Elke speler heeft een persoonlijke link waarmee hij zelf zijn beschikbaarheid voor alle komende wedstrijden aanduidt, zonder account. Stuur hem de link via WhatsApp.</p>
+ <div class="acts">${all?`<button class="dark" data-copy="${esc(all)}">Kopieer alle links</button>`:''}<button class="cancel" data-close>Sluiten</button></div>`;
+ open('bes')}
+const M={tok:'',data:null,err:false,busy:false};
+async function loadMijn(){const h=location.hash.slice(1);let tok=h.startsWith('mijn-')?h.slice(5):myTok();if(!tok){M.err='geen';render();return}
+ if(M.busy||(M.tok===tok&&M.data))return;M.busy=true;M.tok=tok;try{const{data,error}=await sb.rpc('mijn_beschikbaarheid',{p_token:tok});if(error)throw error;if(!data){M.err='ongeldig'}else{M.data=data;M.err=false;try{localStorage.setItem('mag-token',tok)}catch(e){}}}catch(e){M.err='fout'}M.busy=false;render()}
+function mijn(){if(!getSb()){return `<section class="hero"><div class="wrap"><h1>Mijn beschikbaarheid</h1><p>Laden…</p></div></section>`}
+ if(!M.data&&!M.err)loadMijn();
+ const d=M.data;
+ if(!d)return `<section class="hero"><div class="wrap"><h1>Mijn beschikbaarheid</h1><p>${M.err==='ongeldig'?'Deze link is niet (meer) geldig. Vraag je coach om je persoonlijke link.':M.err==='geen'?'Open de persoonlijke link die je van je coach kreeg.':M.err?'Er ging iets mis. Probeer het later opnieuw.':'Laden…'}</p></div></section>`;
+ return `<section class="hero"><div class="wrap"><p class="kick">${esc(cname())}</p><h1>Hallo ${esc(String(d.naam||'').split(' ')[0])}</h1><p>Laat per wedstrijd weten of je erbij bent. Je coach ziet je antwoord meteen. Je kunt het altijd nog wijzigen.</p></div></section>
+ <section class="s"><div class="wrap"><ul class="mbl">${(d.wedstrijden||[]).length?d.wedstrijden.map(w=>{const nm=tname(w.team),a=w.thuis?nm:w.tegenstander,b=w.thuis?w.tegenstander:nm;return `<li><div><span class="c">${esc(fmt(w.datum))}${w.tijd?' · '+esc(w.tijd):''} · ${w.thuis?'Thuis':'Uit'}</span><b>${esc(a)} – ${esc(b)}</b>${w.terrein?`<span class="c">${esc(w.terrein)}</span>`:''}</div><div class="mbb">${['ja','misschien','nee'].map(k=>`<button class="mb mb-${k}${w.status===k?' on':''}" data-mb="${k}" data-mid="${esc(w.id)}" aria-pressed="${w.status===k}">${BES[k]}</button>`).join('')}</div></li>`}).join(''):'<li class="c">Er zijn geen komende wedstrijden.</li>'}</ul>
+ <p class="hint" style="margin-top:16px">Bewaar deze pagina, of zet ze op je beginscherm. Ze staat ook in het menu onder "Mijn beschikbaarheid".</p></div></section>`}
+async function setMijn(mid,st){const w=(M.data?.wedstrijden||[]).find(x=>x.id===mid);if(!w)return;const old=w.status;w.status=st;render();
+ try{const{data,error}=await sb.rpc('zet_beschikbaarheid',{p_token:M.tok,p_match:mid,p_status:st});if(error||!data)throw error||0;toast('Opgeslagen: '+BES[st])}catch(e){w.status=old;render();toast('Opslaan mislukt. Probeer opnieuw.')}}
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
  const ch=isTeam(v)?HASH[v]:v;
- const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...TEAMS.map(t=>[HASH[t],tname(t)])];
+ const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...TEAMS.map(t=>[HASH[t],tname(t)]),...(myTok()?[['mijn','Mijn beschikbaarheid']]:[])];
  const lk=withLogo=>links.map(([h,l])=>{const t=TEAMS.find(x=>HASH[x]===h);return `<a href="#${h}" ${ch===h?'aria-current="page"':''}>${withLogo&&t?logo(t):''}${esc(l)}</a>`}).join('');
  $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
  $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
  $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
- document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-open="priv">Privacy</button></p>`;
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn beschikbaarheid':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-open="priv">Privacy</button></p>`;
  {const pm=$('#privmail');if(pm)pm.textContent=S.club.email?' via '+S.club.email:'';}
- $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():team(v);
+ $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
 }
 const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
@@ -603,7 +658,7 @@ $('#mbtn').addEventListener('click',e=>{e.stopPropagation();menu($('#menu').hidd
 document.addEventListener('click',e=>{if(!e.target.closest('#menu,#mbtn'))menu(false)});
 $('#menu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
-addEventListener('hashchange',()=>{menu(false);render();scrollTo(0,0)});
+addEventListener('hashchange',()=>{menu(false);const h=location.hash.slice(1);if(h.startsWith('mijn-')&&h.slice(5)!==M.tok){M.data=null;M.err=false}render();scrollTo(0,0)});
 
 function setEdit(v){edit=v;document.body.classList.toggle('editing',v);$('#tog').setAttribute('aria-pressed',v);$('#tog').textContent=v?'Klaar':'✎ Bewerken';if(view()==='spelers'||view()==='home')render();if(v&&!db)toast('Log in als beheerder om te bewerken.')}
 $('#tog').addEventListener('click',()=>setEdit(!edit));
@@ -620,7 +675,11 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-addgoal]')){$('#goals').insertAdjacentHTML('beforeend',grow('',1));$('#goals .gr:last-child .gn').focus();return gcount()}
  const dg=e.target.closest('[data-delgoal]');if(dg){dg.closest('.gr').remove();return gcount()}
  if(e.target.closest('[data-edit]'))return setEdit(!edit);
- const cd=e.target.closest('[data-card]');if(cd&&edit)return openDlg('players',cd.dataset.card);
+ const cd=e.target.closest('[data-card]');if(cd&&edit)return openDlg('players',cd.dataset.card);if(cd&&!e.target.closest('button'))return openProf(cd.dataset.card);
+ const pf2=e.target.closest('[data-prof]');if(pf2&&!edit&&!e.target.closest('button'))return openProf(pf2.dataset.prof);
+ const bs=e.target.closest('[data-bes]');if(bs)return openBes(bs.dataset.bes);
+ const mb=e.target.closest('[data-mb]');if(mb)return setMijn(mb.dataset.mid,mb.dataset.mb);
+ const cl=e.target.closest('[data-copy]');if(cl){navigator.clipboard?.writeText(cl.dataset.copy).then(()=>toast('Gekopieerd'),()=>toast('Kopiëren lukte niet'));return}
  const cb=e.target.closest('[data-cal]');if(cb){const d=+cb.dataset.cal;calM=d?new Date(calM.getFullYear(),calM.getMonth()+d,1):new Date(new Date().getFullYear(),new Date().getMonth(),1);if(!d)calSel=today();return render()}
  const db2=e.target.closest('[data-day]');if(db2){calSel=db2.dataset.day;render();return document.getElementById('dag')?.scrollIntoView({block:'start'})}
  if(e.target.closest('[data-moresc]')){document.querySelectorAll('.ts .more').forEach(x=>x.hidden=false);e.target.remove();return}
@@ -695,7 +754,7 @@ function openLu(id,draft){
  lu={id,draft:draft||[...(m.opstelling||[]),...Array(15).fill('')].slice(0,15)};
  $('#lut').textContent=`${sides(m)[0]} – ${sides(m)[1]}`;
  $('#luerr').textContent='';
- const ps=tp(m.team),opts=v=>`<option value="">— leeg —</option>`+ps.map(p=>`<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${esc(p.nummer)} · ${esc(p.naam)}${p.positie?' ('+esc(p.positie)+')':''}</option>`).join('');
+ const ps=tp(m.team),opts=v=>`<option value="">— leeg —</option>`+ps.map(p=>{const b=besOf(m.id,p.id),sp=susp(p);return `<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${b==='ja'?'✓ ':b==='nee'?'✗ ':b==='misschien'?'? ':''}${esc(p.nummer)} · ${esc(p.naam)}${p.positie?' ('+esc(p.positie)+')':''}${sp?' – GESCHORST':''}${b==='nee'?' – niet beschikbaar':''}</option>`}).join('');
  const can=edit&&db;
  $('#lusel').innerHTML=can?SLOT.map((s,i)=>`<label>${s}<select data-slot="${i}">${opts(lu.draft[i])}</select></label>`).join(''):'';
  $('#lusave').hidden=!can;
@@ -751,8 +810,8 @@ const start=d=>{d=d||{};if(d.edit)setEdit(true);if(d.dlg)openDlg(d.dlg.k,d.dlg.i
 render();
 h?.ready?h.ready(start):start(h?.data);
 
-const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status'];let sb=null,admin=false,session=null;
-async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(t==='sponsors'||t==='sync_status'){S[t]=[];return}throw error}
+const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status','schorsingen'];let sb=null,admin=false,session=null;
+async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(['sponsors','sync_status','schorsingen','beschikbaarheid'].includes(t)){S[t]=[];return}throw error}
  if(t==='club')S.club=data[0]||{};else if(t==='teams')S.teams=Object.fromEntries(data.map(r=>[r.id,r]));else S[t]=data;}
 const clean=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=v===undefined?null:v;delete r.id;return r};
 const mkdb=()=>({doc:path=>{const[t,id0]=path.split('/'),id=t==='club'?1:id0;
@@ -762,7 +821,7 @@ const mkassets=()=>({upload:async blob=>{const p=newId()+(blob.type==='image/png
 async function checkAdmin(){
  session=(await sb.auth.getSession()).data.session;admin=false;
  if(session){const{data}=await sb.from('admins').select('email').eq('email',String(session.user.email||'').toLowerCase());admin=!!data?.length;if(!admin)toast('Dit account heeft geen beheerrechten.')}
- db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);try{await load('players');render()}catch(e){}
+ db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);try{await load('players');if(admin)await load('beschikbaarheid');else S.beschikbaarheid=[];render()}catch(e){}
  $('#login').textContent=session?'Uitloggen':'Inloggen';if(!admin&&edit)setEdit(false);
 }
 $('#login').addEventListener('click',async()=>{if(!sb)return;if(session){await sb.auth.signOut();await checkAdmin();toast('Uitgelogd')}else{$('#aerr').textContent='';open('auth');setTimeout(()=>$('#ae').focus(),30)}});
