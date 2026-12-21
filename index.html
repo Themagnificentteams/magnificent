@@ -229,6 +229,8 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .lvn{font-weight:700;font-size:15px;min-height:2.6em}.lvbig{font:800 64px/1 "Barlow Condensed",sans-serif;margin:6px 0}
 .lvpm{display:flex;gap:8px;justify-content:center}.lvpm button{min-width:56px;min-height:52px;font-size:22px;border-radius:12px}.lvpm button:not(.add){background:var(--bg);border:1px solid var(--line);color:var(--ink)}
 #lvsc{width:100%;margin-top:6px}.lvst{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.lvst .on{background:var(--ink);color:var(--bg)}
+.lvk{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;margin-top:6px}.lvk select{min-width:0}.kbtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:15px}.kbtn .kc{width:12px;height:16px;margin:0}
+@media(max-width:420px){.lvk{grid-template-columns:1fr 1fr}.lvk select{grid-column:1/-1}}
 .livebtn{color:#d71920!important;border-color:#d71920!important}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
@@ -412,7 +414,7 @@ function sponsorsHTML(){const l=[...S.sponsors].sort((a,b)=>(a.volgorde??999)-(b
 const LIVE_ST=['1e helft','Rust','2e helft'];
 const lives=()=>{const y=new Date(Date.now()-864e5),ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');return S.matches.filter(m=>m.live&&(m.datum||'')>=ys)};
 function liveBanner(only){const l=lives().filter(m=>!only||m.team===only);if(!l.length)return '';
- return `<div class="lvb">${l.map(m=>{const[a,b,x,y]=sides(m);return `<div class="lvc"><div class="lvh"><span class="lvdot"></span>LIVE${m.live_status?' · '+esc(m.live_status):''}<span class="lvt">${logo(m.team)}${esc(tname(m.team))}</span></div><div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x??0)}–${esc(y??0)}</div><div class="t">${esc(b)}</div></div>${scl(m)?`<div class="bev">${evs(m)}</div>`:''}<p class="lvu">De score wordt automatisch bijgewerkt</p><button class="wb ed" data-live="${esc(m.id)}">Live bijhouden</button></div>`}).join('')}</div>`}
+ return `<div class="lvb">${l.map(m=>{const[a,b,x,y]=sides(m);return `<div class="lvc"><div class="lvh"><span class="lvdot"></span>LIVE${m.live_status?' · '+esc(m.live_status):''}<span class="lvt">${logo(m.team)}${esc(tname(m.team))}</span></div><div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x??0)}–${esc(y??0)}</div><div class="t">${esc(b)}</div></div>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}<p class="lvu">De score wordt automatisch bijgewerkt</p><button class="wb ed" data-live="${esc(m.id)}">Live bijhouden</button></div>`}).join('')}</div>`}
 let LV=null;
 function openLive(id){LV=id;drawLive();open('live')}
 function drawLive(){const m=S.matches.find(x=>x.id===LV);if(!m){close($('#live'));return}const[a,b]=sides(m),us=+m.voor||0,them=+m.tegen||0,ps=tp(m.team);
@@ -420,7 +422,8 @@ function drawLive(){const m=S.matches.find(x=>x.id===LV);if(!m){close($('#live')
  $('#lvbody').innerHTML=`<p class="hint">${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${m.thuis?'Thuis':'Uit'}</p>
  <div class="lvsc">${usLeft?side('us')+side('them'):side('them')+side('us')}</div>
  <div><b>Doelpuntenmaker bij +1 voor ons</b><select id="lvsc"><option value="">Onbekend / later invullen</option>${ps.map(p=>`<option>${esc(p.naam)}</option>`).join('')}</select></div>
- ${scl(m)?`<div class="evs">${evs(m)}</div>`:''}
+ <div><b>Kaart voor een speler van ons</b><div class="lvk"><select id="lvkp"><option value="">Kies een speler…</option>${ps.map(p=>`<option>${esc(p.naam)}</option>`).join('')}</select><button class="sm kbtn" data-lvk="geel">${kc('geel')}Geel</button><button class="sm kbtn" data-lvk="rood">${kc('rood')}Rood</button></div>${(m.kaarten||[]).length?`<button class="sm" style="margin-top:8px" data-lvkundo>Laatste kaart wissen</button>`:''}</div>
+ ${evs(m)?`<div>${evs(m)}</div>`:''}
  <div><b>Stand van de wedstrijd</b><div class="lvst">${LIVE_ST.map(x=>`<button class="sm${m.live&&m.live_status===x?' on':''}" data-lvs="${x}">${x}</button>`).join('')}</div></div>
  <div class="acts">${m.live?`<button class="del" data-lvend>Einde wedstrijd</button>`:''}<button class="cancel" data-close>Sluiten</button>${m.live?'':`<button class="add" data-lvs="1e helft">Aftrap: live starten</button>`}</div><p class="err" id="lverr"></p>`;
 }
@@ -432,6 +435,8 @@ document.addEventListener('click',e=>{
   if(who==='us'){const g=[...(m.doelpunten||[])];const sel=$('#lvsc')?.value;if(d>0&&sel){const x=g.find(q=>q.naam===sel);x?x.aantal=(+x.aantal||1)+1:g.push({naam:sel,aantal:1});patch.doelpunten=g}
    if(d<0&&sel){const x=g.find(q=>q.naam===sel);if(x){x.aantal=(+x.aantal||1)-1;patch.doelpunten=g.filter(q=>q.aantal>0)}}}
   if(m.voor==null&&who==='them')patch.voor=0;if(m.tegen==null&&who==='us')patch.tegen=0;return liveSave(patch)}
+ const kb=e.target.closest('[data-lvk]');if(kb){const n=$('#lvkp')?.value;if(!n){$('#lverr').textContent='Kies eerst een speler.';return}return liveSave({kaarten:[...(m.kaarten||[]),{naam:n,kleur:kb.dataset.lvk}]})}
+ if(e.target.closest('[data-lvkundo]')){const k=[...(m.kaarten||[])];k.pop();return liveSave({kaarten:k})}
  const st=e.target.closest('[data-lvs]');if(st)return liveSave({live:true,live_status:st.dataset.lvs,voor:m.voor??0,tegen:m.tegen??0});
  const en=e.target.closest('[data-lvend]');if(en){if(en.textContent!=='Zeker? Tik nogmaals'){en.textContent='Zeker? Tik nogmaals';return}return liveSave({live:false,live_status:'Einde'}).then(()=>{close($('#live'));toast('Wedstrijd afgesloten')})}
 },true);
