@@ -217,6 +217,19 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .rb{font:700 13px/1 Barlow,sans-serif;padding:5px 9px;border-radius:99px;color:#fff;box-shadow:0 2px 6px #0003}.rb-c{background:#14201a}.rb-b{background:#e8b923;color:#1a1a1a}.rb-a{background:#2563c9}
 .rbi .rb{box-shadow:none;font-size:12px;padding:4px 8px}
 .sc .ph .rb{font:700 13px/1 Barlow,sans-serif;color:#fff}.sc .ph .rb-b{color:#1a1a1a}
+.lvb{display:grid;gap:12px;margin-bottom:22px}
+.lvc{background:#0b2414;border:2px solid #d71920;border-radius:16px;padding:16px;box-shadow:0 0 0 4px #d7192033}
+.lvh{display:flex;align-items:center;gap:8px;font-weight:800;letter-spacing:.02em;margin-bottom:8px}.lvt{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-weight:600;opacity:.9}.lvt img{height:24px}
+.lvdot{width:10px;height:10px;border-radius:50%;background:#ff3b3b;box-shadow:0 0 0 0 #ff3b3b99;animation:lvp 1.6s infinite}
+@keyframes lvp{0%{box-shadow:0 0 0 0 #ff3b3b99}70%{box-shadow:0 0 0 10px #ff3b3b00}100%{box-shadow:0 0 0 0 #ff3b3b00}}
+.lvc .evs{max-width:520px;margin:10px auto 0}.lvc .evl,.lvc .evl .ball{color:#ffffffb0}.lvc .evv{color:#fff}.lvc .evv .x,.lvc .evv .sep{color:#ffffffb0}
+.lvu{text-align:center;font-size:13px;opacity:.75;margin:8px 0 0}.lvc .wb{margin:10px auto 0;display:none}body.editing .lvc .wb{display:flex}
+.badge.lv{background:#d71920;color:#fff;animation:lvb 1.6s infinite}@keyframes lvb{50%{opacity:.6}}
+.lvsc{display:grid;grid-template-columns:1fr 1fr;gap:10px}.lvs{background:var(--card);border-radius:14px;padding:12px;text-align:center}
+.lvn{font-weight:700;font-size:15px;min-height:2.6em}.lvbig{font:800 64px/1 "Barlow Condensed",sans-serif;margin:6px 0}
+.lvpm{display:flex;gap:8px;justify-content:center}.lvpm button{min-width:56px;min-height:52px;font-size:22px;border-radius:12px}.lvpm button:not(.add){background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+#lvsc{width:100%;margin-top:6px}.lvst{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}.lvst .on{background:var(--ink);color:var(--bg)}
+.livebtn{color:#d71920!important;border-color:#d71920!important}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -269,6 +282,7 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 <label>Foto's<input type="file" id="bulkf" accept="image/*" multiple></label>
 <p class="hint" id="bulkr" style="white-space:pre-line"></p>
 <div class="acts"><button type="button" class="cancel" data-close>Sluiten</button><button type="button" class="add" id="bulkgo">Uploaden</button></div></div></div>
+<div class="ov" id="live"><div class="panel"><h3>Live score</h3><div id="lvbody" style="display:grid;gap:14px"></div></div></div>
 <div class="ov" id="auth"><form class="panel" id="af" novalidate><h3>Inloggen voor beheerders</h3>
 <p class="hint">Alleen nodig om spelers, uitslagen en de kalender aan te passen. Bekijken kan iedereen zonder account.</p>
 <label>E-mailadres<input type="email" id="ae" autocomplete="username" required></label>
@@ -363,7 +377,7 @@ function board(m,title,link,t){
  const head=title?`<h3 class="bh">${t?logo(t):''}${esc(title)}</h3>`:'';
  if(!m)return `<div class="board">${head}<p>Nog geen uitslagen.</p>${link||''}</div>`;
  const[a,b,x,y]=sides(m),r=res(m);
- return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta"><span class="badge ${r}">${RN[r]}</span> · ${esc(fmtY(m.datum))}${m.tijd?' · '+esc(m.tijd):''}${m.competitie?' · '+esc(m.competitie):''}</p>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}${link||''}</div>`;
+ return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta">${m.live?`<span class="badge lv">LIVE${m.live_status?' · '+esc(m.live_status):''}</span>`:`<span class="badge ${r}">${RN[r]}</span>`} · ${esc(fmtY(m.datum))}${m.tijd?' · '+esc(m.tijd):''}${m.competitie?' · '+esc(m.competitie):''}</p>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}${link||''}</div>`;
 }
 function stats(t){
  const pl=tm(t).filter(played),c={W:0,G:0,V:0};let gv=0,gt=0;
@@ -372,7 +386,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${tools?`<span class="b"><button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${tools?`<span class="b">${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
@@ -394,12 +408,40 @@ function sponsorsHTML(){const l=[...S.sponsors].sort((a,b)=>(a.volgorde??999)-(b
  if(!l.length&&!edit)return '';
  return `<section class="s alt"><div class="wrap"><div class="top"><h2>Onze sponsors</h2><button class="add ed" data-new="sponsors">+ Sponsor</button></div>
  ${l.length?`<div class="sp">${l.map(x=>{const u=surl(x.url,'https://');const inner=x.logo?`<img src="${esc(src(x.logo))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.naam)}</span>`;return `<div class="spc">${u?`<a href="${esc(u)}" rel="noopener" title="${esc(x.naam)}">${inner}</a>`:inner}${edBtn('sponsors',x.id)}</div>`}).join('')}</div><p class="hint" style="margin-top:14px">Bedankt aan onze sponsors voor hun steun.</p>`:'<p class="empty">Nog geen sponsors. Voeg er een toe met + Sponsor.</p>'}</div></section>`}
+
+const LIVE_ST=['1e helft','Rust','2e helft'];
+const lives=()=>{const y=new Date(Date.now()-864e5),ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');return S.matches.filter(m=>m.live&&(m.datum||'')>=ys)};
+function liveBanner(only){const l=lives().filter(m=>!only||m.team===only);if(!l.length)return '';
+ return `<div class="lvb">${l.map(m=>{const[a,b,x,y]=sides(m);return `<div class="lvc"><div class="lvh"><span class="lvdot"></span>LIVE${m.live_status?' · '+esc(m.live_status):''}<span class="lvt">${logo(m.team)}${esc(tname(m.team))}</span></div><div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x??0)}–${esc(y??0)}</div><div class="t">${esc(b)}</div></div>${scl(m)?`<div class="bev">${evs(m)}</div>`:''}<p class="lvu">De score wordt automatisch bijgewerkt</p><button class="wb ed" data-live="${esc(m.id)}">Live bijhouden</button></div>`}).join('')}</div>`}
+let LV=null;
+function openLive(id){LV=id;drawLive();open('live')}
+function drawLive(){const m=S.matches.find(x=>x.id===LV);if(!m){close($('#live'));return}const[a,b]=sides(m),us=+m.voor||0,them=+m.tegen||0,ps=tp(m.team);
+ const usLeft=m.thuis;const side=(who)=>`<div class="lvs"><div class="lvn">${esc(who==='us'?tname(m.team):m.tegenstander)}</div><div class="lvbig">${who==='us'?us:them}</div><div class="lvpm"><button data-lv="${who}-1" aria-label="Doelpunt eraf">−</button><button class="add" data-lv="${who}+1" aria-label="Doelpunt erbij">+1</button></div></div>`;
+ $('#lvbody').innerHTML=`<p class="hint">${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${m.thuis?'Thuis':'Uit'}</p>
+ <div class="lvsc">${usLeft?side('us')+side('them'):side('them')+side('us')}</div>
+ <div><b>Doelpuntenmaker bij +1 voor ons</b><select id="lvsc"><option value="">Onbekend / later invullen</option>${ps.map(p=>`<option>${esc(p.naam)}</option>`).join('')}</select></div>
+ ${scl(m)?`<div class="evs">${evs(m)}</div>`:''}
+ <div><b>Stand van de wedstrijd</b><div class="lvst">${LIVE_ST.map(x=>`<button class="sm${m.live&&m.live_status===x?' on':''}" data-lvs="${x}">${x}</button>`).join('')}</div></div>
+ <div class="acts">${m.live?`<button class="del" data-lvend>Einde wedstrijd</button>`:''}<button class="cancel" data-close>Sluiten</button>${m.live?'':`<button class="add" data-lvs="1e helft">Aftrap: live starten</button>`}</div><p class="err" id="lverr"></p>`;
+}
+async function liveSave(patch){if(!db){$('#lverr').textContent='Log in als beheerder.';return}try{await db.doc('matches/'+LV).update(patch);drawLive()}catch(e){$('#lverr').textContent=failMsg(e)}}
+document.addEventListener('click',e=>{
+ const lo=e.target.closest('[data-live]');if(lo){e.stopPropagation();return openLive(lo.dataset.live)}
+ const m=S.matches.find(x=>x.id===LV);if(!m||!e.target.closest('#live'))return;
+ const pm=e.target.closest('[data-lv]');if(pm){const k=pm.dataset.lv,who=k.slice(0,k.length-2),d=k.endsWith('+1')?1:-1,f=who==='us'?'voor':'tegen',v=Math.max(0,(+m[f]||0)+d),patch={[f]:v,live:true,live_status:m.live_status||'1e helft'};
+  if(who==='us'){const g=[...(m.doelpunten||[])];const sel=$('#lvsc')?.value;if(d>0&&sel){const x=g.find(q=>q.naam===sel);x?x.aantal=(+x.aantal||1)+1:g.push({naam:sel,aantal:1});patch.doelpunten=g}
+   if(d<0&&sel){const x=g.find(q=>q.naam===sel);if(x){x.aantal=(+x.aantal||1)-1;patch.doelpunten=g.filter(q=>q.aantal>0)}}}
+  if(m.voor==null&&who==='them')patch.voor=0;if(m.tegen==null&&who==='us')patch.tegen=0;return liveSave(patch)}
+ const st=e.target.closest('[data-lvs]');if(st)return liveSave({live:true,live_status:st.dataset.lvs,voor:m.voor??0,tegen:m.tegen??0});
+ const en=e.target.closest('[data-lvend]');if(en){if(en.textContent!=='Zeker? Tik nogmaals'){en.textContent='Zeker? Tik nogmaals';return}return liveSave({live:false,live_status:'Einde'}).then(()=>{close($('#live'));toast('Wedstrijd afgesloten')})}
+},true);
+setInterval(async()=>{if(!sb||!lives().length||document.hidden)return;try{await load('matches');if(!document.querySelector('.ov.open:not(#live)'))render();if(LV&&$('#live').classList.contains('open'))drawLive()}catch(e){}},20000);
 function home(){
  const td=today();
  const upc=t=>tm(t).filter(m=>!played(m)&&(m.datum||'')>=td).sort((a,b)=>((a.datum||'')+(a.tijd||'')).localeCompare((b.datum||'')+(b.tijd||''))).slice(0,3);
  const news=[...S.news].sort((a,b)=>(b.datum||'').localeCompare(a.datum||'')).slice(0,3);
  const hd=(t,extra='')=>`<h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a>${extra}</h3>`;
- return `<section class="hero"><div class="wrap"><p class="kick">Laatste uitslagen</p><h1>${esc(cname())}</h1>
+ return `<section class="hero"><div class="wrap">${liveBanner()}<p class="kick">Laatste uitslagen</p><h1>${esc(cname())}</h1>
  <div class="two">${TEAMS.map(t=>board(playedDesc(t)[0],tname(t),`${kLine(t)}<a class="go" href="#${HASH[t]}">Naar ${esc(tname(t))} →</a>`,t)).join('')}</div>${note()}${msg()}</div></section>
 
  <section class="s"><div class="wrap"><div class="top"><h2>Volgende wedstrijden</h2><a class="more" href="#kalender">Volledige kalender →</a></div>
@@ -428,7 +470,7 @@ function team(t){
  const up=ms.filter(m=>!played(m)),dn=playedDesc(t);
  const news=S.news.filter(n=>n.team===t).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
  const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
- return `<section class="hero"><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
+ return `<section class="hero"><div class="wrap">${liveBanner(t)}</div><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
  <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
