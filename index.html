@@ -44,7 +44,7 @@ html{scroll-padding-top:72px}
 header{background:var(--pitch);color:#fff;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--pitch)}
 header .wrap{display:flex;align-items:center;gap:10px;min-height:64px;flex-wrap:wrap;padding-block:8px}
 .crest{display:flex;gap:4px;align-items:center;flex:none;text-decoration:none}.crest img{height:44px;width:auto;display:block}
-nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+nav{display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}nav::-webkit-scrollbar{display:none}
 nav a{color:#fff;text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;flex:none;white-space:nowrap}
 nav a:hover{background:#ffffff22}nav a[aria-current]{background:#fff;color:#14201a}
 header{position:sticky}
@@ -53,7 +53,7 @@ header{position:sticky}
 #menu{position:absolute;top:100%;left:12px;background:var(--bg);color:var(--ink);border-radius:0 0 14px 14px;box-shadow:0 12px 30px #0005;min-width:240px;max-width:calc(100vw - 24px);padding:6px;z-index:6}
 #menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600}
 #menu a:hover{background:var(--card)}#menu a[aria-current]{background:var(--acc);color:#fff}
-@media(max-width:760px){#mbtn{display:inline-flex;flex:0 1 auto;min-width:0;max-width:none}nav{display:none}header .wrap{flex-wrap:nowrap;gap:8px}body.editing header .wrap{flex-wrap:wrap}.crest{margin-right:auto}.crest img{height:34px}#login,#tog,#clubbtn{flex:none;padding:0 12px;font-size:15px}.ch h3{font-size:21px;white-space:nowrap}}
+@media(max-width:1280px){#mbtn{display:inline-flex;flex:0 1 auto;min-width:0;max-width:none}nav{display:none}header .wrap{flex-wrap:nowrap;gap:8px}body.editing header .wrap{flex-wrap:wrap}.crest{margin-right:auto}.crest img{height:34px}#login,#tog,#clubbtn{flex:none;padding:0 12px;font-size:15px}.ch h3{font-size:21px;white-space:nowrap}}
 #login{background:transparent;color:#fff;border:1px solid #ffffff60}
 #tog{background:#ffffff22;color:#fff;border:1px solid #ffffff60}
 body.editing #tog{background:var(--acc);border-color:#fff}
@@ -262,6 +262,15 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .mbb{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.mb{background:var(--bg);color:var(--ink);border:2px solid var(--line);min-height:48px;font-size:15px}
 .mb-ja.on{background:#1fa055;border-color:#1fa055;color:#fff}.mb-misschien.on{background:#e8b923;border-color:#e8b923;color:#1a1a1a}.mb-nee.on{background:#d71920;border-color:#d71920;color:#fff}
 @media(max-width:520px){.prh{grid-template-columns:84px minmax(0,1fr)}.prp{width:84px;height:104px}.ps5 .num{font-size:24px}}
+.vbtn{border-color:var(--pitch)!important}.vb2{background:#ffffff1f!important;color:#fff!important;border-color:#ffffff50!important}
+.fth{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.ft{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden}.ft img{width:100%;height:100%;object-fit:cover}
+.ft button{position:absolute;top:3px;right:3px;min-height:26px;width:26px;padding:0;border-radius:50%;background:#000a;color:#fff;font-size:16px;line-height:1}
+#wd .panel,#wdbody{width:min(760px,100%)}.wdsc{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:center;text-align:center}.wdsc .num{font-size:52px;line-height:1}
+.wdv{white-space:pre-line;line-height:1.6;max-width:70ch}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(46%,150px),1fr));gap:8px}.gi{padding:0;min-height:0;aspect-ratio:1;border-radius:10px;overflow:hidden;background:var(--card)}.gi img{width:100%;height:100%;object-fit:cover;display:block}
+.lbov{background:#000e;z-index:40}.lbw{display:grid;gap:10px;justify-items:center;width:100%}.lbw img{max-width:100%;max-height:80vh;border-radius:8px}
+.lbc{display:flex;gap:10px;align-items:center;color:#fff}.lbc button{background:#ffffff26;color:#fff;min-width:48px}
+.fsec{margin-bottom:28px}.fsec .th{display:flex;align-items:center;gap:10px;margin-bottom:10px}.fsec .th img{height:36px}.fsec small{display:block;font:600 14px Barlow,sans-serif;color:var(--mute)}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -320,6 +329,8 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 <p>Geboortedatums worden niet openbaar getoond: bezoekers zien alleen de leeftijd. Alleen de beheerders van de club kunnen de gegevens aanpassen.</p>
 <p>We gebruiken geen advertenties en geen volgcookies. Wil je dat je foto of gegevens worden aangepast of verwijderd? Laat het weten aan het bestuur<span id="privmail"></span>.</p>
 <div class="acts"><button type="button" class="cancel" data-close>Sluiten</button></div></div></div>
+<div class="ov" id="wd"><div class="panel" id="wdbody"></div></div>
+<div class="ov lbov" id="lb"><div class="lbw"><img id="lbimg" alt=""><div class="lbc"><button data-lbn="-1" aria-label="Vorige foto">‹</button><span id="lbn"></span><button data-lbn="1" aria-label="Volgende foto">›</button><button data-close aria-label="Sluiten">Sluiten</button></div></div></div>
 <div class="ov" id="prof"><div class="panel" id="profbody"></div></div>
 <div class="ov" id="bes"><div class="panel"><h3>Beschikbaarheid</h3><div id="besbody" style="display:grid;gap:12px"></div></div></div>
 <div class="ov" id="live"><div class="panel"><h3>Live score</h3><div id="lvbody" style="display:grid;gap:14px"></div></div></div>
@@ -346,7 +357,7 @@ const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],scho
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
  players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['coach','Coach','checkbox'],['afgevaardigde','Afgevaardigde','checkbox'],['bestuur','Bestuur','checkbox'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
- matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['terrein','Terrein en adres','text'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text'],['doelpunten','Doelpuntenmakers','goals'],['kaarten','Gele en rode kaarten','cards']]],
+ matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['terrein','Terrein en adres','text'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text'],['doelpunten','Doelpuntenmakers','goals'],['kaarten','Gele en rode kaarten','cards'],['verslag','Wedstrijdverslag','textarea'],['fotos',"Foto's van de wedstrijd",'photos']]],
  news:['bericht',[['titel','Titel','text'],['datum','Datum','date'],['tekst','Bericht','textarea']]],
  events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
  team:['Ploeginfo',[['naam','Naam van de ploeg','text'],['kleur','Ploegkleur','color'],['over','Over de ploeg','textarea'],['training','Trainingen','textarea'],['terrein','Terrein en adres','textarea'],['contact','Contact','textarea']]],
@@ -374,7 +385,7 @@ const inT=(p,t)=>p.team===t||p.team==='beide';
 const hasT=p=>isTeam(p.team)||p.team==='beide';
 const tp=t=>S.players.filter(p=>inT(p,t)).sort(byNr);
 const tm=t=>S.matches.filter(m=>m.team===t);
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h==='fotos'?'fotos':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
 const isTeam=v=>v==='t1'||v==='t2';
 let fil='';
 const isColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
@@ -418,7 +429,7 @@ function board(m,title,link,t){
  const head=title?`<h3 class="bh">${t?logo(t):''}${esc(title)}</h3>`:'';
  if(!m)return `<div class="board">${head}<p>Nog geen uitslagen.</p>${link||''}</div>`;
  const[a,b,x,y]=sides(m),r=res(m);
- return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta">${m.live?`<span class="badge lv">LIVE${m.live_status?' · '+esc(m.live_status):''}</span>`:`<span class="badge ${r}">${RN[r]}</span>`} · ${esc(fmtY(m.datum))}${m.tijd?' · '+esc(m.tijd):''}${m.competitie?' · '+esc(m.competitie):''}</p>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}${link||''}</div>`;
+ return `<div class="board">${head}<div class="score"><div class="t">${esc(a)}</div><div class="n">${esc(x)}–${esc(y)}</div><div class="t">${esc(b)}</div></div><p class="meta">${m.live?`<span class="badge lv">LIVE${m.live_status?' · '+esc(m.live_status):''}</span>`:`<span class="badge ${r}">${RN[r]}</span>`} · ${esc(fmtY(m.datum))}${m.tijd?' · '+esc(m.tijd):''}${m.competitie?' · '+esc(m.competitie):''}</p>${evs(m)?`<div class="bev">${evs(m)}</div>`:''}${wdBtn(m)?`<p class="meta">${wdBtn(m).replace('sm vbtn','sm vbtn vb2')}</p>`:''}${link||''}</div>`;
 }
 function stats(t){
  const pl=tm(t).filter(played),c={W:0,G:0,V:0};let gv=0,gt=0;
@@ -427,7 +438,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${tools?`<span class="b">${isAdm()&&!p?(()=>{const t2=tp(m.team),c={ja:0,misschien:0,nee:0};t2.forEach(q=>{const b=besOf(m.id,q.id);if(b)c[b]++});return `<button class="sm besbtn" data-bes="${esc(m.id)}">Beschikbaar: ✓${c.ja} ?${c.misschien} ✗${c.nee}</button>`})():''}${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie?' · '+esc(m.competitie):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${wdBtn(m)?`<span class="b">${wdBtn(m)}</span>`:''}${tools?`<span class="b">${isAdm()&&!p?(()=>{const t2=tp(m.team),c={ja:0,misschien:0,nee:0};t2.forEach(q=>{const b=besOf(m.id,q.id);if(b)c[b]++});return `<button class="sm besbtn" data-bes="${esc(m.id)}">Beschikbaar: ✓${c.ja} ?${c.misschien} ✗${c.nee}</button>`})():''}${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
@@ -639,25 +650,43 @@ function mijn(){if(!getSb()){return `<section class="hero"><div class="wrap"><h1
  <p class="hint" style="margin-top:16px">Bewaar deze pagina, of zet ze op je beginscherm. Ze staat ook in het menu onder "Mijn beschikbaarheid".</p></div></section>`}
 async function setMijn(mid,st){const w=(M.data?.wedstrijden||[]).find(x=>x.id===mid);if(!w)return;const old=w.status;w.status=st;render();
  try{const{data,error}=await sb.rpc('zet_beschikbaarheid',{p_token:M.tok,p_match:mid,p_status:st});if(error||!data)throw error||0;toast('Opgeslagen: '+BES[st])}catch(e){w.status=old;render();toast('Opslaan mislukt. Probeer opnieuw.')}}
+
+function drawThumbs(){const el=$('#fthumbs');if(!el||!cur)return;el.innerHTML=(cur.fotos||[]).map((f,i)=>`<span class="ft"><img src="${esc(src(f))}" alt=""><button type="button" data-fdel="${i}" aria-label="Foto verwijderen">×</button></span>`).join('')}
+const nf=m=>(m.fotos||[]).length;
+const wdBtn=m=>m.verslag||nf(m)?`<button class="sm vbtn" data-wd="${esc(m.id)}">${m.verslag?'Verslag':"Foto's"}${nf(m)?` · ${nf(m)} foto${nf(m)>1?"'s":''}`:''}</button>`:'';
+let LB={l:[],i:0};
+function openWd(id){const m=S.matches.find(x=>x.id===id);if(!m)return;const[a,b,x,y]=sides(m),p=played(m);
+ $('#wdbody').innerHTML=`<p class="hint">${esc(fmtY(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${m.thuis?'Thuis':'Uit'}${m.terrein?' · '+esc(m.terrein):''}</p>
+ <div class="wdsc"><b>${esc(a)}</b><span class="num">${p?`${esc(x)}–${esc(y)}`:'–'}</span><b>${esc(b)}</b></div>
+ ${evs(m)?`<div>${evs(m)}</div>`:''}
+ ${m.verslag?`<div class="wdv">${esc(m.verslag)}</div>`:''}
+ ${nf(m)?`<div class="gal">${m.fotos.map((f,i)=>`<button class="gi" data-lb="${esc(m.id)}" data-i="${i}"><img src="${esc(src(f))}" alt="Foto ${i+1}" loading="lazy"></button>`).join('')}</div>`:''}
+ <div class="acts">${isAdm()?`<button class="dark" data-k="matches" data-id="${esc(m.id)}">Bewerken</button>`:''}<button class="cancel" data-close>Sluiten</button></div>`;
+ open('wd')}
+function openLb(mid,i){const m=S.matches.find(x=>x.id===mid);if(!m)return;LB={l:m.fotos||[],i:+i||0};drawLb();open('lb')}
+function drawLb(){const n=LB.l.length;if(!n)return;LB.i=(LB.i+n)%n;$('#lbimg').src=src(LB.l[LB.i]);$('#lbn').textContent=`${LB.i+1} / ${n}`}
+function fotos(){const ms=S.matches.filter(nf).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
+ return `<section class="hero"><div class="wrap"><p class="kick">${esc(cname())}</p><h1 style="margin:0">Foto's</h1></div></section>
+ <section class="s"><div class="wrap">${ms.length?ms.map(m=>`<div class="fsec"><h3 class="th">${logo(m.team)}<span>${esc(sides(m)[0])} – ${esc(sides(m)[1])}<small>${esc(fmtY(m.datum))}${played(m)?` · ${esc(sides(m)[2])}–${esc(sides(m)[3])}`:''}</small></span></h3><div class="gal">${m.fotos.map((f,i)=>`<button class="gi" data-lb="${esc(m.id)}" data-i="${i}"><img src="${esc(src(f))}" alt="" loading="lazy"></button>`).join('')}</div>${m.verslag?`<button class="sm" style="margin-top:10px" data-wd="${esc(m.id)}">Lees het verslag</button>`:''}</div>`).join(''):'<p class="empty">Nog geen foto\'s. Voeg ze toe bij een wedstrijd via Bewerken.</p>'}</div></section>`}
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
  const ch=isTeam(v)?HASH[v]:v;
- const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...TEAMS.map(t=>[HASH[t],tname(t)]),...(myTok()?[['mijn','Mijn beschikbaarheid']]:[])];
+ const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...(S.matches.some(nf)?[['fotos',"Foto's"]]:[]),...TEAMS.map(t=>[HASH[t],tname(t)]),...(myTok()?[['mijn','Mijn beschikbaarheid']]:[])];
  const lk=withLogo=>links.map(([h,l])=>{const t=TEAMS.find(x=>HASH[x]===h);return `<a href="#${h}" ${ch===h?'aria-current="page"':''}>${withLogo&&t?logo(t):''}${esc(l)}</a>`}).join('');
  $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
  $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
  $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
- document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn beschikbaarheid':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-open="priv">Privacy</button></p>`;
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn beschikbaarheid':v==='fotos'?"Foto's":tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-open="priv">Privacy</button></p>`;
  {const pm=$('#privmail');if(pm)pm.textContent=S.club.email?' via '+S.club.email:'';}
- $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():team(v);
+ $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
 }
 const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
 $('#mbtn').addEventListener('click',e=>{e.stopPropagation();menu($('#menu').hidden)});
 document.addEventListener('click',e=>{if(!e.target.closest('#menu,#mbtn'))menu(false)});
 $('#menu').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});
-addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape')menu(false);if($('#lb').classList.contains('open')&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){LB.i+=e.key==='ArrowRight'?1:-1;drawLb()}});
 addEventListener('hashchange',()=>{menu(false);const h=location.hash.slice(1);if(h.startsWith('mijn-')&&h.slice(5)!==M.tok){M.data=null;M.err=false}render();scrollTo(0,0)});
 
 function setEdit(v){edit=v;document.body.classList.toggle('editing',v);$('#tog').setAttribute('aria-pressed',v);$('#tog').textContent=v?'Klaar':'✎ Bewerken';if(view()==='spelers'||view()==='home')render();if(v&&!db)toast('Log in als beheerder om te bewerken.')}
@@ -677,6 +706,10 @@ document.addEventListener('click',e=>{
  if(e.target.closest('[data-edit]'))return setEdit(!edit);
  const cd=e.target.closest('[data-card]');if(cd&&edit)return openDlg('players',cd.dataset.card);if(cd&&!e.target.closest('button'))return openProf(cd.dataset.card);
  const pf2=e.target.closest('[data-prof]');if(pf2&&!edit&&!e.target.closest('button'))return openProf(pf2.dataset.prof);
+ const wd=e.target.closest('[data-wd]');if(wd)return openWd(wd.dataset.wd);
+ const lb=e.target.closest('[data-lb]');if(lb)return openLb(lb.dataset.lb,lb.dataset.i);
+ const lbn=e.target.closest('[data-lbn]');if(lbn){LB.i+=+lbn.dataset.lbn;return drawLb()}
+ const fd=e.target.closest('[data-fdel]');if(fd&&cur){cur.fotos.splice(+fd.dataset.fdel,1);return drawThumbs()}
  const bs=e.target.closest('[data-bes]');if(bs)return openBes(bs.dataset.bes);
  const mb=e.target.closest('[data-mb]');if(mb)return setMijn(mb.dataset.mid,mb.dataset.mb);
  const cl=e.target.closest('[data-copy]');if(cl){navigator.clipboard?.writeText(cl.dataset.copy).then(()=>toast('Gekopieerd'),()=>toast('Kopiëren lukte niet'));return}
@@ -690,24 +723,25 @@ addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.o
 const failMsg=e=>/perm|denied|forbidden|403|not.?found/i.test(String(e?.message||e))?'Je hebt geen beheerrechten. Vraag de beheerder om je e-mailadres toe te voegen.':'Opslaan mislukt. Probeer opnieuw.';
 const newId=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 
-async function shrink(file,png){
- try{const bm=await createImageBitmap(file),s=Math.min(1,(png?640:480)/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
+async function shrink(file,png,max){
+ try{const bm=await createImageBitmap(file),s=Math.min(1,(max||(png?640:480))/Math.max(bm.width,bm.height)),c=document.createElement('canvas');
   c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
   return await new Promise(r=>c.toBlob(b=>r(b||file),png?'image/png':'image/jpeg',.85))}catch(e){return file}
 }
-async function upload(file,png){if(!assets)throw new Error('geen uploadrechten');const r=await assets.upload(await shrink(file,png));return r.id}
+async function upload(file,png,max){if(!assets)throw new Error('geen uploadrechten');const r=await assets.upload(await shrink(file,png,max));return r.id}
 
 function item(k,id){
  if(k==='team')return S.teams[view()]||{naam:DEF[view()]};
  if(k==='club')return S.club;
  return id?S[k].find(x=>x.id===id):null;
 }
-function openDlg(k,id,vals){
+function openDlg(k,id,vals){['wd','prof','bes'].forEach(x=>$('#'+x)?.classList.remove('open'));
  const it=vals||item(k,id)||(k==='matches'?{thuis:true,datum:today()}:k==='news'?{datum:today()}:{});
  const dt=isTeam(view())?view():view()==='spelers'?(isTeam(fil)?fil:''):view()==='kalender'?'':'t1';
  const pf=(F[k][1].find(x=>x[2]==='photo')||[])[0];cur={k,id:id||null,team:id||vals?(it.team||''):dt,foto:pf?(it[pf]||''):'',pf};
  $('#ft').textContent=k==='team'||k==='club'?F[k][0]:(id?'Bewerk ':(k==='players'||k==='matches'?'Nieuwe ':'Nieuw: '))+F[k][0];
  $('#ff').innerHTML=F[k][1].map(([f,l,t,opt])=>{const v=it[f];
+  if(t==='photos'){cur.fotos=[...(v||[])];return `<div><b style="font-size:15px">${l}</b><div id="fthumbs" class="fth"></div><label class="hint" style="font-weight:400">Foto's toevoegen (je kunt er meerdere tegelijk kiezen)<input type="file" id="x_fotos" accept="image/*" multiple></label></div>`}
   if(t==='cards')return `<div><b style="font-size:15px">${l}</b><div id="cards" style="margin-top:6px">${(v||[]).map(c=>crow(c.naam,c.kleur)).join('')}</div><button type="button" class="sm" data-addcard>+ Kaart</button></div>`;
   if(t==='goals'){const ns=tp(cur.team).map(p=>p.naam).filter(Boolean);return `<div><b style="font-size:15px">${l}</b><datalist id="dlp">${ns.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div id="goals" style="margin-top:6px">${(v||[]).map(g=>grow(g.naam,g.aantal)).join('')}</div><button type="button" class="sm" data-addgoal>+ Doelpuntenmaker</button><p class="hint" id="gcount" style="margin-top:6px"></p></div>`}
   if(t==='photo')return assets?`<label>${l}<span class="phrow"><span class="av" id="phprev">${cur.foto?`<img src="${esc(src(cur.foto))}" alt="">`:''}</span><input type="file" id="x_foto" accept="image/*"></span></label>${cur.foto?'<label class="ck"><input type="checkbox" id="x_nofoto"> Foto verwijderen</label>':''}`:'<p class="hint">Alleen bewerkers van de app kunnen foto\'s uploaden.</p>';
@@ -716,14 +750,15 @@ function openDlg(k,id,vals){
   if(t==='textarea')return `<label>${l}<textarea id="x_${f}">${esc(v)}</textarea></label>`;
   if(t==='select')return `<label>${l}<select id="x_${f}">${f==='positie'?`<option value="" ${!opt.includes(v)?'selected':''}>Geen positie (bv. enkel coach, afgevaardigde of bestuur)</option>`:''}${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
   return `<label>${l}<input type="${t}" id="x_${f}" value="${esc(t==='color'&&!isColor(v)?'#d71920':v)}" ${t==='number'?'min="0" inputmode="numeric"':''}></label>`}).join('');
- gcount();
+ gcount();drawThumbs();
+ $('#x_fotos')?.addEventListener('change',e=>{const n=e.target.files.length;$('#fthumbs').insertAdjacentHTML('beforeend',n?`<span class="hint fnew">+ ${n} nieuwe foto${n>1?"'s":''} na opslaan</span>`:'')});
  $('#x_foto')?.addEventListener('change',e=>{const fl=e.target.files[0];if(fl)$('#phprev').innerHTML=`<img src="${URL.createObjectURL(fl)}" alt="">`});
  $('#del').hidden=!id;$('#del').textContent='Verwijderen';$('#err').textContent='';$('#save').disabled=false;
  open('dlg');
 }
 function collect(){
  const o={};if(!cur)return o;
- for(const[k,,t]of F[cur.k][1]){if(t==='photo')continue;if(t==='cards'){o[k]=[...document.querySelectorAll('#cards .gr')].map(r=>({naam:r.querySelector('.gn').value.trim(),kleur:r.querySelector('.ck2').value==='rood'?'rood':'geel'})).filter(c=>c.naam);continue}if(t==='goals'){o[k]=[...document.querySelectorAll('#goals .gr')].map(r=>({naam:r.querySelector('.gn').value.trim(),aantal:Math.max(1,parseInt(r.querySelector('.ga').value)||1)})).filter(g=>g.naam);continue}const e=$('#x_'+k);if(!e)continue;o[k]=t==='checkbox'?e.checked:t==='number'?(e.value===''?null:+e.value):e.value.trim()}
+ for(const[k,,t]of F[cur.k][1]){if(t==='photo')continue;if(t==='photos')continue;if(t==='cards'){o[k]=[...document.querySelectorAll('#cards .gr')].map(r=>({naam:r.querySelector('.gn').value.trim(),kleur:r.querySelector('.ck2').value==='rood'?'rood':'geel'})).filter(c=>c.naam);continue}if(t==='goals'){o[k]=[...document.querySelectorAll('#goals .gr')].map(r=>({naam:r.querySelector('.gn').value.trim(),aantal:Math.max(1,parseInt(r.querySelector('.ga').value)||1)})).filter(g=>g.naam);continue}const e=$('#x_'+k);if(!e)continue;o[k]=t==='checkbox'?e.checked:t==='number'?(e.value===''?null:+e.value):e.value.trim()}
  return o;
 }
 $('#f').addEventListener('submit',async e=>{
@@ -737,6 +772,7 @@ $('#f').addEventListener('submit',async e=>{
   else if(k==='team')await db.doc('teams/'+cur.team).set(o);
   else{
    if(k==='matches'||k==='news')o.team=cur.team;
+   if(k==='matches'){const fl=[...($('#x_fotos')?.files||[])],up=[];for(let i=0;i<fl.length;i++){$('#err').textContent=`Foto ${i+1} van ${fl.length} opladen…`;up.push(await upload(fl[i],false,1600))}if(cur.fotos||fl.length)o.fotos=[...(cur.fotos||[]),...up]}
    if(cur.pf){const fl=$('#x_foto')?.files?.[0];o[cur.pf]=fl?await upload(fl,k==='sponsors'):$('#x_nofoto')?.checked?'':cur.foto}
    if(k==='matches'&&id)o.opstelling=item(k,id)?.opstelling||[];
    await db.doc(k+'/'+(id||newId())).set(o);
