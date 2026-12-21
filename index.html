@@ -213,6 +213,10 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .evv .kk{white-space:nowrap}.evv .kc{width:8px;height:11px;margin-right:4px}
 .board .evs{max-width:520px;margin:12px auto 0}.board .evl,.board .evl .ball{color:#ffffffb0}.board .evv{color:#fff}.board .evv .x,.board .evv .sep{color:#ffffffb0}
 @media(max-width:520px){.evr{grid-template-columns:minmax(0,1fr);gap:0}}
+.rbs{position:absolute;top:10px;left:10px;display:flex;gap:6px;flex-wrap:wrap;z-index:1}.rbs.rbi{position:static;margin-bottom:4px}
+.rb{font:700 13px/1 Barlow,sans-serif;padding:5px 9px;border-radius:99px;color:#fff;box-shadow:0 2px 6px #0003}.rb-c{background:#14201a}.rb-b{background:#e8b923;color:#1a1a1a}
+.rbi .rb{box-shadow:none;font-size:12px;padding:4px 8px}
+.sc .ph .rb{font:700 13px/1 Barlow,sans-serif;color:#fff}.sc .ph .rb-b{color:#1a1a1a}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -287,7 +291,7 @@ const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[2
 const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],teams:{},club:{},msg:'Gegevens laden…'};
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
- players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
+ players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['coach','Coach','checkbox'],['bestuur','Bestuur','checkbox'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
  matches:['wedstrijd',[['datum','Datum','date'],['tijd','Aftrap','time'],['terrein','Terrein en adres','text'],['tegenstander','Tegenstander','text'],['thuis','Thuiswedstrijd','checkbox'],['voor','Goals voor ons (leeg = nog niet gespeeld)','number'],['tegen','Goals tegen','number'],['competitie','Competitie of beker','text'],['doelpunten','Doelpuntenmakers','goals'],['kaarten','Gele en rode kaarten','cards']]],
  news:['bericht',[['titel','Titel','text'],['datum','Datum','date'],['tekst','Bericht','textarea']]],
  events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
@@ -418,7 +422,7 @@ function team(t){
  const withL=m=>m&&(m.opstelling||[]).some(Boolean);
  const feat=withL(next)?next:[...ms].reverse().find(withL)||next||last;
  const ps=tp(t);
- const groups=[...POS,''].map(p=>[p,ps.filter(x=>p?x.positie===p:!POS.includes(x.positie))]).filter(g=>g[1].length);
+ const groups=[['staf'],...POS.map(p=>[p]),['']].map(([p])=>[p,ps.filter(x=>p==='staf'?isStaf(x)&&!POS.includes(x.positie):p?x.positie===p:!POS.includes(x.positie)&&!isStaf(x))]).filter(g=>g[1].length);
  const up=ms.filter(m=>!played(m)),dn=playedDesc(t);
  const news=S.news.filter(n=>n.team===t).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
  const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
@@ -427,7 +431,7 @@ function team(t){
  <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
- ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div><span class="nr">${esc(x.nummer)}</span>${age(x.geboren)!==null?` <span class="ag">· ${age(x.geboren)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Coaches en bestuur':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc">${avHTML(x)}<div>${isStaf(x)?`<span class="rbs rbi">${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${age(x.geboren)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${age(x.geboren)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
  </div></section>
  <section class="s alt"><div class="wrap"><div class="top"><div><h2>Wedstrijden</h2>${syncNote()}</div><div class="btns"><button class="dark ed" data-sync>Nu bijwerken vanaf AVVV</button><button class="add ed" data-new="matches">+ Wedstrijd</button></div></div>${stats(t)}
  <h3 class="sub">Komende wedstrijden</h3><ul class="ml">${up.length?up.map(m=>li(m,1)).join(''):'<li class="empty">Geen komende wedstrijden.</li>'}</ul>
@@ -438,12 +442,14 @@ function team(t){
  <div class="cols"><div>${news.length?news.map(n=>`<article class="post"><time>${esc(fmtY(n.datum))}</time><h3>${esc(n.titel)}</h3><p>${esc(n.tekst)}</p>${edBtn('news',n.id)}</article>`).join(''):'<p class="empty">Nog geen nieuws.</p>'}</div>
  <dl class="prac">${rows.length?rows.map(r=>`<dt>${r[0]}</dt><dd>${esc(r[1])}</dd>`).join(''):'<dd class="empty">Nog geen ploeginfo.</dd>'}</dl></div></div></section>`;
 }
+const rolB=x=>(x.coach?'<span class="rb rb-c">Coach</span>':'')+(x.bestuur?'<span class="rb rb-b">Bestuur</span>':'');
+const isStaf=x=>!!(x.coach||x.bestuur);
 const tcol=t=>isColor(S.teams[t]?.kleur)?S.teams[t].kleur:'#0b9a9e';
 function spelers(){
- const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!isTeam(p.team):p.team===fil));
+ const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!isTeam(p.team):fil==='staf'?isStaf(p):p.team===fil));
  const mos=all.filter(p=>p.foto).slice(0,12);
- const groups=[...POS,''].map(p=>[p,ps.filter(x=>p?x.positie===p:!POS.includes(x.positie))]).filter(g=>g[1].length);
- const chips=[['','Alle spelers'],...TEAMS.map(t=>[t,tname(t)]),...(all.some(p=>!isTeam(p.team))?[['none','Nog geen ploeg']]:[])];
+ const groups=[['staf'],...POS.map(p=>[p]),['']].map(([p])=>[p,ps.filter(x=>p==='staf'?isStaf(x)&&!POS.includes(x.positie):p?x.positie===p:!POS.includes(x.positie)&&!isStaf(x))]).filter(g=>g[1].length);
+ const chips=[['','Alle spelers'],...TEAMS.map(t=>[t,tname(t)]),...(all.some(isStaf)?[['staf','Coaches en bestuur']]:[]),...(all.some(p=>!isTeam(p.team))?[['none','Nog geen ploeg']]:[])];
  return `<section class="hero"><div class="wrap tg"><div><p class="kick">${esc(cname())}</p><h1>Onze spelers</h1>
  <p style="font-size:18px;max-width:52ch;margin:0">${esc(S.club.over||`Maak kennis met de ${all.length} spelers van ${cname()}.`)}</p>
  <div class="tcount">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}<span><b>${all.filter(p=>p.team===t).length}</b> ${esc(tname(t))}</span></a>`).join('')}</div>${note()}${msg()}</div>
@@ -451,7 +457,7 @@ function spelers(){
  <section class="s"><div class="wrap"><div class="top"><div class="chips">${chips.map(([v,l])=>`<button class="chip" data-fil="${v}" aria-pressed="${fil===v}">${esc(l)}</button>`).join('')}</div>
  <div class="btns"><button class="add" data-edit>${edit?'Klaar met bewerken':'Spelers bewerken'}</button><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  <p class="hint" style="margin:-8px 0 8px">${edit?'Tik op een speler om naam, foto, positie, ploeg en omschrijving aan te passen.':`${ps.length} spelers`}</p>
- ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,age(x.geboren)!==null?age(x.geboren)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Coaches en bestuur':p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${isStaf(x)?`<span class="rbs">${rolB(x)}</span>`:''}${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,age(x.geboren)!==null?age(x.geboren)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
  </div></section>`;
 }
 
