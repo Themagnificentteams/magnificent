@@ -422,7 +422,7 @@ function team(t){
  const withL=m=>m&&(m.opstelling||[]).some(Boolean);
  const feat=withL(next)?next:[...ms].reverse().find(withL)||next||last;
  const ps=tp(t);
- const groups=[['staf'],...POS.map(p=>[p]),['']].map(([p])=>[p,ps.filter(x=>p==='staf'?isStaf(x)&&!POS.includes(x.positie):p?x.positie===p:!POS.includes(x.positie)&&!isStaf(x))]).filter(g=>g[1].length);
+ const groups=[...POS.map(p=>[p]),[''],['staf']].map(([p])=>[p,ps.filter(x=>p==='staf'?isStaf(x)&&!POS.includes(x.positie):p?x.positie===p:!POS.includes(x.positie)&&!isStaf(x))]).filter(g=>g[1].length);
  const up=ms.filter(m=>!played(m)),dn=playedDesc(t);
  const news=S.news.filter(n=>n.team===t).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
  const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
@@ -448,7 +448,7 @@ const tcol=t=>isColor(S.teams[t]?.kleur)?S.teams[t].kleur:'#0b9a9e';
 function spelers(){
  const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!isTeam(p.team):fil==='staf'?isStaf(p):p.team===fil));
  const mos=all.filter(p=>p.foto).slice(0,12);
- const groups=[['staf'],...POS.map(p=>[p]),['']].map(([p])=>[p,ps.filter(x=>p==='staf'?isStaf(x)&&!POS.includes(x.positie):p?x.positie===p:!POS.includes(x.positie)&&!isStaf(x))]).filter(g=>g[1].length);
+ const groups=[...POS.map(p=>[p]),[''],['staf']].map(([p])=>[p,ps.filter(x=>p==='staf'?isStaf(x)&&!POS.includes(x.positie):p?x.positie===p:!POS.includes(x.positie)&&!isStaf(x))]).filter(g=>g[1].length);
  const chips=[['','Alle spelers'],...TEAMS.map(t=>[t,tname(t)]),...(all.some(isStaf)?[['staf','Staf']]:[]),...(all.some(p=>!isTeam(p.team))?[['none','Nog geen ploeg']]:[])];
  return `<section class="hero"><div class="wrap tg"><div><p class="kick">${esc(cname())}</p><h1>Onze spelers</h1>
  <p style="font-size:18px;max-width:52ch;margin:0">${esc(S.club.over||`Maak kennis met de ${all.length} spelers van ${cname()}.`)}</p>
