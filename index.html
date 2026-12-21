@@ -581,7 +581,7 @@ function openDlg(k,id,vals){
   if(t==='teamsel')return `<label>${l}<select id="x_${f}">${[['','Nog geen ploeg'],...TEAMS.map(x=>[x,tname(x)])].map(([x,n])=>`<option value="${x}" ${x===cur.team?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
   if(t==='checkbox')return `<label class="ck"><input type="checkbox" id="x_${f}" ${v?'checked':''}> ${l}</label>`;
   if(t==='textarea')return `<label>${l}<textarea id="x_${f}">${esc(v)}</textarea></label>`;
-  if(t==='select')return `<label>${l}<select id="x_${f}">${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
+  if(t==='select')return `<label>${l}<select id="x_${f}">${f==='positie'?`<option value="" ${!opt.includes(v)?'selected':''}>Geen positie (bv. enkel coach of bestuur)</option>`:''}${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
   return `<label>${l}<input type="${t}" id="x_${f}" value="${esc(t==='color'&&!isColor(v)?'#d71920':v)}" ${t==='number'?'min="0" inputmode="numeric"':''}></label>`}).join('');
  gcount();
  $('#x_foto')?.addEventListener('change',e=>{const fl=e.target.files[0];if(fl)$('#phprev').innerHTML=`<img src="${URL.createObjectURL(fl)}" alt="">`});
