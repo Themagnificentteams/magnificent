@@ -315,7 +315,9 @@ const sides=m=>m.thuis?[tname(m.team),m.tegenstander,m.voor,m.tegen]:[m.tegensta
 const src=id=>/^https:\/\//.test(id)?id:/^[\w-]+$/.test(id)?'fotos/'+id+'.jpg':String(id);
 const short=n=>{const w=String(n||'').trim().split(/\s+/);return (w.length>1?w.slice(1).join(' '):w[0]||'').slice(0,12)};
 const byNr=(a,b)=>(has(a.nummer)?+a.nummer:999)-(has(b.nummer)?+b.nummer:999)||String(a.naam||'').localeCompare(String(b.naam||''),'nl',{numeric:true});
-const tp=t=>S.players.filter(p=>p.team===t).sort(byNr);
+const inT=(p,t)=>p.team===t||p.team==='beide';
+const hasT=p=>isTeam(p.team)||p.team==='beide';
+const tp=t=>S.players.filter(p=>inT(p,t)).sort(byNr);
 const tm=t=>S.matches.filter(m=>m.team===t);
 const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':'home'};
 const isTeam=v=>v==='t1'||v==='t2';
@@ -446,18 +448,18 @@ const rolB=x=>(x.coach?'<span class="rb rb-c">Coach</span>':'')+(x.afgevaardigde
 const isStaf=x=>!!(x.coach||x.bestuur||x.afgevaardigde);
 const tcol=t=>isColor(S.teams[t]?.kleur)?S.teams[t].kleur:'#0b9a9e';
 function spelers(){
- const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!isTeam(p.team):fil==='staf'?isStaf(p):p.team===fil));
+ const all=[...S.players].sort(byNr),ps=all.filter(p=>!fil||(fil==='none'?!hasT(p):fil==='staf'?isStaf(p):inT(p,fil)));
  const mos=all.filter(p=>p.foto).slice(0,12);
  const groups=[...POS.map(p=>[p]),[''],['staf']].map(([p])=>[p,ps.filter(x=>p==='staf'?isStaf(x)&&!POS.includes(x.positie):p?x.positie===p:!POS.includes(x.positie)&&!isStaf(x))]).filter(g=>g[1].length);
- const chips=[['','Alle spelers'],...TEAMS.map(t=>[t,tname(t)]),...(all.some(isStaf)?[['staf','Staf']]:[]),...(all.some(p=>!isTeam(p.team))?[['none','Nog geen ploeg']]:[])];
+ const chips=[['','Alle spelers'],...TEAMS.map(t=>[t,tname(t)]),...(all.some(isStaf)?[['staf','Staf']]:[]),...(all.some(p=>!hasT(p))?[['none','Nog geen ploeg']]:[])];
  return `<section class="hero"><div class="wrap tg"><div><p class="kick">${esc(cname())}</p><h1>Onze spelers</h1>
  <p style="font-size:18px;max-width:52ch;margin:0">${esc(S.club.over||`Maak kennis met de ${all.length} spelers van ${cname()}.`)}</p>
- <div class="tcount">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}<span><b>${all.filter(p=>p.team===t).length}</b> ${esc(tname(t))}</span></a>`).join('')}</div>${note()}${msg()}</div>
+ <div class="tcount">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}<span><b>${all.filter(p=>inT(p,t)).length}</b> ${esc(tname(t))}</span></a>`).join('')}</div>${note()}${msg()}</div>
  ${all.filter(p=>p.foto).length<4?`<div class="duo">${TEAMS.map(t=>`<a href="#${HASH[t]}">${logo(t)}</a>`).join('')}</div>`:''}<div class="mos" ${all.filter(p=>p.foto).length<4?'hidden':''}>${mos.length?mos.map(p=>`<div style="--tc:${tcol(p.team)}">${p.foto?`<img src="${esc(src(p.foto))}" alt="${esc(p.naam)}">`:`<span>${esc(p.nummer)}</span>`}</div>`).join(''):''}</div></div></section>
  <section class="s"><div class="wrap"><div class="top"><div class="chips">${chips.map(([v,l])=>`<button class="chip" data-fil="${v}" aria-pressed="${fil===v}">${esc(l)}</button>`).join('')}</div>
  <div class="btns"><button class="add" data-edit>${edit?'Klaar met bewerken':'Spelers bewerken'}</button><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  <p class="hint" style="margin:-8px 0 8px">${edit?'Tik op een speler om naam, foto, positie, ploeg en omschrijving aan te passen.':`${ps.length} spelers`}</p>
- ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${isStaf(x)?`<span class="rbs">${rolB(x)}</span>`:''}${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,age(x.geboren)!==null?age(x.geboren)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
+ ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="sgrid">${l.map(x=>`<article class="sc" data-card="${esc(x.id)}"><div class="ph">${isStaf(x)?`<span class="rbs">${rolB(x)}</span>`:''}${x.foto?`<img src="${esc(src(x.foto))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.nummer||'?')}</span>`}${has(x.nummer)?`<b class="nb">${esc(x.nummer)}</b>`:''}</div><div class="bd"><h3>${esc(x.naam)}</h3><p class="ps">${[x.positie,age(x.geboren)!==null?age(x.geboren)+' jaar':''].filter(Boolean).map(esc).join(' · ')}${x.team==='beide'?` · <span class="tt">${TEAMS.map(t=>logo(t)).join('')}Beide ploegen</span>`:isTeam(x.team)?` · <span class="tt">${logo(x.team)}${esc(tname(x.team))}</span>`:''}</p>${x.over?`<p>${esc(x.over)}</p>`:''}${edBtn('players',x.id)}</div></article>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers.</p>'}
  </div></section>`;
 }
 
@@ -578,7 +580,7 @@ function openDlg(k,id,vals){
   if(t==='cards')return `<div><b style="font-size:15px">${l}</b><div id="cards" style="margin-top:6px">${(v||[]).map(c=>crow(c.naam,c.kleur)).join('')}</div><button type="button" class="sm" data-addcard>+ Kaart</button></div>`;
   if(t==='goals'){const ns=tp(cur.team).map(p=>p.naam).filter(Boolean);return `<div><b style="font-size:15px">${l}</b><datalist id="dlp">${ns.map(n=>`<option value="${esc(n)}">`).join('')}</datalist><div id="goals" style="margin-top:6px">${(v||[]).map(g=>grow(g.naam,g.aantal)).join('')}</div><button type="button" class="sm" data-addgoal>+ Doelpuntenmaker</button><p class="hint" id="gcount" style="margin-top:6px"></p></div>`}
   if(t==='photo')return assets?`<label>${l}<span class="phrow"><span class="av" id="phprev">${cur.foto?`<img src="${esc(src(cur.foto))}" alt="">`:''}</span><input type="file" id="x_foto" accept="image/*"></span></label>${cur.foto?'<label class="ck"><input type="checkbox" id="x_nofoto"> Foto verwijderen</label>':''}`:'<p class="hint">Alleen bewerkers van de app kunnen foto\'s uploaden.</p>';
-  if(t==='teamsel')return `<label>${l}<select id="x_${f}">${[['','Nog geen ploeg'],...TEAMS.map(x=>[x,tname(x)])].map(([x,n])=>`<option value="${x}" ${x===cur.team?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
+  if(t==='teamsel')return `<label>${l}<select id="x_${f}">${[['','Nog geen ploeg'],...TEAMS.map(x=>[x,tname(x)]),...(cur.k==='players'?[['beide','Beide ploegen']]:[])].map(([x,n])=>`<option value="${x}" ${x===cur.team?'selected':''}>${esc(n)}</option>`).join('')}</select></label>`;
   if(t==='checkbox')return `<label class="ck"><input type="checkbox" id="x_${f}" ${v?'checked':''}> ${l}</label>`;
   if(t==='textarea')return `<label>${l}<textarea id="x_${f}">${esc(v)}</textarea></label>`;
   if(t==='select')return `<label>${l}<select id="x_${f}">${f==='positie'?`<option value="" ${!opt.includes(v)?'selected':''}>Geen positie (bv. enkel coach, afgevaardigde of bestuur)</option>`:''}${opt.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select></label>`;
