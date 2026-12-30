@@ -710,7 +710,7 @@ function cdHTML(iso){const d=new Date(iso)-Date.now();if(isNaN(d))return '';if(d
  const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);return [[D,D===1?'dag':'dagen'],[H,'uur'],[M,'min']].map(([n,u])=>`<span><b>${n}</b>${u}</span>`).join('')}
 setInterval(()=>document.querySelectorAll('[data-cd]').forEach(el=>el.innerHTML=cdHTML(el.dataset.cd)),30000);
 function pvHTML(m){const t=m.team,ok=kTeam(t),ek=oppK(m),hh=h2h(m),us=tname(t),them=m.tegenstander;
- const side=(nm,k,isUs)=>`<div class="pvs">${isUs?logo(t):`<div class="opp">${esc(ini(nm))}</div>`}<b>${esc(nm)}</b>${k?`<span class="c">${k.rij.pos}e · ${k.rij.pt} pt</span>${vormHTML(k.rij.vorm)}`:''}</div>`;
+ const side=(nm,k,isUs)=>`<div class="pvs">${isUs?logo(t):m.tegen_logo?`<div class="opp" style="background:#fff"><img src="${esc(m.tegen_logo)}" alt="Logo ${esc(nm)}" style="width:78%;height:78%;object-fit:contain"></div>`:`<div class="opp">${esc(ini(nm))}</div>`}<b>${esc(nm)}</b>${k?`<span class="c">${k.rij.pos}e · ${k.rij.pt} pt</span>${vormHTML(k.rij.vorm)}`:''}</div>`;
  const L=m.thuis?side(us,ok,1):side(them,ek,0),R=m.thuis?side(them,ek,0):side(us,ok,1);
  const maps=m.terrein?'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(String(m.terrein).split('—').pop().trim()):'';
  return `<div class="pv"><div class="pvh"><span class="pvk">Volgende wedstrijd</span><span>${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${m.thuis?'Thuis':'Uit'}</span></div>
@@ -724,35 +724,71 @@ function pvHTML(m){const t=m.team,ok=kTeam(t),ek=oppK(m),hh=h2h(m),us=tname(t),t
 let IGS={id:null,fmt:'post'};
 function igFit(c,text,w,size,max,fam){let s2=size;c.font=`${w} ${s2}px ${fam}`;while(c.measureText(text).width>max&&s2>24){s2-=2;c.font=`${w} ${s2}px ${fam}`}return s2}
 function igWrap(c,text,max){const w=String(text).split(' '),out=[];let line='';for(const x of w){const t=line?line+' '+x:x;if(c.measureText(t).width>max&&line){out.push(line);line=x}else line=t}if(line)out.push(line);return out}
+const igImg=(u,co)=>new Promise(r=>{if(!u)return r(null);const im=new Image();if(co)im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u});
+// snijdt witte/transparante randen weg zodat elk sponsorlogo even groot oogt
+function igTrim(im){try{const s=Math.min(1,400/Math.max(im.width,im.height)),w=Math.max(1,Math.round(im.width*s)),h=Math.max(1,Math.round(im.height*s)),o=document.createElement('canvas');o.width=w;o.height=h;const x=o.getContext('2d');x.drawImage(im,0,0,w,h);const d=x.getImageData(0,0,w,h).data;let x0=w,y0=h,x1=-1,y1=-1;
+ for(let y=0;y<h;y++)for(let i=0;i<w;i++){const k=(y*w+i)*4;if(d[k+3]>24&&!(d[k]>238&&d[k+1]>238&&d[k+2]>238)){if(i<x0)x0=i;if(i>x1)x1=i;if(y<y0)y0=y;if(y>y1)y1=y}}
+ if(x1<0)return{im,sx:0,sy:0,sw:im.width,sh:im.height};return{im,sx:x0/s,sy:y0/s,sw:(x1-x0+1)/s,sh:(y1-y0+1)/s}}catch(e){return{im,sx:0,sy:0,sw:im.width,sh:im.height}}}
+async function igSponsors(c,W,H){const sp=[...S.sponsors].filter(x=>x.logo).sort((a,b)=>(a.volgorde??999)-(b.volgorde??999));
+ const ims=(await Promise.all(sp.map(x=>igImg(src(x.logo),1)))).filter(Boolean).map(igTrim);if(!ims.length)return null;
+ const top=H-232,hh=152,mh=92,BC='"Barlow Condensed", Impact, sans-serif';c.fillStyle='#fff';c.beginPath();c.roundRect(40,top,W-80,hh,18);c.fill();
+ c.textAlign='center';c.fillStyle='#56665d';c.font=`700 22px ${BC}`;c.fillText('MET DANK AAN ONZE SPONSORS',W/2,top+30);
+ const n=ims.length,cell=(W-140)/n,A=mh*mh*1.15;
+ ims.forEach((t,i)=>{const ar=t.sw/t.sh;let w=Math.sqrt(A*ar),h=Math.sqrt(A/ar);const f=Math.min(1,mh/h,(cell-36)/w);w*=f;h*=f;
+  c.drawImage(t.im,t.sx,t.sy,t.sw,t.sh,70+cell*i+(cell-w)/2,top+44+(mh+8-h)/2,w,h)});return top}
+function igCircle(c,img,cx,cy,d,name){c.fillStyle='#fff';c.beginPath();c.arc(cx,cy,d/2,0,Math.PI*2);c.fill();
+ if(img){const t=igTrim(img),s=Math.min(d*.72/t.sw,d*.72/t.sh);c.drawImage(t.im,t.sx,t.sy,t.sw,t.sh,cx-t.sw*s/2,cy-t.sh*s/2,t.sw*s,t.sh*s)}
+ else{c.fillStyle='#1d6a3a';c.font=`800 ${Math.round(d*.34)}px "Barlow Condensed", Impact, sans-serif`;c.textAlign='center';c.fillText(ini(name),cx,cy+d*.12)}}
+function igDots(c,v,cx,y){const col={w:'#1fa055',g:'#e8b923',v:'#d71920'},l=(v||[]).slice(-5),n=l.length;l.forEach((k,i)=>{c.fillStyle=col[String(k).toLowerCase()]||'#888';c.beginPath();c.arc(cx+(i-(n-1)/2)*34,y,12,0,Math.PI*2);c.fill()})}
+// aankondiging: scorebord-ontwerp
+async function igAnn(c,m,W,H){const BC='"Barlow Condensed", Impact, sans-serif',BA='Barlow, system-ui, sans-serif',story=H>1350,y0=story?430:0;
+ const g=c.createRadialGradient(W/2,y0+300,50,W/2,y0+520,H*.75);g.addColorStop(0,'#1f6e3e');g.addColorStop(1,'#08180f');c.fillStyle=g;c.fillRect(0,0,W,H);
+ if(!K.data){try{const r=await fetch(CFG.url+'/functions/v1/klassement');const d=await r.json();if(r.ok&&d.afdelingen)K.data=d}catch(e){}}
+ c.textAlign='center';igFit(c,cname().toUpperCase(),700,34,900,BC);c.fillStyle='#bff0d0';c.fillText(cname().toUpperCase(),W/2,y0+68);
+ c.fillStyle='#fff';c.font=`800 72px ${BC}`;c.fillText('VOLGENDE WEDSTRIJD',W/2,y0+142);
+ c.fillStyle='rgba(0,0,0,.45)';c.strokeStyle='rgba(255,255,255,.22)';c.lineWidth=3;c.beginPath();c.roundRect(60,y0+176,W-120,372,28);c.fill();c.stroke();
+ const[us,opp]=await Promise.all([igImg(LOGO[m.team]),igImg(m.tegen_logo,1)]),[a,b]=sides(m),la=m.thuis?us:opp,lb=m.thuis?opp:us;
+ igCircle(c,la,230,y0+320,210,a);igCircle(c,lb,850,y0+320,210,b);
+ c.fillStyle='#fff';[[a,230],[b,850]].forEach(([nm,cx])=>{let fs=40,ls;for(;fs>=28;fs-=2){c.font=`800 ${fs}px ${BC}`;ls=igWrap(c,nm.toUpperCase(),310);if(ls.length<=2)break}ls.slice(0,2).forEach((l,i)=>c.fillText(l,cx,y0+478+i*(fs+2)))});
+ const d=new Date(m.datum+'T12:00'),dk=isNaN(d)?m.datum:d.toLocaleDateString('nl-BE',{weekday:'short',day:'2-digit',month:'2-digit'}).toUpperCase().replace('.','');
+ c.fillStyle='#ffd34d';igFit(c,dk,800,60,300,BC);c.fillText(dk,W/2,y0+300);c.font=`800 ${m.tijd?118:70}px ${BC}`;c.fillText(m.tijd||'UUR VOLGT',W/2,y0+418);
+ c.fillStyle='rgba(255,255,255,.8)';c.font=`700 34px ${BC}`;c.fillText(m.thuis?'THUIS':'UIT',W/2,y0+470);
+ const kA=m.thuis?kTeam(m.team):oppK(m),kB=m.thuis?oppK(m):kTeam(m.team);let y=y0+626;
+ const row=(lab,fa,fb)=>{c.fillStyle='rgba(255,255,255,.08)';c.beginPath();c.roundRect(60,y-48,W-120,70,16);c.fill();c.fillStyle='rgba(255,255,255,.7)';c.font=`700 28px ${BC}`;c.fillText(lab,W/2,y-4);fa(230);fb(850);y+=84};
+ const num=v=>cx=>{c.fillStyle='#fff';c.font=`800 48px ${BC}`;c.fillText(v??'–',cx,y+2)};
+ if(kA||kB){row('KLASSEMENT',num(kA&&kA.rij.pos+'e'),num(kB&&kB.rij.pos+'e'));row('PUNTEN',num(kA&&kA.rij.pt),num(kB&&kB.rij.pt));
+  row('VORM',cx=>kA?igDots(c,kA.rij.vorm,cx,y-14):num()(cx),cx=>kB?igDots(c,kB.rij.vorm,cx,y-14):num()(cx))}
+ const hh=h2h(m)[0];if(hh){const[ha,hb,hx,hy]=sides(hh);c.fillStyle='rgba(255,255,255,.85)';c.font=`600 28px ${BA}`;igFit(c,`Vorig duel: ${ha} ${hx}–${hy} ${hb}`,600,28,940,BA);c.fillText(`Vorig duel: ${ha} ${hx}–${hy} ${hb}`,W/2,y-10)}
+ const spTop=await igSponsors(c,W,H),bot=(spTop??H-90)-20,bh=190,bt=bot-bh;
+ c.fillStyle='rgba(255,255,255,.12)';c.strokeStyle='#ffd34d';c.lineWidth=4;c.beginPath();c.roundRect(40,bt,W-80,bh,20);c.fill();c.stroke();
+ if(m.terrein){const pin=(x,yy)=>{c.fillStyle='#ffd34d';c.beginPath();c.arc(x,yy,13,Math.PI,0);c.lineTo(x,yy+24);c.closePath();c.fill();c.fillStyle='#173d27';c.beginPath();c.arc(x,yy,5,0,Math.PI*2);c.fill()};
+  const parts=String(m.terrein).split(/\s+[—–]\s+/),naam=parts.length>1?parts.slice(0,-1).join(' – '):'',addr=parts.length>1?parts[parts.length-1]:String(m.terrein),ap=addr.split(/\s+-\s+(?=\d{4}\b)/),al=ap.length>1?[ap.slice(0,-1).join(' - '),ap[ap.length-1]]:[addr];
+  c.font=`700 30px ${BC}`;const lab=naam?('WAAR SPELEN WE? · '+naam.toUpperCase()):'WAAR SPELEN WE?';igFit(c,lab,700,30,880,BC);const lw=c.measureText(lab).width;pin(W/2-lw/2-24,bt+38);c.fillStyle='#ffd34d';c.fillText(lab,W/2+10,bt+50);
+  let fs=62,ls;for(;fs>=38;fs-=2){c.font=`800 ${fs}px ${BC}`;ls=al.length>1?al.map(x=>x.toUpperCase()):igWrap(c,addr.toUpperCase(),940);if(ls.length<=2&&ls.every(l=>c.measureText(l).width<=940))break}
+  c.fillStyle='#fff';const lh=fs+6,st=bt+50+(bh-50-ls.length*lh)/2+fs*.82;ls.slice(0,2).forEach((l,i)=>c.fillText(l,W/2,st+i*lh))}
+ else{c.fillStyle='#fff';c.font=`800 64px ${BC}`;c.fillText('KOM SUPPORTEREN!',W/2,bt+bh/2+22)}
+ c.textAlign='center';c.font=`600 28px ${BA}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-42)}
 async function igDraw(){const m=S.matches.find(x=>x.id===IGS.id);if(!m)return;const cv=$('#igc'),W=1080,H=IGS.fmt==='story'?1920:1350,y0=(H-1350)/2;cv.width=W;cv.height=H;const c=cv.getContext('2d');
  try{await Promise.all([document.fonts.load('800 100px "Barlow Condensed"'),document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('600 36px Barlow'),document.fonts.load('italic 400 34px Barlow')])}catch(e){}
+ const shareBtn=()=>{$('#igshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([new Blob()],'x.png',{type:'image/png'})]}))};
+ if(!played(m)){await igAnn(c,m,W,H);shareBtn();return}
  const BC='"Barlow Condensed", Impact, sans-serif',BA='Barlow, system-ui, sans-serif';
  c.fillStyle='#1d6a3a';c.fillRect(0,0,W,H);for(let x=0;x<W;x+=135)if((x/135)%2){c.fillStyle='rgba(255,255,255,.045)';c.fillRect(x,0,135,H)}
  const g=c.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(6,26,14,0)');g.addColorStop(1,'rgba(6,26,14,.85)');c.fillStyle=g;c.fillRect(0,0,W,H);
  c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=4;c.beginPath();c.arc(W/2,y0+430,250,0,Math.PI*2);c.stroke();
  c.textAlign='center';igFit(c,cname().toUpperCase(),700,38,900,BC);c.fillStyle='rgba(255,255,255,.85)';c.fillText(cname().toUpperCase(),W/2,y0+90);
- const p=played(m),r=p&&res(m),lab=p?(m.live?'LIVE':'UITSLAG'):'WEDSTRIJDDAG',col=p?(m.live?'#d71920':r==='W'?'#1fa055':r==='G'?'#e8b923':'#d71920'):'#ffffff';
- c.font=`800 44px ${BC}`;const lw=c.measureText(lab).width+64;c.fillStyle=col;c.beginPath();c.roundRect(W/2-lw/2,y0+118,lw,66,33);c.fill();c.fillStyle=p&&r!=='G'||m.live?'#fff':'#14201a';c.fillText(lab,W/2,y0+165);
- const img=new Image();img.src=LOGO[m.team];try{await img.decode();const lh=330,lw2=img.width*lh/img.height;c.drawImage(img,W/2-lw2/2,y0+225,lw2,lh)}catch(e){}
+ const r=res(m),lab=m.live?'LIVE':'UITSLAG',col=m.live?'#d71920':r==='W'?'#1fa055':r==='G'?'#e8b923':'#d71920';
+ c.font=`800 44px ${BC}`;const lw=c.measureText(lab).width+64;c.fillStyle=col;c.beginPath();c.roundRect(W/2-lw/2,y0+118,lw,66,33);c.fill();c.fillStyle=r!=='G'||m.live?'#fff':'#14201a';c.fillText(lab,W/2,y0+165);
+ const img=await igImg(LOGO[m.team]);if(img){const lh=330,lw2=img.width*lh/img.height;c.drawImage(img,W/2-lw2/2,y0+225,lw2,lh)}
  const[a,b,x,y]=sides(m);
- const names=(ty)=>{c.fillStyle='#fff';[[a,W*.25],[b,W*.75]].forEach(([n,cx])=>{let fs=58,ls;for(;fs>=36;fs-=4){c.font=`800 ${fs}px ${BC}`;ls=igWrap(c,n.toUpperCase(),420);if(ls.length<=2&&ls.every(l=>c.measureText(l).width<=420))break}ls.slice(0,3).forEach((l,i)=>c.fillText(l,cx,ty+i*(fs+4)))})};
- if(p){names(y0+640);igFit(c,`${x}–${y}`,800,250,600,BC);c.fillStyle='#fff';c.fillText(`${x}–${y}`,W/2,y0+930);
-  const gl=(m.doelpunten||[]).filter(q=>q&&q.naam).map(q=>q.naam+((+q.aantal||1)>1?' ('+q.aantal+')':''));
-  let yy=y0+1040;if(gl.length){c.font=`700 34px ${BC}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText('DOELPUNTEN',W/2,yy);yy+=48;c.font=`italic 400 36px ${BA}`;c.fillStyle='#fff';igWrap(c,gl.join(', '),900).slice(0,S.sponsors.some(x=>x.logo)?2:3).forEach(l=>{c.fillText(l,W/2,yy);yy+=46})}
-  c.font=`600 32px ${BA}`;c.fillStyle='rgba(255,255,255,.8)';c.fillText(`${fmtY(m.datum)}${m.thuis?' · Thuis':' · Uit'}`,W/2,y0+985);
- }else{const d=new Date(m.datum+'T12:00');{const dt=d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long'}).toUpperCase();igFit(c,dt,800,92,980,BC);c.fillStyle='#fff';c.fillText(dt,W/2,y0+660)}
-  c.font=`800 64px ${BC}`;c.fillStyle='#e8f5ec';c.fillText(`${m.tijd||''}${m.tijd?' · ':''}${m.thuis?'THUIS':'UIT'}`,W/2,y0+740);
-  names(y0+850);c.font=`800 52px ${BC}`;c.fillStyle='rgba(255,255,255,.7)';c.fillText('VS',W/2,y0+850);
-  if(m.terrein){c.font=`600 32px ${BA}`;c.fillStyle='rgba(255,255,255,.85)';igWrap(c,m.terrein,900).slice(0,2).forEach((l,i)=>c.fillText(l,W/2,y0+985+i*42))}
-  c.font=`800 60px ${BC}`;c.fillStyle='#fff';c.fillText('KOM SUPPORTEREN!',W/2,y0+1115)}
- {const sp=[...S.sponsors].filter(x=>x.logo).sort((a,b)=>(a.volgorde??999)-(b.volgorde??999));
-  const ims=(await Promise.all(sp.map(x=>new Promise(r=>{const im=new Image();im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=src(x.logo)})))).filter(Boolean);
-  if(ims.length){const top=H-208,hh=126,mh=74,gap=34;c.fillStyle='#fff';c.beginPath();c.roundRect(40,top,W-80,hh,18);c.fill();
-   c.fillStyle='#56665d';c.font=`700 22px ${BC}`;c.fillText('MET DANK AAN ONZE SPONSORS',W/2,top+30);
-   let ws=ims.map(im=>Math.min(230,im.width*mh/im.height));const tot=ws.reduce((a,b)=>a+b,0)+gap*(ims.length-1),f=Math.min(1,(W-140)/tot);
-   let x=W/2-tot*f/2;ims.forEach((im,i)=>{const w=ws[i]*f,h=Math.min(mh*f,im.height*w/im.width);c.drawImage(im,x,top+44+(mh*f-h)/2,w,h);x+=w+gap*f})}}
- c.fillStyle='#0b9a9e';c.fillRect(0,H-16,W,16);c.font=`600 30px ${BA}`;c.fillStyle='rgba(255,255,255,.85)';c.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-50);
- $('#igshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([new Blob()],'x.png',{type:'image/png'})]}));}
+ c.fillStyle='#fff';[[a,W*.25],[b,W*.75]].forEach(([n,cx])=>{let fs=58,ls;for(;fs>=36;fs-=4){c.font=`800 ${fs}px ${BC}`;ls=igWrap(c,n.toUpperCase(),420);if(ls.length<=2&&ls.every(l=>c.measureText(l).width<=420))break}ls.slice(0,3).forEach((l,i)=>c.fillText(l,cx,y0+640+i*(fs+4)))});
+ igFit(c,`${x}–${y}`,800,250,600,BC);c.fillStyle='#fff';c.fillText(`${x}–${y}`,W/2,y0+930);
+ const gl=(m.doelpunten||[]).filter(q=>q&&q.naam).map(q=>q.naam+((+q.aantal||1)>1?' ('+q.aantal+')':''));
+ let yy=y0+1040;if(gl.length){c.font=`700 34px ${BC}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText('DOELPUNTEN',W/2,yy);yy+=48;c.font=`italic 400 36px ${BA}`;c.fillStyle='#fff';igWrap(c,gl.join(', '),900).slice(0,S.sponsors.some(x=>x.logo)?2:3).forEach(l=>{c.fillText(l,W/2,yy);yy+=46})}
+ c.font=`600 32px ${BA}`;c.fillStyle='rgba(255,255,255,.8)';c.fillText(`${fmtY(m.datum)}${m.thuis?' · Thuis':' · Uit'}`,W/2,y0+985);
+ await igSponsors(c,W,H);
+ c.textAlign='center';c.font=`600 30px ${BA}`;c.fillStyle='rgba(255,255,255,.85)';c.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-42);
+ shareBtn()}
 function openIg(id){const m=S.matches.find(x=>x.id===id);if(!m)return;IGS={id,fmt:IGS.fmt||'post'};$('#igt').textContent=played(m)?'Instagram-post: uitslag':'Instagram-post: aankondiging';document.querySelectorAll('[data-igf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.igf===IGS.fmt));open('ig');igDraw()}
 const igName=()=>{const m=S.matches.find(x=>x.id===IGS.id);return `${played(m)?'uitslag':'wedstrijd'}-${m.datum}-${String(m.tegenstander).toLowerCase().replace(/[^a-z0-9]+/g,'-')}${IGS.fmt==='story'?'-story':''}.png`};
 async function igBlob(){return await new Promise(r=>$('#igc').toBlob(r,'image/png'))}
