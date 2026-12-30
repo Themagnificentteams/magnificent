@@ -295,6 +295,14 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .bench figcaption small{display:block;opacity:.75;font-size:11px}
 .pw .bench{color:#fff}.pw .bench .hint{color:#ffffffb0}.pw .bench .av{border:2px solid #fff}
 #lubank .bench{margin-top:0}
+.spb{margin-top:14px;background:#fff;border-radius:12px;padding:10px 12px;display:grid;gap:8px}
+.spl{font-size:12px;font-weight:700;color:#56665d;text-transform:uppercase;letter-spacing:.04em}
+.spt{overflow:hidden}.sptr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.spt.run .sptr{flex-wrap:nowrap;width:max-content;animation:spr 28s linear infinite}.spt.run:hover .sptr{animation-play-state:paused}
+@keyframes spr{to{transform:translateX(-50%)}}
+.spi{display:grid;place-items:center;height:52px;min-width:90px;padding:4px 8px;border:1px solid #e3e9e5;border-radius:8px;background:#fff;text-decoration:none}
+.spi img{max-height:44px;max-width:120px;object-fit:contain}.spi span{font:700 15px "Barlow Condensed",sans-serif;color:#14201a}
+#lubank .spb{border:1px solid var(--line)}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -554,7 +562,7 @@ function team(t){
  return `<section class="hero"><div class="wrap">${liveBanner(t)}</div><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
  <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
- <div class="pw">${pitch(feat?.opstelling,'h')}${withL(feat)?benchHTML(feat.opstelling):''}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
+ <div class="pw">${pitch(feat?.opstelling,'h')}${withL(feat)?benchHTML(feat.opstelling):''}${sponsorBar()}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc" data-prof="${esc(x.id)}">${avHTML(x)}<div>${isStaf(x)||warnB(x)?`<span class="rbs rbi">${warnB(x)}${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
  </div></section>
@@ -747,6 +755,10 @@ function benchHTML(arr,always){const by=Object.fromEntries(S.players.map(p=>[p.i
  if(!always&&!b.length&&!co&&!af)return '';
  const fig=(p,role)=>`<figure data-prof="${esc(p.id)}">${avHTML(p)}<figcaption>${esc(short(p.naam)||p.naam)}${role?`<small>${role}</small>`:''}</figcaption></figure>`;
  return `<div class="bench"><div class="bgrp"><b>Wissels</b><div class="bank">${b.length?b.map(p=>fig(p)).join(''):'<span class="hint">Geen wissels</span>'}</div></div>${co||af?`<div class="bgrp"><b>Staf</b><div class="bank">${co?fig(co,'Coach'):''}${af?fig(af,'Afgevaardigde'):''}</div></div>`:always?`<div class="bgrp"><b>Staf</b><div class="bank"><span class="hint">Nog geen coach of afgevaardigde</span></div></div>`:''}</div>`}
+
+function sponsorBar(){const l=[...S.sponsors].filter(x=>x.logo||x.naam).sort((a,b)=>(a.volgorde??999)-(b.volgorde??999)||String(a.naam).localeCompare(String(b.naam),'nl'));if(!l.length)return '';
+ const tile=x=>{const u=surl(x.url,'https://'),inner=x.logo?`<img src="${esc(src(x.logo))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.naam)}</span>`;return u?`<a class="spi" href="${esc(u)}" rel="noopener" title="${esc(x.naam)}">${inner}</a>`:`<span class="spi" title="${esc(x.naam)}">${inner}</span>`};
+ const many=l.length>4;return `<div class="spb"><span class="spl">Met dank aan onze sponsors</span><div class="spt${many?' run':''}"><div class="sptr">${l.map(tile).join('')}${many?l.map(tile).join(''):''}</div></div></div>`}
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
@@ -885,7 +897,7 @@ function openLu(id,draft){
 function luPreview(){
  if(!lu)return;const by=Object.fromEntries(S.players.map(p=>[p.id,p]));
  $('#lupitch').innerHTML=pitch(lu.draft,'l');
- $('#lubank').innerHTML=benchHTML(lu.draft,true)+`<p class="hint" style="margin:6px 0 0">${lu.draft.slice(0,15).filter(Boolean).length}/15 spelers geselecteerd</p>`;
+ $('#lubank').innerHTML=benchHTML(lu.draft,true)+sponsorBar()+`<p class="hint" style="margin:6px 0 0">${lu.draft.slice(0,15).filter(Boolean).length}/15 spelers geselecteerd</p>`;
 }
 $('#lusel').addEventListener('change',e=>{
  const s=e.target.closest('select[data-slot]');if(!s||!lu)return;const i=+s.dataset.slot,v=s.value;
