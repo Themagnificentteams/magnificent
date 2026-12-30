@@ -290,6 +290,11 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 .pvi{margin:0;font-size:14px;color:var(--mute)}.pvi b{color:var(--ink)}.pvi a{color:var(--ink);font-weight:600}
 .igf{display:flex;gap:8px}.igc{width:100%;max-width:360px;justify-self:center;border-radius:12px;box-shadow:0 8px 24px #0003;background:#1d6a3a}
 #ig .panel{width:min(480px,100%)}
+.bench{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:10px}.bgrp b{display:block;font-size:13px;margin-bottom:6px;opacity:.85}
+.bench .bank{display:flex;gap:10px;flex-wrap:wrap}.bench figure{margin:0;text-align:center;width:64px;font-size:12px;line-height:1.2;cursor:pointer}.bench figure .av{width:48px;height:48px;font-size:17px;margin:0 auto 4px}
+.bench figcaption small{display:block;opacity:.75;font-size:11px}
+.pw .bench{color:#fff}.pw .bench .hint{color:#ffffffb0}.pw .bench .av{border:2px solid #fff}
+#lubank .bench{margin-top:0}
 footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-space:pre-line}
 </style>
 <main id="app"><section class="hero"><div class="wrap"><p>Laden…</p></div></section></main>
@@ -327,7 +332,7 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 
 <div class="ov" id="lu"><div class="panel"><h3 id="lut">Opstelling</h3><p class="hint" id="luh"></p>
 <div id="lupitch"></div>
-<div><b>Wissels</b><div class="bank" id="lubank"></div></div>
+<div id="lubank"></div>
 <div id="lusel" class="sel"></div><p class="err" id="luerr"></p>
 <div class="acts"><button type="button" class="cancel" data-close>Sluiten</button><button type="button" class="add" id="lusave">Opstelling opslaan</button></div></div></div>
 
@@ -371,7 +376,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const POS=['Doelman','Verdediger','Middenvelder','Aanvaller'];
 const PL={Doelman:'Doelmannen',Verdediger:'Verdedigers',Middenvelder:'Middenvelders',Aanvaller:'Aanvallers'};
 const TEAMS=['t1','t2'],HASH={t1:'ploeg-1',t2:'ploeg-2'},DEF={t1:'The Magnificent 7',t2:'The Magnificent 6.9'};
-const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4'];
+const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4','Coach','Afgevaardigde'];
 const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[200,205],[280,205],[115,95],[205,95]];
 const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],teams:{},club:{},msg:'Gegevens laden…'};
 let db=null,assets=null,cur=null,lu=null,edit=false;
@@ -458,7 +463,7 @@ function stats(t){
  return `<div class="stats">${[[pl.length,'Gespeeld'],[c.W,'Winst'],[c.G,'Gelijk'],[c.V,'Verlies'],[(ds>0?'+':'')+ds,'Doelsaldo']].map(s=>`<div><span class="num">${s[0]}</span><span>${s[1]}</span></div>`).join('')}</div>`;
 }
 function li(m,tools){
- const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).filter(Boolean).length;
+ const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).slice(0,15).filter(Boolean).length;
  return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie&&m.competitie!=='Vriendenclubs Antwerpen'?' · '+esc(m.competitie.replace('Vriendenclubs Antwerpen · ','')):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${wdBtn(m)?`<span class="b">${wdBtn(m)}</span>`:''}${tools?`<span class="b">${isAdm()?`<button class="sm" data-ig="${esc(m.id)}">Instagram</button>`:''}${isAdm()&&!p?(()=>{const t2=tp(m.team),c={ja:0,misschien:0,nee:0};t2.forEach(q=>{const b=besOf(m.id,q.id);if(b)c[b]++});return `<button class="sm besbtn" data-bes="${esc(m.id)}">Beschikbaar: ✓${c.ja} ?${c.misschien} ✗${c.nee}</button>`})():''}${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
@@ -549,7 +554,7 @@ function team(t){
  return `<section class="hero"><div class="wrap">${liveBanner(t)}</div><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
  <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
- <div class="pw">${pitch(feat?.opstelling,'h')}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
+ <div class="pw">${pitch(feat?.opstelling,'h')}${withL(feat)?benchHTML(feat.opstelling):''}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc" data-prof="${esc(x.id)}">${avHTML(x)}<div>${isStaf(x)||warnB(x)?`<span class="rbs rbi">${warnB(x)}${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
  </div></section>
@@ -644,7 +649,7 @@ async function syncNu(btn){if(!CFG.url)return;btn.disabled=true;btn.textContent=
  catch(e){toast('Bijwerken mislukt. Probeer het later opnieuw.');btn.disabled=false;btn.textContent='Nu bijwerken vanaf AVVV'}}
 
 function openProf(id){const p=S.players.find(x=>x.id===id);if(!p)return;const teams=p.team==='beide'?TEAMS:isTeam(p.team)?[p.team]:[];
- const st=t=>{let basis=0,wissel=0,goals=0,y=0,r=0;const gl=[];tm(t).forEach(m=>{const i=(m.opstelling||[]).indexOf(p.id);if(i>-1)i<11?basis++:wissel++;(m.doelpunten||[]).forEach(g=>{if(nn(g.naam)===nn(p.naam)){goals+=(+g.aantal||1);gl.push([m,+g.aantal||1])}});(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++})});return{basis,wissel,goals,y,r,gl}};
+ const st=t=>{let basis=0,wissel=0,goals=0,y=0,r=0;const gl=[];tm(t).forEach(m=>{const i=(m.opstelling||[]).slice(0,15).indexOf(p.id);if(i>-1)i<11?basis++:wissel++;(m.doelpunten||[]).forEach(g=>{if(nn(g.naam)===nn(p.naam)){goals+=(+g.aantal||1);gl.push([m,+g.aantal||1])}});(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++})});return{basis,wissel,goals,y,r,gl}};
  const sp=susp(p),a=pAge(p);
  $('#profbody').innerHTML=`<div class="prh"><div class="prp">${p.foto?`<img src="${esc(src(p.foto))}" alt="">`:`<span>${esc(p.nummer||'?')}</span>`}</div><div><div class="rbs rbi">${warnB(p)}${rolB(p)}</div><h3>${esc(p.naam)}</h3><p class="c">${[has(p.nummer)?'#'+esc(p.nummer):'',esc(p.positie||''),a!==null?a+' jaar':''].filter(Boolean).join(' · ')}</p><p class="c">${teams.map(t=>`<span class="tt">${logo(t)}${esc(tname(t))}</span>`).join(' ')}</p></div></div>
  ${p.over?`<p class="pre">${esc(p.over)}</p>`:''}${sp?`<p class="schb"><span class="rb rb-s">Geschorst</span> ${esc(sp.info||'')}</p>`:''}
@@ -737,6 +742,11 @@ async function igDraw(){const m=S.matches.find(x=>x.id===IGS.id);if(!m)return;co
 function openIg(id){const m=S.matches.find(x=>x.id===id);if(!m)return;IGS={id,fmt:IGS.fmt||'post'};$('#igt').textContent=played(m)?'Instagram-post: uitslag':'Instagram-post: aankondiging';document.querySelectorAll('[data-igf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.igf===IGS.fmt));open('ig');igDraw()}
 const igName=()=>{const m=S.matches.find(x=>x.id===IGS.id);return `${played(m)?'uitslag':'wedstrijd'}-${m.datum}-${String(m.tegenstander).toLowerCase().replace(/[^a-z0-9]+/g,'-')}${IGS.fmt==='story'?'-story':''}.png`};
 async function igBlob(){return await new Promise(r=>$('#igc').toBlob(r,'image/png'))}
+
+function benchHTML(arr,always){const by=Object.fromEntries(S.players.map(p=>[p.id,p])),a=arr||[],b=a.slice(11,15).map(id=>by[id]).filter(Boolean),co=by[a[15]],af=by[a[16]];
+ if(!always&&!b.length&&!co&&!af)return '';
+ const fig=(p,role)=>`<figure data-prof="${esc(p.id)}">${avHTML(p)}<figcaption>${esc(short(p.naam)||p.naam)}${role?`<small>${role}</small>`:''}</figcaption></figure>`;
+ return `<div class="bench"><div class="bgrp"><b>Wissels</b><div class="bank">${b.length?b.map(p=>fig(p)).join(''):'<span class="hint">Geen wissels</span>'}</div></div>${co||af?`<div class="bgrp"><b>Staf</b><div class="bank">${co?fig(co,'Coach'):''}${af?fig(af,'Afgevaardigde'):''}</div></div>`:always?`<div class="bgrp"><b>Staf</b><div class="bank"><span class="hint">Nog geen coach of afgevaardigde</span></div></div>`:''}</div>`}
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
@@ -860,12 +870,14 @@ $('#del').addEventListener('click',async()=>{
 
 function openLu(id,draft){
  const m=S.matches.find(x=>x.id===id);if(!m)return;
- lu={id,draft:draft||[...(m.opstelling||[]),...Array(15).fill('')].slice(0,15)};
+ lu={id,draft:[...(draft||m.opstelling||[]),...Array(17).fill('')].slice(0,17)};
  $('#lut').textContent=`${sides(m)[0]} – ${sides(m)[1]}`;
  $('#luerr').textContent='';
  const ps=tp(m.team),opts=v=>`<option value="">— leeg —</option>`+ps.map(p=>{const b=besOf(m.id,p.id),sp=susp(p);return `<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${b==='ja'?'✓ ':b==='nee'?'✗ ':b==='misschien'?'? ':''}${esc(p.nummer)} · ${esc(p.naam)}${p.positie?' ('+esc(p.positie)+')':''}${sp?' – GESCHORST':''}${b==='nee'?' – niet beschikbaar':''}</option>`}).join('');
+ const staf=[...S.players.filter(p=>isStaf(p)&&(inT(p,m.team)||!hasT(p))),...ps.filter(p=>!isStaf(p))].filter((p,i,a)=>a.indexOf(p)===i),
+  sopts=(v,k)=>`<option value="">— geen —</option>`+staf.sort((a,b)=>(+!!b[k]-+!!a[k])||String(a.naam).localeCompare(String(b.naam),'nl')).map(p=>`<option value="${esc(p.id)}" ${p.id===v?'selected':''}>${esc(p.naam)}${p[k]?' ('+(k==='coach'?'coach':'afgevaardigde')+')':''}</option>`).join('');
  const can=edit&&db;
- $('#lusel').innerHTML=can?SLOT.map((s,i)=>`<label>${s}<select data-slot="${i}">${opts(lu.draft[i])}</select></label>`).join(''):'';
+ $('#lusel').innerHTML=can?SLOT.map((s,i)=>`<label>${s}<select data-slot="${i}">${i===15?sopts(lu.draft[i],'coach'):i===16?sopts(lu.draft[i],'afgevaardigde'):opts(lu.draft[i])}</select></label>`).join(''):'';
  $('#lusave').hidden=!can;
  $('#luh').textContent=`${fmtY(m.datum)} · 4-4-2 · maximaal 15 spelers (11 basisspelers en 4 wissels)`+(can?'':(edit?'':' · Zet Bewerken aan om de opstelling te wijzigen.'))+(can&&!ps.length?' · Voeg eerst spelers toe aan deze ploeg.':'');
  luPreview();open('lu');
@@ -873,12 +885,11 @@ function openLu(id,draft){
 function luPreview(){
  if(!lu)return;const by=Object.fromEntries(S.players.map(p=>[p.id,p]));
  $('#lupitch').innerHTML=pitch(lu.draft,'l');
- const b=lu.draft.slice(11).map(id=>by[id]).filter(Boolean);
- $('#lubank').innerHTML=(b.length?b.map(p=>`<figure>${avHTML(p)}<figcaption>${esc(short(p.naam))}</figcaption></figure>`).join(''):'<span class="hint">Geen wissels</span>')+`<span class="hint" style="margin-left:auto">${lu.draft.filter(Boolean).length}/15 geselecteerd</span>`;
+ $('#lubank').innerHTML=benchHTML(lu.draft,true)+`<p class="hint" style="margin:6px 0 0">${lu.draft.slice(0,15).filter(Boolean).length}/15 spelers geselecteerd</p>`;
 }
 $('#lusel').addEventListener('change',e=>{
  const s=e.target.closest('select[data-slot]');if(!s||!lu)return;const i=+s.dataset.slot,v=s.value;
- if(v)lu.draft.forEach((x,j)=>{if(j!==i&&x===v){lu.draft[j]='';const o=$(`#lusel select[data-slot="${j}"]`);if(o)o.value=''}});
+ if(v)lu.draft.forEach((x,j)=>{if(j!==i&&x===v&&(i<15)===(j<15)){lu.draft[j]='';const o=$(`#lusel select[data-slot="${j}"]`);if(o)o.value=''}});
  lu.draft[i]=v;luPreview();
 });
 $('#lusave').addEventListener('click',async()=>{
