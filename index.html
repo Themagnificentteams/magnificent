@@ -347,6 +347,10 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 .r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}.r3>div{background:var(--card);border-radius:14px;padding:12px}.r3 h4{margin:0 0 8px;font-size:15px}
 .t5{margin:0;padding:0 0 0 20px;display:grid;gap:4px}.t5 li{display:flex;justify-content:space-between;gap:8px}.t5 em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .szs{margin-bottom:22px}.szs h3{display:flex;align-items:center;gap:8px;margin:0 0 10px}.sz{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:4px}.sz h4{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}.sz h4 img{height:28px}.sz p{margin:0}.sz .c{color:var(--mute)}.szp{display:flex;gap:12px;align-items:center}.szp .num{font:800 40px/1 "Barlow Condensed",sans-serif;color:var(--acc)}.sz .pre{white-space:pre-line}
+.spw{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:28px;align-items:center}@media(max-width:820px){.spw{grid-template-columns:1fr}}
+.spst{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spst>div{background:#ffffff1a;border:1px solid #ffffff30;border-radius:14px;padding:14px;display:grid}.spst .num{font:800 40px/1 "Barlow Condensed",sans-serif}.spst .soc{grid-column:1/-1;justify-content:center}
+.spben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.spi2{font-size:30px;display:block;margin-bottom:6px}
+.spk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;align-items:start}.spkc{background:var(--bg);border-radius:16px;padding:20px;border-top:5px solid var(--acc);display:grid;gap:8px;position:relative}.spkc.hot{border:3px solid var(--acc);border-top-width:5px}.spkc h3{font-size:28px;margin:0}.spp{font:800 26px "Barlow Condensed",sans-serif;color:var(--acc);margin:0}.spkc ul{margin:0;padding-left:20px;display:grid;gap:4px}.spkc .rb{justify-self:start}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:30;max-width:90vw}
 </style>
 <div class="ov" id="dlg"><form class="panel" id="f" novalidate><h3 id="ft"></h3><div id="ff" style="display:grid;gap:12px"></div><p class="err" id="err"></p>
@@ -404,6 +408,20 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 <p class="err" id="jerr"></p>
 <div class="acts"><button type="button" class="cancel" data-close>Annuleren</button><button type="submit" class="add" id="jsend">Versturen</button></div></form>
 <div id="jok" hidden><p style="font-size:18px">✅ Bedankt! We hebben je aanmelding goed ontvangen en nemen snel contact met je op.</p><div class="acts"><button class="add" data-close>Sluiten</button></div></div></div></div>
+<div class="ov" id="spf"><div class="panel"><h3>Word sponsor</h3>
+<form id="spform" novalidate style="display:grid;gap:12px">
+<p class="hint" style="margin:0">Laat je gegevens achter. Iemand van de club neemt vrijblijvend contact met je op.</p>
+<label>Naam *<input id="s_naam" autocomplete="name" maxlength="100" required></label>
+<label>Bedrijf of zaak<input id="s_bedr" autocomplete="organization" maxlength="120"></label>
+<label>E-mailadres<input id="s_mail" type="email" autocomplete="email" maxlength="200"></label>
+<label>Telefoon of gsm<input id="s_tel" type="tel" autocomplete="tel" maxlength="40"></label>
+<p class="hint" style="margin:-6px 0 0">Vul minstens een e-mailadres of telefoonnummer in.</p>
+<label id="s_pakl">Pakket<select id="s_pak"></select></label>
+<label>Bericht<textarea id="s_msg" maxlength="2000" placeholder="Bv. wat je in gedachten hebt, of wanneer we je best bellen"></textarea></label>
+<label class="hp" aria-hidden="true">Laat leeg<input id="s_web" tabindex="-1" autocomplete="off"></label>
+<p class="err" id="sperr"></p>
+<div class="acts"><button type="button" class="cancel" data-close>Annuleren</button><button type="submit" class="add" id="spsend">Versturen</button></div></form>
+<div id="spok" hidden><p style="font-size:18px">✅ Bedankt voor je interesse! We nemen snel contact met je op.</p><div class="acts"><button class="add" data-close>Sluiten</button></div></div></div></div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -417,7 +435,7 @@ const PL={Doelman:'Doelmannen',Verdediger:'Verdedigers',Middenvelder:'Middenveld
 const TEAMS=['t1','t2'],HASH={t1:'ploeg-1',t2:'ploeg-2'},DEF={t1:'The Magnificent 7',t2:'The Magnificent 6.9'};
 const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4','Coach','Afgevaardigde'];
 const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[200,205],[280,205],[115,95],[205,95]];
-const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],motm_uitslag:[],aanmeldingen:[],seizoenen:[],teams:{},club:{},msg:'Gegevens laden…'};
+const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],motm_uitslag:[],aanmeldingen:[],seizoenen:[],sponsorpakketten:[],teams:{},club:{},msg:'Gegevens laden…'};
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
  players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['coach','Coach','checkbox'],['afgevaardigde','Afgevaardigde','checkbox'],['bestuur','Bestuur','checkbox'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
@@ -425,8 +443,9 @@ const F={
  news:['bericht',[['titel','Titel','text'],['datum','Datum','date'],['tekst','Bericht','textarea']]],
  events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
  team:['Ploeginfo',[['naam','Naam van de ploeg','text'],['kleur','Ploegkleur','color'],['over','Over de ploeg','textarea'],['training','Trainingen','textarea'],['terrein','Terrein en adres','textarea'],['contact','Contact','textarea']]],
- club:['Clubinfo',[['naam','Naam van de club (header, titel en voettekst)','text'],['kleur','Clubkleur','color'],['over','Voorstelling van de club (spelerspagina)','textarea'],['voet','Voettekst onderaan (leeg = clubnaam)','textarea'],['terrein','Terrein (naam)','text'],['adres','Adres van het terrein','textarea'],['contact','Contactpersoon','text'],['telefoon','Telefoon','text'],['email','E-mailadres','text'],['instagram','Instagram (link of @naam)','text'],['facebook','Facebook (link of paginanaam)','text']]],
+ club:['Clubinfo',[['naam','Naam van de club (header, titel en voettekst)','text'],['kleur','Clubkleur','color'],['over','Voorstelling van de club (spelerspagina)','textarea'],['voet','Voettekst onderaan (leeg = clubnaam)','textarea'],['terrein','Terrein (naam)','text'],['adres','Adres van het terrein','textarea'],['contact','Contactpersoon','text'],['telefoon','Telefoon','text'],['email','E-mailadres','text'],['instagram','Instagram (link of @naam)','text'],['facebook','Facebook (link of paginanaam)','text'],['sponsor_intro','Tekst bovenaan de pagina Word sponsor (leeg = standaardtekst)','textarea']]],
  sponsors:['sponsor',[['naam','Naam sponsor','text'],['url','Website (https://…)','text'],['volgorde','Volgorde (1 = eerst)','number'],['logo','Logo','photo']]],
+ sponsorpakketten:['sponsorpakket',[['naam','Naam (bv. Brons, Zilver, Goud)','text'],['prijs','Prijs (bv. € 250 per seizoen)','text'],['voordelen','Wat krijgt de sponsor? (één voordeel per regel)','textarea'],['volgorde','Volgorde (1 = eerst)','number'],['uitgelicht','Uitlichten als populair','checkbox']]],
  seizoenen:['seizoen',[['seizoen','Seizoen (bv. 2024-2025)','text'],['team','Ploeg','teamsel'],['afdeling','Afdeling of reeks','text'],['positie','Eindpositie','number'],['punten','Punten','number'],['gespeeld','Gespeeld','number'],['w','Gewonnen','number'],['g','Gelijk','number'],['v','Verloren','number'],['dv','Doelpunten voor','number'],['dt','Doelpunten tegen','number'],['topschutters','Topschutters (bv. Jan Peeters (12), Tom Janssens (8))','textarea'],['notitie','Notitie (kampioen, beker, …)','textarea']]]
 };
 const pAge=x=>x&&x.leeftijd!=null?x.leeftijd:age(x?.geboren);
@@ -453,7 +472,7 @@ const seasonOf=d=>{const y=+String(d||'').slice(0,4),mo=+String(d||'').slice(5,7
 const curS=()=>{let mx='';for(const m of S.matches)if((m.datum||'')>mx)mx=m.datum;return seasonOf(mx||today())};
 const tmAll=t=>S.matches.filter(m=>m.team===t);
 const tm=t=>{const c=curS();return S.matches.filter(m=>m.team===t&&seasonOf(m.datum)===c)};
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h==='fotos'?'fotos':h==='archief'?'archief':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h==='fotos'?'fotos':h==='archief'?'archief':h==='sponsor'?'sponsor':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
 const isTeam=v=>v==='t1'||v==='t2';
 let fil='';
 const isColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
@@ -526,9 +545,8 @@ function praktisch(){const c=S.club,has2=['terrein','adres','contact','telefoon'
  ${c.contact||c.telefoon||c.email?`<div class="prc"><h3>Contact</h3>${c.contact?`<p><b>${esc(c.contact)}</b></p>`:''}${c.telefoon?`<p><a href="tel:${esc(String(c.telefoon).replace(/[^+\d]/g,''))}">${esc(c.telefoon)}</a></p>`:''}${c.email?`<p><a href="mailto:${esc(c.email)}">${esc(c.email)}</a></p>`:''}</div>`:''}
  ${socials()?`<div class="prc"><h3>Volg ons</h3><div class="socs">${socials()}</div></div>`:''}</div>`:'<p class="empty">Vul het terrein, het adres, een contactpersoon en jullie sociale media in via Clubinfo aanpassen.</p>'}</div></section>`}
 function sponsorsHTML(){const l=[...S.sponsors].sort((a,b)=>(a.volgorde??999)-(b.volgorde??999)||String(a.naam).localeCompare(String(b.naam),'nl'));
- if(!l.length&&!edit)return '';
- return `<section class="s alt"><div class="wrap"><div class="top"><h2>Onze sponsors</h2><button class="add ed" data-new="sponsors">+ Sponsor</button></div>
- ${l.length?`<div class="sp">${l.map(x=>{const u=surl(x.url,'https://');const inner=x.logo?`<img src="${esc(src(x.logo))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.naam)}</span>`;return `<div class="spc">${u?`<a href="${esc(u)}" rel="noopener" title="${esc(x.naam)}">${inner}</a>`:inner}${edBtn('sponsors',x.id)}</div>`}).join('')}</div><p class="hint" style="margin-top:14px">Bedankt aan onze sponsors voor hun steun.</p>`:'<p class="empty">Nog geen sponsors. Voeg er een toe met + Sponsor.</p>'}</div></section>`}
+ return `<section class="s alt"><div class="wrap"><div class="top"><h2>Onze sponsors</h2><div class="btns"><a class="sm agl" href="#sponsor">Word ook sponsor →</a><button class="add ed" data-new="sponsors">+ Sponsor</button></div></div>
+ ${l.length?`<div class="sp">${l.map(x=>{const u=surl(x.url,'https://');const inner=x.logo?`<img src="${esc(src(x.logo))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.naam)}</span>`;return `<div class="spc">${u?`<a href="${esc(u)}" rel="noopener" title="${esc(x.naam)}">${inner}</a>`:inner}${edBtn('sponsors',x.id)}</div>`}).join('')}</div><p class="hint" style="margin-top:14px">Bedankt aan onze sponsors voor hun steun.</p>`:'<p class="empty">Wil jij onze eerste sponsor worden? <a href="#sponsor">Bekijk de mogelijkheden →</a></p>'}</div></section>`}
 
 const LIVE_ST=['1e helft','Rust','2e helft'];
 const lives=()=>{const y=new Date(Date.now()-864e5),ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');return S.matches.filter(m=>m.live&&(m.datum||'')>=ys)};
@@ -911,7 +929,7 @@ const meldBtn=()=>`<button class="sm meldb" data-meld>${pushPref().length?'🔔 
 // ---------- Kom bij ons spelen ----------
 function joinHTML(){const l=[...(S.aanmeldingen||[])].sort((a,b)=>String(b.aangemaakt).localeCompare(String(a.aangemaakt))),nieuw=l.filter(x=>!x.behandeld).length;
  return `<section class="s joins"><div class="wrap"><div class="join"><div><h2>Kom bij ons spelen</h2><p>Zin om mee te voetballen bij ${TEAMS.map(t=>esc(tname(t))).join(' of ')}? Laat je gegevens achter, dan nemen we snel contact met je op.</p></div><button class="add jb" data-join>Ik wil meedoen</button></div>
- ${isAdm()?`<div class="jadm"><h3>Aanmeldingen ${nieuw?`<span class="rb rb-s">${nieuw} nieuw</span>`:''}</h3>${l.length?`<ul class="bl jl">${l.map(a=>`<li class="${a.behandeld?'jdone':''}"><div><b>${esc(a.naam)}</b>${a.geboortejaar?` <span class="c">(${esc(a.geboortejaar)})</span>`:''}<span class="c">${[a.positie,a.ploeg].filter(Boolean).map(esc).join(' · ')}${a.aangemaakt?' · '+esc(new Date(a.aangemaakt).toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</span>${a.telefoon?`<a href="tel:${esc(String(a.telefoon).replace(/[^+\d]/g,''))}">${esc(a.telefoon)}</a> `:''}${a.email?`<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`:''}${a.bericht?`<span class="pre">${esc(a.bericht)}</span>`:''}</div><div class="jbt"><button class="sm" data-jdone="${esc(a.id)}">${a.behandeld?'Terug naar nieuw':'✓ Behandeld'}</button><button class="sm" data-jdel="${esc(a.id)}">Verwijderen</button></div></li>`).join('')}</ul>`:'<p class="c">Nog geen aanmeldingen.</p>'}<p class="hint">Alleen beheerders zien deze lijst.</p></div>`:''}</div></section>`}
+ ${isAdm()?`<div class="jadm"><h3>Aanmeldingen ${nieuw?`<span class="rb rb-s">${nieuw} nieuw</span>`:''}</h3>${l.length?`<ul class="bl jl">${l.map(a=>`<li class="${a.behandeld?'jdone':''}"><div><b>${a.soort==='sponsor'?'<span class="rb rb-c">Sponsor</span> ':''}${esc(a.naam)}${a.bedrijf?' · '+esc(a.bedrijf):''}</b>${a.geboortejaar?` <span class="c">(${esc(a.geboortejaar)})</span>`:''}<span class="c">${(a.soort==='sponsor'?[a.pakket&&'Pakket: '+a.pakket]:[a.positie,a.ploeg]).filter(Boolean).map(esc).join(' · ')}${a.aangemaakt?' · '+esc(new Date(a.aangemaakt).toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</span>${a.telefoon?`<a href="tel:${esc(String(a.telefoon).replace(/[^+\d]/g,''))}">${esc(a.telefoon)}</a> `:''}${a.email?`<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`:''}${a.bericht?`<span class="pre">${esc(a.bericht)}</span>`:''}</div><div class="jbt"><button class="sm" data-jdone="${esc(a.id)}">${a.behandeld?'Terug naar nieuw':'✓ Behandeld'}</button><button class="sm" data-jdel="${esc(a.id)}">Verwijderen</button></div></li>`).join('')}</ul>`:'<p class="c">Nog geen aanmeldingen.</p>'}<p class="hint">Alleen beheerders zien deze lijst.</p></div>`:''}</div></section>`}
 function openJoin(){$('#jf').reset();$('#jerr').textContent='';$('#jsend').disabled=false;$('#jok').hidden=true;$('#jf').hidden=false;
  $('#j_ploeg').innerHTML=['Maakt niet uit',...TEAMS.map(tname)].map(x=>`<option>${esc(x)}</option>`).join('');open('join')}
 $('#jf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();
@@ -963,18 +981,44 @@ function archief(){const cs=curS();
  <section class="s alt"><div class="wrap"><h2 style="margin-bottom:18px">Seizoenen</h2>${seasons.length?seasons.map(s=>`<div class="szs"><h3>Seizoen ${esc(s.replace('-','–'))}${s===cs?' <span class="rb rb-c">Lopend</span>':''}</h3><div class="two">${TEAMS.map(t=>sCard(s,t)).join('')}</div></div>`).join(''):'<p class="empty">Nog geen seizoenen.</p>'}
  <p class="hint" style="margin-top:14px">Oudere seizoenen toevoegen? Zet Bewerken aan en tik op "+ Seizoen".</p></div></section>`}
 
+// ---------- Word sponsor ----------
+const spIntro=()=>S.club.sponsor_intro||`Wil je ${cname()} steunen en tegelijk je zaak in de kijker zetten? Als sponsor zie je je logo terug op onze website, bij elke opstelling en op al onze Instagram-posts. Elke bijdrage helpt ons met materiaal, kledij en de derde helft.`;
+function sponsorPage(){const pk=[...(S.sponsorpakketten||[])].sort((a,b)=>(a.volgorde??999)-(b.volgorde??999)||String(a.naam).localeCompare(String(b.naam),'nl'));
+ const sps=[...S.sponsors].sort((a,b)=>(a.volgorde??999)-(b.volgorde??999)||String(a.naam).localeCompare(String(b.naam),'nl'));
+ const nSp=S.players.filter(p=>hasT(p)&&(!isStaf(p)||p.positie)).length,nM=TEAMS.reduce((a,t)=>a+tm(t).length,0),ig=surl(S.club.instagram,'https://www.instagram.com/');
+ const ben=[['🌐','Logo op de website','Op de homepagina bij onze sponsors, en onder elke opstelling op de ploegpagina\'s.'],['📸','Logo op Instagram','Op elke aankondiging en elke uitslag die we posten, voor spelers, supporters en tegenstanders.'],['👕','Op shirt of trainingspak','In overleg kan je logo ook op onze kledij of op een spandoek bij het terrein.'],['🍻','Deel van de club','Je bent welkom op onze wedstrijden en activiteiten, en we zetten je zaak graag in de kijker.']];
+ return `<section class="hero"><div class="wrap"><div class="spw"><div><p class="kick">${esc(cname())}</p><h1 style="margin:0 0 12px">Word sponsor</h1><p class="pre" style="font-size:18px;max-width:58ch;margin:0 0 18px">${esc(spIntro())}</p>
+ <div class="btns"><button class="add jb" data-spf>Neem contact op</button><button class="dark ed" data-new="club">Tekst aanpassen</button></div></div>
+ <div class="spst">${[[TEAMS.length,'ploegen'],[nSp,'spelers'],[nM,'wedstrijden dit seizoen'],[sps.length,'sponsors']].map(([n,l])=>`<div><span class="num">${n}</span><span>${l}</span></div>`).join('')}${ig?`<a class="soc" href="${esc(ig)}" rel="noopener">${IG}Volg ons op Instagram</a>`:''}</div></div>${note()}${msg()}</div></section>
+ <section class="s"><div class="wrap"><h2 style="margin-bottom:18px">Wat krijg je als sponsor?</h2><div class="spben">${ben.map(([i,t,x])=>`<div class="prc"><span class="spi2" aria-hidden="true">${i}</span><h3>${t}</h3><p>${x}</p></div>`).join('')}</div></div></section>
+ <section class="s alt"><div class="wrap"><div class="top"><h2>Sponsorpakketten</h2><button class="add ed" data-new="sponsorpakketten">+ Pakket</button></div>
+ ${pk.length?`<div class="spk">${pk.map(x=>`<div class="spkc${x.uitgelicht?' hot':''}">${x.uitgelicht?'<span class="rb rb-c">Populair</span>':''}<h3>${esc(x.naam)}</h3>${x.prijs?`<p class="spp">${esc(x.prijs)}</p>`:''}<ul>${String(x.voordelen||'').split('\n').map(l=>l.trim()).filter(Boolean).map(l=>`<li>${esc(l)}</li>`).join('')}</ul><button class="add" data-spf="${esc(x.naam)}">Kies ${esc(x.naam)}</button>${edBtn('sponsorpakketten',x.id)}</div>`).join('')}</div>`
+ :`<p class="empty">Elk bedrag is welkom. Neem contact op, dan bekijken we samen wat bij jouw zaak past.${isAdm()?'<br><span class="hint">Beheerder: zet Bewerken aan en voeg pakketten toe met "+ Pakket" (naam, prijs en voordelen).</span>':''}</p>`}</div></section>
+ ${sps.length?`<section class="s"><div class="wrap"><h2 style="margin-bottom:18px">Zij steunen ons al</h2><div class="sp">${sps.map(x=>{const u=surl(x.url,'https://'),inner=x.logo?`<img src="${esc(src(x.logo))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.naam)}</span>`;return `<div class="spc">${u?`<a href="${esc(u)}" rel="noopener" title="${esc(x.naam)}">${inner}</a>`:inner}</div>`}).join('')}</div></div></section>`:''}
+ <section class="s joins"><div class="wrap"><div class="join"><div><h2>Interesse?</h2><p>Laat je gegevens achter, dan nemen we vrijblijvend contact met je op.${S.club.email?` Of mail naar <a href="mailto:${esc(S.club.email)}" style="color:#fff">${esc(S.club.email)}</a>.`:''}</p></div><button class="add jb" data-spf>Neem contact op</button></div></div></section>`}
+function openSpf(pak){$('#spform').reset();$('#sperr').textContent='';$('#spsend').disabled=false;$('#spok').hidden=true;$('#spform').hidden=false;
+ const pk=[...(S.sponsorpakketten||[])].sort((a,b)=>(a.volgorde??999)-(b.volgorde??999));$('#s_pak').innerHTML=['Nog niet zeker',...pk.map(x=>x.naam)].map(x=>`<option ${x===pak?'selected':''}>${esc(x)}</option>`).join('');$('#s_pakl').hidden=!pk.length;open('spf')}
+$('#spform').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();if(v('s_web'))return;
+ const row={soort:'sponsor',naam:v('s_naam'),bedrijf:v('s_bedr')||null,email:v('s_mail')||null,telefoon:v('s_tel')||null,pakket:$('#s_pakl').hidden?null:v('s_pak'),bericht:v('s_msg')||null};
+ if(row.naam.length<2){$('#sperr').textContent='Vul je naam in.';return}
+ if(!row.email&&!row.telefoon){$('#sperr').textContent='Vul een e-mailadres of telefoonnummer in, zodat we je kunnen bereiken.';return}
+ if(row.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email)){$('#sperr').textContent='Dit e-mailadres lijkt niet te kloppen.';return}
+ $('#spsend').disabled=true;$('#sperr').textContent='Bezig met versturen…';
+ try{const{error}=await sb.from('aanmeldingen').insert(row);if(error)throw error;$('#spform').hidden=true;$('#spok').hidden=false;if(isAdm())load('aanmeldingen').then(render).catch(()=>{})}
+ catch(x){$('#spsend').disabled=false;$('#sperr').textContent='Versturen lukte niet. Probeer het later opnieuw.'}});
+
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
  const ch=isTeam(v)?HASH[v]:v;
- const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...(S.matches.some(nf)?[['fotos',"Foto's"]]:[]),...TEAMS.map(t=>[HASH[t],tname(t)]),['archief','Archief'],...(myTok()?[['mijn','Mijn pagina']]:[])];
+ const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...(S.matches.some(nf)?[['fotos',"Foto's"]]:[]),...TEAMS.map(t=>[HASH[t],tname(t)]),['archief','Archief'],['sponsor','Word sponsor'],...(myTok()?[['mijn','Mijn pagina']]:[])];
  const lk=withLogo=>links.map(([h,l])=>{const t=TEAMS.find(x=>HASH[x]===h);return `<a href="#${h}" ${ch===h?'aria-current="page"':''}>${withLogo&&t?logo(t):''}${esc(l)}</a>`}).join('');
  $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
  $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
  $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
- document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn pagina':v==='fotos'?"Foto's":v==='archief'?'Archief':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-meld>🔔 Meldingen</button> · <button class="plink" data-agenda>📅 In je agenda</button> · <button class="plink" data-join>Kom bij ons spelen</button> · <button class="plink" data-open="priv">Privacy</button></p>`;
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn pagina':v==='fotos'?"Foto's":v==='archief'?'Archief':v==='sponsor'?'Word sponsor':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-meld>🔔 Meldingen</button> · <button class="plink" data-agenda>📅 In je agenda</button> · <button class="plink" data-join>Kom bij ons spelen</button> · <a class="plink" href="#sponsor">Word sponsor</a> · <button class="plink" data-open="priv">Privacy</button></p>`;
  {const pm=$('#privmail');if(pm)pm.textContent=S.club.email?' via '+S.club.email:'';}
- $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():v==='archief'?archief():team(v);
+ $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():v==='archief'?archief():v==='sponsor'?sponsorPage():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
 }
 const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
@@ -1018,6 +1062,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('#mlon'))return pushOn();
  if(e.target.closest('#mloff'))return pushOff();
  if(e.target.closest('[data-join]'))return openJoin();
+ const spb=e.target.closest('[data-spf]');if(spb)return openSpf(spb.dataset.spf||'');
  const jd=e.target.closest('[data-jdone]');if(jd)return joinUpd(jd.dataset.jdone,false);
  const jx=e.target.closest('[data-jdel]');if(jx){if(jx.textContent!=='Zeker weten?'){jx.textContent='Zeker weten?';return}return joinUpd(jx.dataset.jdel,true)}
  if(e.target.closest('[data-morest]')){document.querySelectorAll('.sttab .more').forEach(x=>x.hidden=false);e.target.remove();return}
@@ -1074,7 +1119,7 @@ function collect(){
 $('#f').addEventListener('submit',async e=>{
  e.preventDefault();if(!cur)return;
  if(!db){$('#err').textContent='Log in als beheerder om te bewerken.';return}
- const o=collect(),{k,id}=cur,need={sponsors:'naam',players:'naam',matches:'tegenstander',news:'titel',events:'titel',team:'naam',club:'naam',seizoenen:'seizoen'}[k];
+ const o=collect(),{k,id}=cur,need={sponsors:'naam',players:'naam',matches:'tegenstander',news:'titel',events:'titel',team:'naam',club:'naam',seizoenen:'seizoen',sponsorpakketten:'naam'}[k];
  if(!o[need]){$('#err').textContent='Vul minstens het eerste veld in.';return}
  $('#save').disabled=true;$('#err').textContent='Bezig met opslaan…';
  try{
@@ -1158,8 +1203,8 @@ const start=d=>{d=d||{};if(d.edit)setEdit(true);if(d.dlg)openDlg(d.dlg.k,d.dlg.i
 render();
 h?.ready?h.ready(start):start(h?.data);
 
-const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status','schorsingen','motm_uitslag','seizoenen'];let sb=null,admin=false,session=null;
-async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(['sponsors','sync_status','schorsingen','beschikbaarheid','motm_uitslag','seizoenen','aanmeldingen'].includes(t)){S[t]=[];return}throw error}
+const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status','schorsingen','motm_uitslag','seizoenen','sponsorpakketten'];let sb=null,admin=false,session=null;
+async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(['sponsors','sync_status','schorsingen','beschikbaarheid','motm_uitslag','seizoenen','aanmeldingen','sponsorpakketten'].includes(t)){S[t]=[];return}throw error}
  if(t==='club')S.club=data[0]||{};else if(t==='teams')S.teams=Object.fromEntries(data.map(r=>[r.id,r]));else S[t]=data;}
 const clean=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=v===undefined?null:v;delete r.id;return r};
 const mkdb=()=>({doc:path=>{const[t,id0]=path.split('/'),id=t==='club'?1:id0;
