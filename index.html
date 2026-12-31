@@ -255,7 +255,7 @@ body.editing .sc{cursor:pointer;outline:2px dashed var(--acc);outline-offset:-2p
 #prof .panel,#profbody{width:min(620px,100%)}.prh{display:grid;grid-template-columns:110px minmax(0,1fr);gap:16px;align-items:center}
 .prp{width:110px;height:136px;border-radius:14px;overflow:hidden;background:var(--pitch);display:grid;place-items:center}.prp img{width:100%;height:100%;object-fit:cover}.prp span{font:800 48px "Barlow Condensed",sans-serif;color:#fff}
 #profbody h3{font-size:30px;margin:4px 0}#profbody .c{color:var(--mute);margin:2px 0;font-size:15px}#profbody .pre{white-space:pre-line;margin:0}
-.pst h4{margin:4px 0 6px;font-size:16px}.ps5{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin:0 0 6px!important}.ps5 div{background:var(--card)!important}
+.pst h4{margin:4px 0 6px;font-size:16px}.ps5 div{padding:8px 2px!important}.ps5 .num{font-size:28px!important}.ps5 span:last-child{font-size:12px;line-height:1.2;overflow-wrap:anywhere}.ps5{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:6px!important;margin:0 0 6px!important}.ps5 div{background:var(--card)!important}
 .pgl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px;font-size:14px}
 .besbtn{border-color:var(--acc)!important}.bl{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.bl li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--card);border-radius:10px;padding:6px 6px 6px 12px}.bl li.c{background:none;color:var(--mute);padding:0}
 .mbl{list-style:none;margin:0;padding:0;display:grid;gap:10px}.mbl li{background:var(--card);border-radius:14px;padding:14px;display:grid;gap:10px}.mbl b{display:block;font-size:18px;margin:2px 0}.mbl .c{display:block;color:var(--mute);font-size:14px}
@@ -333,6 +333,20 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 .bank figure{margin:0;text-align:center;font-size:13px;width:64px}
 .sel{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:10px}
 .sel label{font-size:13px}
+.hbt{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hero .hbt .sm{color:inherit;border-color:currentColor;opacity:.92}
+.joins{background:var(--grass);color:#fff}.join{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}.join h2{color:#fff;margin:0 0 6px}.join p{margin:0;max-width:60ch;font-size:17px}.jb{background:#fff!important;color:var(--grass)!important;font-size:18px;min-height:52px;padding:0 24px}
+.jadm{background:var(--bg);color:var(--ink);border-radius:16px;padding:16px;margin-top:20px}.jadm h3{display:flex;gap:8px;align-items:center;margin:0 0 10px}.jl li{align-items:flex-start;flex-wrap:wrap}.jl li>div:first-child{display:grid;gap:2px;min-width:0;flex:1 1 240px}.jl .c{color:var(--mute);font-size:14px}.jl a{color:var(--ink)}.jl .pre{white-space:pre-line;font-size:14px;margin-top:4px}.jbt{display:flex;gap:6px;flex-wrap:wrap}.jdone{opacity:.6}
+.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+.agr{background:var(--card);border-radius:12px;padding:12px;display:grid;gap:8px}.agb{display:flex;gap:8px;flex-wrap:wrap}.agl{display:inline-flex;align-items:center;text-decoration:none;border-radius:10px;font-weight:600}
+.mlt{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:12px;padding:10px 12px}.mlt img{height:30px}.mlo{margin:0;padding-left:20px;display:grid;gap:6px}
+.mmb{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:8px}.mmb .mb{text-align:left;padding:8px 12px;min-height:46px}.mmb small{color:var(--mute);font-weight:700}
+.mmw{margin-bottom:18px}.mmr{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:8px}.mmr li{display:grid;grid-template-columns:1.4em 44px minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:8px 12px}.mmr .av{width:44px;height:44px;font-size:16px}.mmr .rk{font:800 22px "Barlow Condensed",sans-serif;color:var(--mute)}.mmn{font:800 24px "Barlow Condensed",sans-serif;color:var(--acc)}
+.sttab td,.sttab th{text-align:center}.sttab .kt-t{text-align:left}.stp{background:none;border:0;padding:0;min-height:0;color:var(--ink);font-weight:600;text-align:left;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.recs{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 14px;margin:0 0 16px;background:var(--card);border-radius:14px;padding:14px}.recs dt{color:var(--mute);font-weight:600}.recs dd{margin:0}.recs .c{display:block;color:var(--mute);font-size:13px}
+@media(max-width:520px){.recs{grid-template-columns:1fr}.recs dd{margin-bottom:6px}}
+.r3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:10px}.r3>div{background:var(--card);border-radius:14px;padding:12px}.r3 h4{margin:0 0 8px;font-size:15px}
+.t5{margin:0;padding:0 0 0 20px;display:grid;gap:4px}.t5 li{display:flex;justify-content:space-between;gap:8px}.t5 em{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.szs{margin-bottom:22px}.szs h3{display:flex;align-items:center;gap:8px;margin:0 0 10px}.sz{background:var(--bg);border-radius:14px;padding:14px;display:grid;gap:4px}.sz h4{display:flex;align-items:center;gap:8px;margin:0;font-size:18px}.sz h4 img{height:28px}.sz p{margin:0}.sz .c{color:var(--mute)}.szp{display:flex;gap:12px;align-items:center}.szp .num{font:800 40px/1 "Barlow Condensed",sans-serif;color:var(--acc)}.sz .pre{white-space:pre-line}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:30;max-width:90vw}
 </style>
 <div class="ov" id="dlg"><form class="panel" id="f" novalidate><h3 id="ft"></h3><div id="ff" style="display:grid;gap:12px"></div><p class="err" id="err"></p>
@@ -373,6 +387,23 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 <label>Wachtwoord<input type="password" id="ap" autocomplete="current-password" required></label>
 <p class="err" id="aerr"></p>
 <div class="acts"><button type="button" class="cancel" data-close>Annuleren</button><button type="submit" class="add">Inloggen</button></div></form></div>
+<div class="ov" id="agenda"><div class="panel"><h3>📅 Wedstrijden in je agenda</h3><div id="agbody" style="display:grid;gap:12px"></div></div></div>
+<div class="ov" id="meld"><div class="panel"><h3>🔔 Meldingen</h3><div id="mlbody" style="display:grid;gap:12px"></div></div></div>
+<div class="ov" id="join"><div class="panel"><h3>Kom bij ons spelen</h3>
+<form id="jf" novalidate style="display:grid;gap:12px">
+<p class="hint" style="margin:0">Vul je gegevens in. Iemand van de club neemt contact met je op. We gebruiken je gegevens alleen daarvoor.</p>
+<label>Naam *<input id="j_naam" autocomplete="name" maxlength="100" required></label>
+<label>E-mailadres<input id="j_mail" type="email" autocomplete="email" maxlength="200"></label>
+<label>Telefoon of gsm<input id="j_tel" type="tel" autocomplete="tel" maxlength="40"></label>
+<p class="hint" style="margin:-6px 0 0">Vul minstens een e-mailadres of telefoonnummer in.</p>
+<label>Geboortejaar<input id="j_jaar" type="number" inputmode="numeric" min="1940" max="2020" placeholder="bv. 1995"></label>
+<label>Positie<select id="j_pos"><option value="">Maakt niet uit</option><option>Doelman</option><option>Verdediger</option><option>Middenvelder</option><option>Aanvaller</option></select></label>
+<label>Ploeg<select id="j_ploeg"></select></label>
+<label>Bericht (ervaring, vragen, …)<textarea id="j_msg" maxlength="2000"></textarea></label>
+<label class="hp" aria-hidden="true">Laat leeg<input id="j_web" tabindex="-1" autocomplete="off"></label>
+<p class="err" id="jerr"></p>
+<div class="acts"><button type="button" class="cancel" data-close>Annuleren</button><button type="submit" class="add" id="jsend">Versturen</button></div></form>
+<div id="jok" hidden><p style="font-size:18px">✅ Bedankt! We hebben je aanmelding goed ontvangen en nemen snel contact met je op.</p><div class="acts"><button class="add" data-close>Sluiten</button></div></div></div></div>
 <div id="toast" role="status"></div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js"></script>
@@ -386,7 +417,7 @@ const PL={Doelman:'Doelmannen',Verdediger:'Verdedigers',Middenvelder:'Middenveld
 const TEAMS=['t1','t2'],HASH={t1:'ploeg-1',t2:'ploeg-2'},DEF={t1:'The Magnificent 7',t2:'The Magnificent 6.9'};
 const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4','Coach','Afgevaardigde'];
 const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[200,205],[280,205],[115,95],[205,95]];
-const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],teams:{},club:{},msg:'Gegevens laden…'};
+const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],motm_uitslag:[],aanmeldingen:[],seizoenen:[],teams:{},club:{},msg:'Gegevens laden…'};
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
  players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['coach','Coach','checkbox'],['afgevaardigde','Afgevaardigde','checkbox'],['bestuur','Bestuur','checkbox'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
@@ -395,7 +426,8 @@ const F={
  events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
  team:['Ploeginfo',[['naam','Naam van de ploeg','text'],['kleur','Ploegkleur','color'],['over','Over de ploeg','textarea'],['training','Trainingen','textarea'],['terrein','Terrein en adres','textarea'],['contact','Contact','textarea']]],
  club:['Clubinfo',[['naam','Naam van de club (header, titel en voettekst)','text'],['kleur','Clubkleur','color'],['over','Voorstelling van de club (spelerspagina)','textarea'],['voet','Voettekst onderaan (leeg = clubnaam)','textarea'],['terrein','Terrein (naam)','text'],['adres','Adres van het terrein','textarea'],['contact','Contactpersoon','text'],['telefoon','Telefoon','text'],['email','E-mailadres','text'],['instagram','Instagram (link of @naam)','text'],['facebook','Facebook (link of paginanaam)','text']]],
- sponsors:['sponsor',[['naam','Naam sponsor','text'],['url','Website (https://…)','text'],['volgorde','Volgorde (1 = eerst)','number'],['logo','Logo','photo']]]
+ sponsors:['sponsor',[['naam','Naam sponsor','text'],['url','Website (https://…)','text'],['volgorde','Volgorde (1 = eerst)','number'],['logo','Logo','photo']]],
+ seizoenen:['seizoen',[['seizoen','Seizoen (bv. 2024-2025)','text'],['team','Ploeg','teamsel'],['afdeling','Afdeling of reeks','text'],['positie','Eindpositie','number'],['punten','Punten','number'],['gespeeld','Gespeeld','number'],['w','Gewonnen','number'],['g','Gelijk','number'],['v','Verloren','number'],['dv','Doelpunten voor','number'],['dt','Doelpunten tegen','number'],['topschutters','Topschutters (bv. Jan Peeters (12), Tom Janssens (8))','textarea'],['notitie','Notitie (kampioen, beker, …)','textarea']]]
 };
 const pAge=x=>x&&x.leeftijd!=null?x.leeftijd:age(x?.geboren);
 const age=b=>{if(!b||!/^\d{4}-\d\d-\d\d$/.test(b))return null;const t=new Date(),[y,m,d]=b.split('-').map(Number);let a=t.getFullYear()-y;if(t.getMonth()+1<m||(t.getMonth()+1===m&&t.getDate()<d))a--;return a>=0&&a<120?a:null};
@@ -417,8 +449,11 @@ const byNr=(a,b)=>(has(a.nummer)?+a.nummer:999)-(has(b.nummer)?+b.nummer:999)||S
 const inT=(p,t)=>p.team===t||p.team==='beide';
 const hasT=p=>isTeam(p.team)||p.team==='beide';
 const tp=t=>S.players.filter(p=>inT(p,t)).sort(byNr);
-const tm=t=>S.matches.filter(m=>m.team===t);
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h==='fotos'?'fotos':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
+const seasonOf=d=>{const y=+String(d||'').slice(0,4),mo=+String(d||'').slice(5,7);if(!y)return '';return mo>=7?`${y}-${y+1}`:`${y-1}-${y}`};
+const curS=()=>{let mx='';for(const m of S.matches)if((m.datum||'')>mx)mx=m.datum;return seasonOf(mx||today())};
+const tmAll=t=>S.matches.filter(m=>m.team===t);
+const tm=t=>{const c=curS();return S.matches.filter(m=>m.team===t&&seasonOf(m.datum)===c)};
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h==='fotos'?'fotos':h==='archief'?'archief':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
 const isTeam=v=>v==='t1'||v==='t2';
 let fil='';
 const isColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
@@ -453,7 +488,7 @@ function topHTML(t){const l=scorers(t),max=l[0]?.g||1,ps=tp(t),nn=x=>String(x||'
 const crow=(n,k)=>`<div class="gr"><input class="gn" list="dlp" value="${esc(n)}" placeholder="Naam speler" aria-label="Naam speler met kaart"><select class="ck2" aria-label="Kleur kaart"><option value="geel" ${k!=='rood'?'selected':''}>Geel</option><option value="rood" ${k==='rood'?'selected':''}>Rood</option></select><button type="button" class="sm" data-delgoal aria-label="Verwijderen">×</button></div>`;
 const kc=k=>`<i class="kc ${k==='rood'?'kr':'ky'}" aria-label="${k==='rood'?'rode':'gele'} kaart"></i>`;
 const kl=m=>(m.kaarten||[]).filter(c=>c&&c.naam).map(c=>`<span class="kk">${kc(c.kleur)}<em>${esc(c.naam)}</em></span>`).join('<span class="sep">, </span>');
-const evs=m=>{const g=scl(m),k=kl(m);return g||k?`<span class="evs">${g?`<span class="evr"><span class="evl">${BALL}Doelpunten</span><span class="evv">${g}</span></span>`:''}${k?`<span class="evr"><span class="evl"><i class="kc ky"></i>Kaarten</span><span class="evv">${k}</span></span>`:''}</span>`:''};
+const evs=m=>{const g=scl(m),k=kl(m),mm=motmHTML(m);return g||k||mm?`<span class="evs">${g?`<span class="evr"><span class="evl">${BALL}Doelpunten</span><span class="evv">${g}</span></span>`:''}${k?`<span class="evr"><span class="evl"><i class="kc ky"></i>Kaarten</span><span class="evv">${k}</span></span>`:''}${mm}</span>`:''};
 function cardsHTML(t){const map={},ps=tp(t);const sch=ps.filter(susp),warn=ps.filter(x=>!susp(x)&&cardCount(x).y%3===2);
  tm(t).forEach(m=>(m.kaarten||[]).forEach(c=>{const n=String(c?.naam||'').trim();if(!n)return;const k=n.toLowerCase();(map[k]=map[k]||{naam:n,y:0,r:0})[c.kleur==='rood'?'r':'y']++}));
  const l=Object.values(map).sort((a,b)=>b.r-a.r||b.y-a.y||a.naam.localeCompare(b.naam,'nl')),ty=l.reduce((a,x)=>a+x.y,0),tr=l.reduce((a,x)=>a+x.r,0);
@@ -472,7 +507,7 @@ function stats(t){
 }
 function li(m,tools){
  const[a,b,x,y]=sides(m),p=played(m),r=p&&res(m),n=(m.opstelling||[]).slice(0,15).filter(Boolean).length;
- return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie&&m.competitie!=='Vriendenclubs Antwerpen'?' · '+esc(m.competitie.replace('Vriendenclubs Antwerpen · ','')):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${wdBtn(m)?`<span class="b">${wdBtn(m)}</span>`:''}${tools?`<span class="b">${isAdm()?`<button class="sm" data-ig="${esc(m.id)}">Instagram</button>`:''}${isAdm()&&!p?(()=>{const t2=tp(m.team),c={ja:0,misschien:0,nee:0};t2.forEach(q=>{const b=besOf(m.id,q.id);if(b)c[b]++});return `<button class="sm besbtn" data-bes="${esc(m.id)}">Beschikbaar: ✓${c.ja} ?${c.misschien} ✗${c.nee}</button>`})():''}${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
+ return `<li><span class="d">${esc(fmt(m.datum))}${m.tijd?`<b class="tm">${esc(m.tijd)}</b>`:''}</span><span class="m">${esc(a)} – ${esc(b)}<br><span class="c">${m.thuis?'Thuis':'Uit'}${m.competitie&&m.competitie!=='Vriendenclubs Antwerpen'?' · '+esc(m.competitie.replace('Vriendenclubs Antwerpen · ','')):''}</span>${m.terrein?`<span class="c loc">${esc(m.terrein)}</span>`:''}${evs(m)}${wdBtn(m)?`<span class="b">${wdBtn(m)}</span>`:''}${tools?`<span class="b">${isAdm()?`<button class="sm" data-ig="${esc(m.id)}">Instagram</button><button class="sm" data-wa="${esc(m.id)}">WhatsApp</button>`:''}${isAdm()&&!p?(()=>{const t2=tp(m.team),c={ja:0,misschien:0,nee:0};t2.forEach(q=>{const b=besOf(m.id,q.id);if(b)c[b]++});return `<button class="sm besbtn" data-bes="${esc(m.id)}">Beschikbaar: ✓${c.ja} ?${c.misschien} ✗${c.nee}</button>`})():''}${m.live||(!p&&(m.datum||'')<=today())?`<button class="sm ed livebtn" data-live="${esc(m.id)}">${m.live?'● Live bijhouden':'Live starten'}</button>`:''}<button class="sm" data-lu="${esc(m.id)}">Opstelling${n?` (${n}/15)`:''}</button>${edBtn('matches',m.id)}</span>`:''}</span><span class="r">${m.live?`${esc(x)}–${esc(y)} <span class="badge lv">LIVE</span>`:p?`${esc(x)}–${esc(y)} <span class="badge ${r}">${r}</span>`:''}</span></li>`;
 }
 const playedDesc=t=>tm(t).filter(played).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const note=()=>S.club.voorbeeld?'<p class="note">Voorbeeldgegevens. Vervang ze via Bewerken.</p>':'';
@@ -547,7 +582,7 @@ function home(){
 
  <section class="s alt"><div class="wrap"><div class="top"><h2>Uitslagen</h2></div>
  <div class="two">${TEAMS.map(t=>{const l=playedDesc(t);return `<div>${hd(t)}${stats(t)}<ul class="ml">${l.length?l.slice(0,6).map(m=>li(m)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul>${l.length>6?`<a class="go2" href="#${HASH[t]}">Alle ${l.length} uitslagen →</a>`:''}</div>`}).join('')}</div></div></section>
- ${praktisch()}${sponsorsHTML()}`;
+ ${joinHTML()}${praktisch()}${sponsorsHTML()}`;
 }
 function team(t){
  const T=S.teams[t]||{},ms=tm(t).sort((a,b)=>(a.datum||'').localeCompare(b.datum||'')),td=today();
@@ -561,7 +596,7 @@ function team(t){
  const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
  return `<section class="hero"><div class="wrap">${liveBanner(t)}</div><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
- <div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
+ <div class="hbt">${meldBtn()}<button class="sm" data-agenda>📅 In je agenda</button></div><div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}${withL(feat)?benchHTML(feat.opstelling):''}${sponsorBar()}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc" data-prof="${esc(x.id)}">${avHTML(x)}<div>${isStaf(x)||warnB(x)?`<span class="rbs rbi">${warnB(x)}${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
@@ -570,6 +605,7 @@ function team(t){
  <h3 class="sub">Komende wedstrijden</h3><ul class="ml">${up.length?up.map(m=>li(m,1)).join(''):'<li class="empty">Geen komende wedstrijden.</li>'}</ul>
  <h3 class="sub">Gespeeld</h3><ul class="ml">${dn.length?dn.map(m=>li(m,1)).join(''):'<li class="empty">Nog geen uitslagen.</li>'}</ul></div></section>
  ${topHTML(t)}
+ ${statsHTML(t)}
  ${cardsHTML(t)}
  <section class="s"><div class="wrap"><div class="top"><h2>Nieuws en info</h2><div class="btns"><button class="add ed" data-new="news">+ Bericht</button><button class="dark ed" data-new="team">Ploeginfo</button></div></div>
  <div class="cols"><div>${news.length?news.map(n=>`<article class="post"><time>${esc(fmtY(n.datum))}</time><h3>${esc(n.titel)}</h3><p>${esc(n.tekst)}</p>${edBtn('news',n.id)}</article>`).join(''):'<p class="empty">Nog geen nieuws.</p>'}</div>
@@ -580,7 +616,7 @@ const isStaf=x=>!!(x.coach||x.bestuur||x.afgevaardigde);
 
 const nn=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/\s+/g,' ').trim();
 const susp=p=>S.schorsingen.find(x=>nn(x.naam)===nn(p.naam));
-function cardCount(p){let y=0,r=0;S.matches.forEach(m=>(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++}));return{y,r}}
+function cardCount(p){let y=0,r=0;const cs=curS();S.matches.filter(m=>seasonOf(m.datum)===cs).forEach(m=>(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++}));return{y,r}}
 const warnB=x=>{const s2=susp(x);if(s2)return `<span class="rb rb-s" title="${esc(s2.info||'')}">Geschorst</span>`;const c=cardCount(x);return c.y%3===2?'<span class="rb rb-w" title="Nog één gele kaart tot een schorsing">Let op: 2× geel</span>':''};
 const besOf=(mid,pid)=>(S.beschikbaarheid.find(b=>b.match_id===mid&&b.player_id===pid)||{}).status||'';
 const BES={ja:'Ik ben er',misschien:'Misschien',nee:'Ik kan niet'};
@@ -624,7 +660,7 @@ function kalender(){
  for(let d=1;d<=days;d++){const iso=`${y}-${pad(m+1)}-${pad(d)}`,l=by[iso]||[];
   cells+=`<button class="cd${iso===td?' tdy':''}${iso===calSel?' sel':''}" data-day="${iso}" aria-label="${d}${l.length?', '+l.length+' gepland':''}"><span>${d}</span><i>${l.slice(0,3).map(x=>`<em style="background:${KIND[x.soort]||KIND.Andere}"></em>`).join('')}</i></button>`}
  const up=its.filter(i=>i.datum>=td).slice(0,12),sel=calSel?(by[calSel]||[]):null;
- return `<section class="hero"><div class="wrap"><div class="top" style="margin-bottom:14px"><div><p class="kick">${esc(cname())}</p><h1 style="margin:0">Kalender</h1></div><button class="add ed" data-new="events">+ Activiteit</button></div>
+ return `<section class="hero"><div class="wrap"><div class="top" style="margin-bottom:14px"><div><p class="kick">${esc(cname())}</p><h1 style="margin:0">Kalender</h1></div><div class="btns"><button class="dark" data-agenda>📅 Zet in je agenda</button><button class="add ed" data-new="events">+ Activiteit</button></div></div>
  <div class="cal"><div class="ch"><button class="sm" data-cal="-1" aria-label="Vorige maand">‹</button><h3>${calM.toLocaleDateString('nl-BE',{month:'long',year:'numeric'})}</h3><button class="sm" data-cal="0">Vandaag</button><button class="sm" data-cal="1" aria-label="Volgende maand">›</button></div>
  <div class="cg">${['ma','di','wo','do','vr','za','zo'].map(d=>`<b>${d}</b>`).join('')}${cells}</div>
  <p class="kl">${Object.entries(KIND).slice(0,4).map(([k,c])=>`<span><em style="background:${c}"></em>${k}</span>`).join('')}</p></div>${note()}${msg()}</div></section>
@@ -635,7 +671,7 @@ function kalender(){
 const K={data:null,err:false,busy:false};
 const kn=x=>String(x||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
 const afd=x=>String(x||'').toLowerCase().split(' ').map((w,i)=>i===0?w.charAt(0).toUpperCase()+w.slice(1):w.length===1?w.toUpperCase():w).join(' ');
-async function loadK(){try{if(K.busy||!CFG.url)return}catch(e){return}K.busy=true;try{const r=await fetch(CFG.url+'/functions/v1/klassement');const d=await r.json();if(!r.ok||!d.afdelingen)throw 0;K.data=d;K.err=false}catch(e){K.err=true}K.busy=false;render()}
+async function loadK(){try{if(K.busy||!CFG.url)return}catch(e){return}K.busy=true;try{const r=await fetch(CFG.url+'/functions/v1/klassement');const d=await r.json();if(!r.ok||!d.afdelingen)throw 0;K.data=d;K.err=false;seasonSnap()}catch(e){K.err=true}K.busy=false;render()}
 function kTeam(t){if(!K.data)return null;for(const a of K.data.afdelingen){const r=a.rijen.find(x=>kn(x.team)===kn(tname(t)));if(r)return{afd:a,rij:r}}return null}
 const vormHTML=v=>`<span class="vd">${(v||[]).map(x=>`<i class="vd-${x}" title="${x==='w'?'Gewonnen':x==='v'?'Verloren':'Gelijk'}"></i>`).join('')}</span>`;
 const kLine=t=>{const k=kTeam(t);return k?`<a class="kline" href="#klassement"><b>${k.rij.pos}e</b> in ${esc(afd(k.afd.naam))} · ${k.rij.pt} punten</a>`:''};
@@ -657,11 +693,11 @@ async function syncNu(btn){if(!CFG.url)return;btn.disabled=true;btn.textContent=
  catch(e){toast('Bijwerken mislukt. Probeer het later opnieuw.');btn.disabled=false;btn.textContent='Nu bijwerken vanaf AVVV'}}
 
 function openProf(id){const p=S.players.find(x=>x.id===id);if(!p)return;const teams=p.team==='beide'?TEAMS:isTeam(p.team)?[p.team]:[];
- const st=t=>{let basis=0,wissel=0,goals=0,y=0,r=0;const gl=[];tm(t).forEach(m=>{const i=(m.opstelling||[]).slice(0,15).indexOf(p.id);if(i>-1)i<11?basis++:wissel++;(m.doelpunten||[]).forEach(g=>{if(nn(g.naam)===nn(p.naam)){goals+=(+g.aantal||1);gl.push([m,+g.aantal||1])}});(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++})});return{basis,wissel,goals,y,r,gl}};
+ const st=t=>{let basis=0,wissel=0,goals=0,y=0,r=0;const gl=[];tm(t).forEach(m=>{const i=played(m)?(m.opstelling||[]).slice(0,15).indexOf(p.id):-1;if(i>-1)i<11?basis++:wissel++;(m.doelpunten||[]).forEach(g=>{if(nn(g.naam)===nn(p.naam)){goals+=(+g.aantal||1);gl.push([m,+g.aantal||1])}});(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++})});return{basis,wissel,goals,y,r,gl}};
  const sp=susp(p),a=pAge(p);
  $('#profbody').innerHTML=`<div class="prh"><div class="prp">${p.foto?`<img src="${esc(src(p.foto))}" alt="">`:`<span>${esc(p.nummer||'?')}</span>`}</div><div><div class="rbs rbi">${warnB(p)}${rolB(p)}</div><h3>${esc(p.naam)}</h3><p class="c">${[has(p.nummer)?'#'+esc(p.nummer):'',esc(p.positie||''),a!==null?a+' jaar':''].filter(Boolean).join(' · ')}</p><p class="c">${teams.map(t=>`<span class="tt">${logo(t)}${esc(tname(t))}</span>`).join(' ')}</p></div></div>
  ${p.over?`<p class="pre">${esc(p.over)}</p>`:''}${sp?`<p class="schb"><span class="rb rb-s">Geschorst</span> ${esc(sp.info||'')}</p>`:''}
- ${teams.map(t=>{const x=st(t);return `<div class="pst"><h4>${teams.length>1?esc(tname(t)):'Dit seizoen'}</h4><div class="stats ps5">${[[x.basis+x.wissel,'In de opstelling'],[x.goals,'Doelpunten'],[x.y,'Geel'],[x.r,'Rood']].map(q=>`<div><span class="num">${q[0]}</span><span>${q[1]}</span></div>`).join('')}</div>${x.basis+x.wissel?`<p class="c">${x.basis}× basis, ${x.wissel}× wissel</p>`:''}${x.gl.length?`<ul class="pgl">${x.gl.map(([m,n])=>`<li><span class="c">${esc(fmt(m.datum))}</span> ${esc(sides(m)[0])} – ${esc(sides(m)[1])}${n>1?` <b>${n}×</b>`:''}</li>`).join('')}</ul>`:''}</div>`}).join('')||'<p class="c">Nog niet aan een ploeg gekoppeld.</p>'}
+ ${teams.map(t=>{const x=st(t);return `<div class="pst"><h4>${teams.length>1?esc(tname(t)):'Dit seizoen'}</h4><div class="stats ps5">${[[x.basis+x.wissel,'Gespeeld'],[x.goals,'Goals'],[motmCount(p.id,tm(t)),'Man v/d match'],[x.y,'Geel'],[x.r,'Rood']].map(q=>`<div><span class="num">${q[0]}</span><span>${q[1]}</span></div>`).join('')}</div>${x.basis+x.wissel?`<p class="c">${x.basis}× basis, ${x.wissel}× wissel</p>`:''}${x.gl.length?`<ul class="pgl">${x.gl.map(([m,n])=>`<li><span class="c">${esc(fmt(m.datum))}</span> ${esc(sides(m)[0])} – ${esc(sides(m)[1])}${n>1?` <b>${n}×</b>`:''}</li>`).join('')}</ul>`:''}</div>`}).join('')||'<p class="c">Nog niet aan een ploeg gekoppeld.</p>'}
  <div class="acts">${isAdm()?`<button class="dark" data-k="players" data-id="${esc(p.id)}">Bewerken</button>`:''}<button class="cancel" data-close>Sluiten</button></div>`;
  open('prof')}
 function openBes(mid){const m=S.matches.find(x=>x.id===mid);if(!m)return;const ps=tp(m.team),g={ja:[],misschien:[],nee:[],'':[]};ps.forEach(p=>g[besOf(mid,p.id)].push(p));
@@ -670,18 +706,18 @@ function openBes(mid){const m=S.matches.find(x=>x.id===mid);if(!m)return;const p
  $('#besbody').innerHTML=`<p class="hint">${esc(fmt(m.datum))}${m.tijd?' · '+esc(m.tijd):''} · ${esc(sides(m)[0])} – ${esc(sides(m)[1])}</p>
  ${[['ja','✓ Beschikbaar'],['misschien','? Misschien'],['nee','✗ Niet beschikbaar'],['','Nog niet geantwoord']].map(([k,l])=>`<div><b>${l} (${g[k].length})</b><ul class="bl">${g[k].map(row).join('')||'<li class="c">Niemand</li>'}</ul></div>`).join('')}
  <p class="hint">Elke speler heeft een persoonlijke link waarmee hij zelf zijn beschikbaarheid voor alle komende wedstrijden aanduidt, zonder account. Stuur hem de link via WhatsApp.</p>
- <div class="acts">${all?`<button class="dark" data-copy="${esc(all)}">Kopieer alle links</button>`:''}<button class="cancel" data-close>Sluiten</button></div>`;
+ <div class="acts"><button class="dark" data-wabes="${esc(m.id)}">Herinnering via WhatsApp</button>${all?`<button class="dark" data-copy="${esc(all)}">Kopieer alle links</button>`:''}<button class="cancel" data-close>Sluiten</button></div>`;
  open('bes')}
-const M={tok:'',data:null,err:false,busy:false};
+const M={tok:'',data:null,motm:[],err:false,busy:false};
 async function loadMijn(){const h=location.hash.slice(1);let tok=h.startsWith('mijn-')?h.slice(5):myTok();if(!tok){M.err='geen';render();return}
- if(M.busy||(M.tok===tok&&M.data))return;M.busy=true;M.tok=tok;try{const{data,error}=await sb.rpc('mijn_beschikbaarheid',{p_token:tok});if(error)throw error;if(!data){M.err='ongeldig'}else{M.data=data;M.err=false;try{localStorage.setItem('mag-token',tok)}catch(e){}}}catch(e){M.err='fout'}M.busy=false;render()}
+ if(M.busy||(M.tok===tok&&M.data))return;M.busy=true;M.tok=tok;try{const[{data,error},mm]=await Promise.all([sb.rpc('mijn_beschikbaarheid',{p_token:tok}),sb.rpc('mijn_motm',{p_token:tok}).then(r=>r,()=>({}))]);if(error)throw error;M.motm=Array.isArray(mm?.data)?mm.data:[];if(!data){M.err='ongeldig'}else{M.data=data;M.err=false;try{localStorage.setItem('mag-token',tok)}catch(e){}}}catch(e){M.err='fout'}M.busy=false;render()}
 function mijn(){if(!getSb()){return `<section class="hero"><div class="wrap"><h1>Mijn beschikbaarheid</h1><p>Laden…</p></div></section>`}
  if(!M.data&&!M.err)loadMijn();
  const d=M.data;
  if(!d)return `<section class="hero"><div class="wrap"><h1>Mijn beschikbaarheid</h1><p>${M.err==='ongeldig'?'Deze link is niet (meer) geldig. Vraag je coach om je persoonlijke link.':M.err==='geen'?'Open de persoonlijke link die je van je coach kreeg.':M.err?'Er ging iets mis. Probeer het later opnieuw.':'Laden…'}</p></div></section>`;
  return `<section class="hero"><div class="wrap"><p class="kick">${esc(cname())}</p><h1>Hallo ${esc(String(d.naam||'').split(' ')[0])}</h1><p>Laat per wedstrijd weten of je erbij bent. Je coach ziet je antwoord meteen. Je kunt het altijd nog wijzigen.</p></div></section>
- <section class="s"><div class="wrap"><ul class="mbl">${(d.wedstrijden||[]).length?d.wedstrijden.map(w=>{const nm=tname(w.team),a=w.thuis?nm:w.tegenstander,b=w.thuis?w.tegenstander:nm;return `<li><div><span class="c">${esc(fmt(w.datum))}${w.tijd?' · '+esc(w.tijd):''} · ${w.thuis?'Thuis':'Uit'}</span><b>${esc(a)} – ${esc(b)}</b>${w.terrein?`<span class="c">${esc(w.terrein)}</span>`:''}</div><div class="mbb">${['ja','misschien','nee'].map(k=>`<button class="mb mb-${k}${w.status===k?' on':''}" data-mb="${k}" data-mid="${esc(w.id)}" aria-pressed="${w.status===k}">${BES[k]}</button>`).join('')}</div></li>`}).join(''):'<li class="c">Er zijn geen komende wedstrijden.</li>'}</ul>
- <p class="hint" style="margin-top:16px">Bewaar deze pagina, of zet ze op je beginscherm. Ze staat ook in het menu onder "Mijn beschikbaarheid".</p></div></section>`}
+ ${(M.motm||[]).some(w=>!w.mijn_stem)?mijnMotmHTML():''}<section class="s"><div class="wrap"><h2 style="margin-bottom:14px">Beschikbaarheid</h2><ul class="mbl">${(d.wedstrijden||[]).length?d.wedstrijden.map(w=>{const nm=tname(w.team),a=w.thuis?nm:w.tegenstander,b=w.thuis?w.tegenstander:nm;return `<li><div><span class="c">${esc(fmt(w.datum))}${w.tijd?' · '+esc(w.tijd):''} · ${w.thuis?'Thuis':'Uit'}</span><b>${esc(a)} – ${esc(b)}</b>${w.terrein?`<span class="c">${esc(w.terrein)}</span>`:''}</div><div class="mbb">${['ja','misschien','nee'].map(k=>`<button class="mb mb-${k}${w.status===k?' on':''}" data-mb="${k}" data-mid="${esc(w.id)}" aria-pressed="${w.status===k}">${BES[k]}</button>`).join('')}</div></li>`}).join(''):'<li class="c">Er zijn geen komende wedstrijden.</li>'}</ul>
+ <p class="hint" style="margin-top:16px">Bewaar deze pagina, of zet ze op je beginscherm. Ze staat ook in het menu onder "Mijn pagina".</p></div></section>${(M.motm||[]).some(w=>!w.mijn_stem)?'':mijnMotmHTML()}`}
 async function setMijn(mid,st){const w=(M.data?.wedstrijden||[]).find(x=>x.id===mid);if(!w)return;const old=w.status;w.status=st;render();
  try{const{data,error}=await sb.rpc('zet_beschikbaarheid',{p_token:M.tok,p_match:mid,p_status:st});if(error||!data)throw error||0;toast('Opgeslagen: '+BES[st])}catch(e){w.status=old;render();toast('Opslaan mislukt. Probeer opnieuw.')}}
 
@@ -704,7 +740,7 @@ function fotos(){const ms=S.matches.filter(nf).sort((a,b)=>(b.datum||'').localeC
  <section class="s"><div class="wrap">${ms.length?ms.map(m=>`<div class="fsec"><h3 class="th">${logo(m.team)}<span>${esc(sides(m)[0])} – ${esc(sides(m)[1])}<small>${esc(fmtY(m.datum))}${played(m)?` · ${esc(sides(m)[2])}–${esc(sides(m)[3])}`:''}</small></span></h3><div class="gal">${m.fotos.map((f,i)=>`<button class="gi" data-lb="${esc(m.id)}" data-i="${i}"><img src="${esc(src(f))}" alt="" loading="lazy"></button>`).join('')}</div>${m.verslag?`<button class="sm" style="margin-top:10px" data-wd="${esc(m.id)}">Lees het verslag</button>`:''}</div>`).join(''):'<p class="empty">Nog geen foto\'s. Voeg ze toe bij een wedstrijd via Bewerken.</p>'}</div></section>`}
 
 function oppK(m){if(!K.data)return null;for(const a of K.data.afdelingen){const r=a.rijen.find(x=>kn(x.team)===kn(m.tegenstander));if(r)return{afd:a,rij:r}}return null}
-const h2h=m=>tm(m.team).filter(x=>x.id!==m.id&&played(x)&&kn(x.tegenstander)===kn(m.tegenstander)).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
+const h2h=m=>tmAll(m.team).filter(x=>x.id!==m.id&&played(x)&&kn(x.tegenstander)===kn(m.tegenstander)).sort((a,b)=>(b.datum||'').localeCompare(a.datum||''));
 const kickoff=m=>new Date(`${m.datum}T${/^\d{1,2}:\d\d$/.test(m.tijd||'')?m.tijd.padStart(5,'0'):'12:00'}:00`);
 function cdHTML(iso){const d=new Date(iso)-Date.now();if(isNaN(d))return '';if(d<=0)return '<span class="cdnow">Aftrap gegeven</span>';
  const D=Math.floor(d/864e5),H=Math.floor(d%864e5/36e5),M=Math.floor(d%36e5/6e4);return [[D,D===1?'dag':'dagen'],[H,'uur'],[M,'min']].map(([n,u])=>`<span><b>${n}</b>${u}</span>`).join('')}
@@ -801,18 +837,142 @@ function benchHTML(arr,always){const by=Object.fromEntries(S.players.map(p=>[p.i
 function sponsorBar(){const l=[...S.sponsors].filter(x=>x.logo||x.naam).sort((a,b)=>(a.volgorde??999)-(b.volgorde??999)||String(a.naam).localeCompare(String(b.naam),'nl'));if(!l.length)return '';
  const tile=x=>{const u=surl(x.url,'https://'),inner=x.logo?`<img src="${esc(src(x.logo))}" alt="${esc(x.naam)}" loading="lazy">`:`<span>${esc(x.naam)}</span>`;return u?`<a class="spi" href="${esc(u)}" rel="noopener" title="${esc(x.naam)}">${inner}</a>`:`<span class="spi" title="${esc(x.naam)}">${inner}</span>`};
  const many=l.length>4;return `<div class="spb"><span class="spl">Met dank aan onze sponsors</span><div class="spt${many?' run':''}"><div class="sptr">${l.map(tile).join('')}${many?l.map(tile).join(''):''}</div></div></div>`}
+// ---------- Man van de match ----------
+const pname=id=>(S.players.find(p=>p.id===id)||{}).naam||'';
+const motmOpen=m=>played(m)&&(m.datum||'')>=(()=>{const d=new Date();d.setDate(d.getDate()-7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+function motmOf(m){const v=(S.motm_uitslag||[]).filter(x=>x.match_id===m.id&&pname(x.player_id));if(!v.length)return null;const max=Math.max(...v.map(x=>+x.stemmen));return{ids:v.filter(x=>+x.stemmen===max).map(x=>x.player_id),n:max,tot:v.reduce((a,x)=>a+(+x.stemmen),0),open:motmOpen(m)}}
+const motmHTML=m=>{const w=played(m)&&motmOf(m);return w?`<span class="evr"><span class="evl">⭐ Man van de match</span><span class="evv"><span class="chip"><em>${w.ids.map(pname).map(esc).join(' & ')}</em> <b class="x">${w.n} ${w.n===1?'stem':'stemmen'}</b></span>${w.open?' <span class="c">voorlopig</span>':''}</span></span>`:''};
+function motmCount(pid,ms){return ms.filter(m=>{const w=played(m)&&motmOf(m);return w&&!w.open&&w.ids.includes(pid)}).length}
+function statsHTML(t){const ms=tm(t),ps=tp(t).filter(p=>!isStaf(p)||p.positie);
+ const rows=ps.map(p=>{let b=0,w=0,g=0;ms.forEach(m=>{const i=played(m)?(m.opstelling||[]).slice(0,15).indexOf(p.id):-1;if(i>-1)i<11?b++:w++;(m.doelpunten||[]).forEach(x=>{if(nn(x.naam)===nn(p.naam))g+=(+x.aantal||1)})});return{p,b,w,g,mm:motmCount(p.id,ms)}}).filter(r=>r.b+r.w+r.g+r.mm).sort((a,b2)=>(b2.b+b2.w)-(a.b+a.w)||b2.b-a.b||b2.g-a.g||String(a.p.naam).localeCompare(String(b2.p.naam),'nl'));
+ const mm=rows.filter(r=>r.mm).sort((a,b2)=>b2.mm-a.mm||String(a.p.naam).localeCompare(String(b2.p.naam),'nl'));
+ const withL=ms.filter(m=>played(m)&&(m.opstelling||[]).some(Boolean)).length;
+ return `<section class="s"><div class="wrap"><div class="top"><h2>Spelers in actie</h2><span class="hint">${withL} ${withL===1?'wedstrijd':'wedstrijden'} met een ingevulde opstelling</span></div>
+ ${mm.length?`<div class="mmw"><h3 class="sub">⭐ Man van de match</h3><ol class="mmr">${mm.slice(0,5).map((r,i)=>`<li><span class="rk">${i+1}</span>${avHTML(r.p)}<b>${esc(r.p.naam)}</b><span class="mmn">${r.mm}×</span></li>`).join('')}</ol></div>`:''}
+ ${rows.length?`<div class="ktw"><table class="ktab sttab"><thead><tr><th class="kt-t">Speler</th><th title="In de basis">Basis</th><th title="Als wisselspeler">Wissel</th><th>Totaal</th><th title="Doelpunten">Goals</th><th title="Man van de match">⭐</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i>=12?' class="more" hidden':''}><td class="kt-t"><button class="stp" data-prof="${esc(r.p.id)}">${esc(r.p.naam)}</button></td><td>${r.b}</td><td>${r.w}</td><td class="kpt">${r.b+r.w}</td><td>${r.g}</td><td>${r.mm||''}</td></tr>`).join('')}</tbody></table></div>${rows.length>12?`<button class="sm" style="margin-top:12px" data-morest>Toon alle ${rows.length} spelers</button>`:''}`:'<p class="empty">Nog geen opstellingen ingevuld. Vul ze in via "Bekijk opstelling" bij een wedstrijd.</p>'}
+ <p class="hint" style="margin-top:10px">Spelers stemmen na elke wedstrijd voor de man van de match via hun persoonlijke link (tot 7 dagen na de wedstrijd).</p></div></section>`}
+async function setMotm(mid,pid){const w=(M.motm||[]).find(x=>x.id===mid);if(!w)return;const old=w.mijn_stem;w.mijn_stem=pid;render();
+ try{const{data,error}=await sb.rpc('stem_motm',{p_token:M.tok,p_match:mid,p_player:pid});if(error||!data)throw error||0;toast('Je stem is opgeslagen: '+((w.kandidaten||[]).find(k=>k.id===pid)||{}).naam);load('motm_uitslag').catch(()=>{})}catch(e){w.mijn_stem=old;render();toast('Stemmen mislukt. Probeer opnieuw.')}}
+function mijnMotmHTML(){const l=M.motm||[];if(!l.length)return '';
+ return `<section class="s alt"><div class="wrap"><h2 style="margin-bottom:6px">⭐ Man van de match</h2><p class="hint" style="margin:0 0 14px">Wie was volgens jou de beste speler? Je kunt je stem wijzigen tot 7 dagen na de wedstrijd. Niemand ziet op wie jij stemde.</p>
+ <ul class="mbl">${l.map(w=>{const nm=tname(w.team),a=w.thuis?nm:w.tegenstander,b=w.thuis?w.tegenstander:nm,x=w.thuis?w.voor:w.tegen,y=w.thuis?w.tegen:w.voor;return `<li><div><span class="c">${esc(fmt(w.datum))}</span><b>${esc(a)} ${esc(x)}–${esc(y)} ${esc(b)}</b></div><div class="mmb">${(w.kandidaten||[]).map(k=>`<button class="mb${w.mijn_stem===k.id?' on mb-ja':''}" data-motm="${esc(k.id)}" data-mid="${esc(w.id)}" aria-pressed="${w.mijn_stem===k.id}">${has(k.nummer)?`<small>${esc(k.nummer)}</small> `:''}${esc(k.naam)}</button>`).join('')||'<span class="c">Geen spelers om op te stemmen.</span>'}</div></li>`}).join('')}</ul></div></section>`}
+
+// ---------- WhatsApp-teksten ----------
+const siteUrl=()=>location.origin+location.pathname;
+function waText(m){const[a,b,x,y]=sides(m),u=siteUrl()+'#'+HASH[m.team];
+ if(played(m)){const r=res(m),g=(m.doelpunten||[]).filter(q=>q&&q.naam).map(q=>q.naam+((+q.aantal||1)>1?` (${q.aantal})`:'')),w=motmOf(m);
+  return `${r==='W'?'🏆':r==='G'?'🤝':'⚽'} ${a} ${x}–${y} ${b}\n${g.length?`⚽ Doelpunten: ${g.join(', ')}\n`:''}${w&&!w.open?`⭐ Man van de match: ${w.ids.map(pname).join(' & ')}\n`:''}\n${u}`}
+ const d=new Date((m.datum||'')+'T12:00'),dl=isNaN(d)?m.datum:d.toLocaleDateString('nl-BE',{weekday:'long',day:'numeric',month:'long'});
+ return `⚽ ${tname(m.team)} speelt ${dl}${m.tijd?' om '+m.tijd:''}\n${a} – ${b} (${m.thuis?'thuis':'uit'})\n${m.terrein?'📍 '+m.terrein+'\n':''}\nLaat via je persoonlijke link weten of je erbij bent 👍\n${u}`}
+function waBes(mid){const m=S.matches.find(x=>x.id===mid);if(!m)return '';const nog=tp(m.team).filter(p=>!isStaf(p)||p.positie).filter(p=>!besOf(mid,p.id));
+ return `⏰ ${fmt(m.datum)}${m.tijd?' om '+m.tijd:''}: ${sides(m)[0]} – ${sides(m)[1]}\n${nog.length?`Nog niet laten weten of je erbij bent:\n${nog.map(p=>'• '+p.naam).join('\n')}\n\nAntwoord via je persoonlijke link 🙏`:'Iedereen heeft geantwoord, bedankt! 👍'}`}
+function waShare(text){if(navigator.share){navigator.share({text}).catch(()=>{})}else window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener')}
+
+// ---------- Kalender-abonnement ----------
+function openAgenda(){const host=String(CFG.url||'').replace(/^https?:\/\//,'').replace(/\/$/,'');
+ const row=(k,l)=>{const https=`https://${host}/functions/v1/kalender?ploeg=${k}`,wc=`webcal://${host}/functions/v1/kalender?ploeg=${k}`;
+  return `<div class="agr"><b>${l}</b><div class="agb"><a class="sm agl" href="${esc(wc)}">iPhone / Mac</a><a class="sm agl" href="${esc('https://calendar.google.com/calendar/r?cid='+encodeURIComponent(wc))}" target="_blank" rel="noopener">Google Agenda</a><button class="sm" data-copy="${esc(https)}">Kopieer link</button></div></div>`};
+ $('#agbody').innerHTML=`<p class="hint" style="margin:0">Alle wedstrijden komen automatisch in de agenda op je gsm, met uur en adres. Wijzigt er een uur of komt er een uitslag bij, dan past je agenda zich vanzelf aan.</p>
+ ${TEAMS.map(t=>row(t,tname(t))).join('')}${row('alle','Beide ploegen + activiteiten')}
+ <p class="hint" style="margin:0"><b>Android:</b> kies Google Agenda. <b>Outlook of andere:</b> kopieer de link en kies "Agenda toevoegen via internet/URL". Google ververst om de paar uur.</p>
+ <div class="acts"><button class="cancel" data-close>Sluiten</button></div>`;open('agenda')}
+
+// ---------- Meldingen ----------
+const pushOK=()=>'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window;
+const isIOS=()=>/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const pushPref=()=>{try{return JSON.parse(localStorage.getItem('mag-push')||'[]')}catch(e){return []}};
+const u8=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+async function openMeld(){const pref=pushPref(),ok=pushOK(),ios=isIOS()&&!isStandalone();
+ let aan=false;try{const reg=ok&&await navigator.serviceWorker.getRegistration();aan=!!(reg&&await reg.pushManager.getSubscription())&&pref.length>0}catch(e){}
+ $('#mlbody').innerHTML=ios?`<p>Op een iPhone werken meldingen alleen als de website op je beginscherm staat:</p><ol class="mlo"><li>Tik onderaan in Safari op <b>Deel</b> (vierkantje met pijl).</li><li>Kies <b>Zet op beginscherm</b>.</li><li>Open de site via het nieuwe icoon en tik daar opnieuw op <b>🔔 Meldingen</b>.</li></ol><div class="acts"><button class="cancel" data-close>Sluiten</button></div>`
+ :!ok?`<p>Deze browser ondersteunt geen meldingen. Probeer Chrome, Edge, Firefox of Safari (iPhone: eerst op beginscherm zetten).</p><div class="acts"><button class="cancel" data-close>Sluiten</button></div>`
+ :`<p class="hint" style="margin:0">Krijg een seintje bij de aftrap, bij elk doelpunt en bij de eindstand. Kies voor welke ploeg(en):</p>
+ ${TEAMS.map(t=>`<label class="ck mlt">${logo(t)}<input type="checkbox" value="${t}" ${!pref.length||pref.includes(t)?'checked':''}> ${esc(tname(t))}</label>`).join('')}
+ ${Notification.permission==='denied'?'<p class="err">Meldingen zijn geblokkeerd voor deze site. Zet ze aan in de instellingen van je browser en probeer opnieuw.</p>':''}
+ <p class="err" id="mlerr"></p>
+ <div class="acts">${aan?'<button class="cancel" id="mloff">Meldingen uitzetten</button>':'<button class="cancel" data-close>Annuleren</button>'}<button class="add" id="mlon">${aan?'Opslaan':'Meldingen aanzetten'}</button></div>`;
+ open('meld')}
+async function pushOn(){const teams=[...document.querySelectorAll('#mlbody input[type=checkbox]:checked')].map(x=>x.value),btn=$('#mlon');if(!teams.length)return pushOff();
+ btn.disabled=true;$('#mlerr').textContent='Even geduld…';
+ try{const k=await (await fetch(CFG.url+'/functions/v1/push?key=1')).json();if(!k.publicKey)throw new Error('sleutel');
+  const reg=await navigator.serviceWorker.register('sw.js');await navigator.serviceWorker.ready;
+  if(Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted')throw new Error('perm');
+  let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(k.publicKey)});
+  const r=await fetch(CFG.url+'/functions/v1/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'subscribe',sub:sub.toJSON(),teams,site:siteUrl(),test:!pushPref().length})});
+  const d=await r.json();if(!r.ok||d.error)throw new Error(d.error||r.status);
+  try{localStorage.setItem('mag-push',JSON.stringify(teams))}catch(e){}close($('#meld'));render();toast('Meldingen staan aan voor '+teams.map(tname).join(' en '))}
+ catch(e){btn.disabled=false;$('#mlerr').textContent=String(e?.message)==='perm'?'Je hebt meldingen niet toegestaan. Zet ze aan in de instellingen van je browser.':'Aanzetten lukte niet. Probeer het later opnieuw.'}}
+async function pushOff(){try{const reg=await navigator.serviceWorker.getRegistration(),sub=reg&&await reg.pushManager.getSubscription();
+  if(sub){await fetch(CFG.url+'/functions/v1/push',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'unsubscribe',endpoint:sub.endpoint})}).catch(()=>{});await sub.unsubscribe()}}catch(e){}
+ try{localStorage.removeItem('mag-push')}catch(e){}close($('#meld'));render();toast('Meldingen staan uit')}
+const meldBtn=()=>`<button class="sm meldb" data-meld>${pushPref().length?'🔔 Meldingen aan':'🔔 Meldingen'}</button>`;
+
+// ---------- Kom bij ons spelen ----------
+function joinHTML(){const l=[...(S.aanmeldingen||[])].sort((a,b)=>String(b.aangemaakt).localeCompare(String(a.aangemaakt))),nieuw=l.filter(x=>!x.behandeld).length;
+ return `<section class="s joins"><div class="wrap"><div class="join"><div><h2>Kom bij ons spelen</h2><p>Zin om mee te voetballen bij ${TEAMS.map(t=>esc(tname(t))).join(' of ')}? Laat je gegevens achter, dan nemen we snel contact met je op.</p></div><button class="add jb" data-join>Ik wil meedoen</button></div>
+ ${isAdm()?`<div class="jadm"><h3>Aanmeldingen ${nieuw?`<span class="rb rb-s">${nieuw} nieuw</span>`:''}</h3>${l.length?`<ul class="bl jl">${l.map(a=>`<li class="${a.behandeld?'jdone':''}"><div><b>${esc(a.naam)}</b>${a.geboortejaar?` <span class="c">(${esc(a.geboortejaar)})</span>`:''}<span class="c">${[a.positie,a.ploeg].filter(Boolean).map(esc).join(' · ')}${a.aangemaakt?' · '+esc(new Date(a.aangemaakt).toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</span>${a.telefoon?`<a href="tel:${esc(String(a.telefoon).replace(/[^+\d]/g,''))}">${esc(a.telefoon)}</a> `:''}${a.email?`<a href="mailto:${esc(a.email)}">${esc(a.email)}</a>`:''}${a.bericht?`<span class="pre">${esc(a.bericht)}</span>`:''}</div><div class="jbt"><button class="sm" data-jdone="${esc(a.id)}">${a.behandeld?'Terug naar nieuw':'✓ Behandeld'}</button><button class="sm" data-jdel="${esc(a.id)}">Verwijderen</button></div></li>`).join('')}</ul>`:'<p class="c">Nog geen aanmeldingen.</p>'}<p class="hint">Alleen beheerders zien deze lijst.</p></div>`:''}</div></section>`}
+function openJoin(){$('#jf').reset();$('#jerr').textContent='';$('#jsend').disabled=false;$('#jok').hidden=true;$('#jf').hidden=false;
+ $('#j_ploeg').innerHTML=['Maakt niet uit',...TEAMS.map(tname)].map(x=>`<option>${esc(x)}</option>`).join('');open('join')}
+$('#jf').addEventListener('submit',async e=>{e.preventDefault();const v=id=>$('#'+id).value.trim();
+ if(v('j_web'))return;
+ const row={naam:v('j_naam'),email:v('j_mail')||null,telefoon:v('j_tel')||null,geboortejaar:v('j_jaar')?+v('j_jaar'):null,positie:v('j_pos')||null,ploeg:v('j_ploeg')||null,bericht:v('j_msg')||null};
+ if(row.naam.length<2){$('#jerr').textContent='Vul je naam in.';return}
+ if(!row.email&&!row.telefoon){$('#jerr').textContent='Vul een e-mailadres of telefoonnummer in, zodat we je kunnen bereiken.';return}
+ if(row.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(row.email)){$('#jerr').textContent='Dit e-mailadres lijkt niet te kloppen.';return}
+ if(row.geboortejaar&&(row.geboortejaar<1940||row.geboortejaar>2020)){$('#jerr').textContent='Controleer je geboortejaar.';return}
+ $('#jsend').disabled=true;$('#jerr').textContent='Bezig met versturen…';
+ try{const{error}=await sb.from('aanmeldingen').insert(row);if(error)throw error;$('#jf').hidden=true;$('#jok').hidden=false;if(isAdm())load('aanmeldingen').then(render).catch(()=>{})}
+ catch(x){$('#jsend').disabled=false;$('#jerr').textContent='Versturen lukte niet. Probeer het later opnieuw.'}});
+async function joinUpd(id,del){if(!isAdm())return;try{const q=del?sb.from('aanmeldingen').delete().eq('id',id):sb.from('aanmeldingen').update({behandeld:!(S.aanmeldingen.find(a=>a.id===id)||{}).behandeld}).eq('id',id);const{error}=await q;if(error)throw error;await load('aanmeldingen');render();toast(del?'Verwijderd':'Bijgewerkt')}catch(e){toast(failMsg(e))}}
+
+// ---------- Archief en clubrecords ----------
+function seasonSnap(){if(!isAdm()||!K.data||seasonSnap.done)return;seasonSnap.done=true;const s=curS();
+ TEAMS.forEach(async t=>{const k=kTeam(t);if(!k)return;const r=k.rij,top=scorers(t).slice(0,3).map(x=>`${x.naam} (${x.g})`).join(', ');
+  const row={id:`${s}-${t}`,seizoen:s,team:t,afdeling:afd(k.afd.naam),positie:r.pos,punten:r.pt,gespeeld:r.gesp,w:r.w,g:r.g,v:r.v,dv:r.dv,dt:r.dt,topschutters:top||null,bron:'auto'};
+  const old=(S.seizoenen||[]).find(x=>x.id===row.id);if(old&&old.bron!=='auto')return;
+  if(old&&['positie','punten','gespeeld','topschutters'].every(f=>String(old[f]??'')===String(row[f]??'')))return;
+  try{const{error}=await sb.from('seizoenen').upsert({...row,notitie:old?.notitie||null,bijgewerkt:new Date().toISOString()});if(!error)await load('seizoenen')}catch(e){}})}
+function records(t){const ms=tmAll(t).filter(played),out=[];if(!ms.length)return out;
+ const by=(f)=>[...ms].sort(f)[0],lbl=m=>{const[a,b,x,y]=sides(m);return `${esc(a)} ${esc(x)}–${esc(y)} ${esc(b)}<span class="c">${esc(fmtY(m.datum))}</span>`};
+ const win=by((a,b)=>(b.voor-b.tegen)-(a.voor-a.tegen)||b.voor-a.voor);if(win.voor>win.tegen)out.push(['Grootste overwinning',lbl(win)]);
+ const los=by((a,b)=>(a.voor-a.tegen)-(b.voor-b.tegen)||b.tegen-a.tegen);if(los.voor<los.tegen)out.push(['Zwaarste nederlaag',lbl(los)]);
+ const most=by((a,b)=>b.voor-a.voor);if(+most.voor>0)out.push(['Meeste doelpunten gescoord',lbl(most)]);
+ const ord=[...ms].sort((a,b)=>(a.datum||'').localeCompare(b.datum||''));let cu=0,bu=0,cw=0,bw=0;ord.forEach(m=>{const r=res(m);cu=r==='V'?0:cu+1;bu=Math.max(bu,cu);cw=r==='W'?cw+1:0;bw=Math.max(bw,cw)});
+ if(bw>1)out.push(['Langste winstreeks',`${bw} wedstrijden op rij gewonnen`]);if(bu>1)out.push(['Langste reeks zonder verlies',`${bu} wedstrijden`]);
+ const tot=ms.reduce((a,m)=>a+(+m.voor),0);out.push(['Totaal',`${ms.length} wedstrijden · ${ms.filter(m=>res(m)==='W').length} gewonnen · ${tot} doelpunten`]);
+ return out}
+function allScorers(t){const map={};tmAll(t).forEach(m=>(m.doelpunten||[]).forEach(g=>{const n=String(g?.naam||'').trim();if(!n)return;const k=nn(n);(map[k]=map[k]||{naam:n,g:0}).g+=(+g.aantal||1)}));return Object.values(map).sort((a,b)=>b.g-a.g||a.naam.localeCompare(b.naam,'nl'))}
+function allApps(t){const c={};tmAll(t).filter(played).forEach(m=>(m.opstelling||[]).slice(0,15).forEach(id=>{if(id)c[id]=(c[id]||0)+1}));return Object.entries(c).map(([id,n])=>({naam:pname(id),n})).filter(x=>x.naam).sort((a,b)=>b.n-a.n||a.naam.localeCompare(b.naam,'nl'))}
+function allMotm(t){const c={};tmAll(t).forEach(m=>{const w=played(m)&&motmOf(m);if(w&&!w.open)w.ids.forEach(id=>c[id]=(c[id]||0)+1)});return Object.entries(c).map(([id,n])=>({naam:pname(id),n})).filter(x=>x.naam).sort((a,b)=>b.n-a.n||a.naam.localeCompare(b.naam,'nl'))}
+function archief(){const cs=curS();
+ const top5=(l,u)=>l.length?`<ol class="t5">${l.slice(0,5).map(x=>`<li><em>${esc(x.naam)}</em><b>${x.n??x.g}${u}</b></li>`).join('')}</ol>`:'<p class="c">Nog geen gegevens.</p>';
+ const seasons=[...new Set([...S.matches.map(m=>seasonOf(m.datum)),...(S.seizoenen||[]).map(x=>x.seizoen)].filter(Boolean))].sort().reverse();
+ const sCard=(s,t)=>{const row=(S.seizoenen||[]).find(x=>x.seizoen===s&&x.team===t),ms=S.matches.filter(m=>m.team===t&&seasonOf(m.datum)===s&&played(m));if(!row&&!ms.length)return '';
+  const c={W:0,G:0,V:0};let gv=0,gt=0;ms.forEach(m=>{c[res(m)]++;gv+=+m.voor;gt+=+m.tegen});
+  const sc={};ms.forEach(m=>(m.doelpunten||[]).forEach(g=>{const n=String(g?.naam||'').trim();if(n){const k=nn(n);(sc[k]=sc[k]||{naam:n,g:0}).g+=(+g.aantal||1)}}));const top=Object.values(sc).sort((a,b)=>b.g-a.g).slice(0,3);
+  return `<div class="sz"><h4>${logo(t)}${esc(tname(t))}</h4>${row&&row.positie?`<p class="szp"><span class="num">${esc(row.positie)}e</span><span>${esc(row.afdeling||'')}${row.punten!=null?`<br><b>${esc(row.punten)} punten</b>`:''}${s===cs?' <span class="c">(stand nu)</span>':''}</span></p>`:''}
+  ${row&&row.gespeeld>=ms.length?`<p class="c">${row.gespeeld} gespeeld · ${row.w??'?'}W ${row.g??'?'}G ${row.v??'?'}V${row.dv!=null?` · ${row.dv}–${row.dt}`:''}</p>`:ms.length?`<p class="c">${ms.length} gespeeld · ${c.W}W ${c.G}G ${c.V}V · ${gv}–${gt}</p>`:''}
+  ${row&&row.topschutters&&(s!==cs||!top.length)?`<p class="c">⚽ ${esc(row.topschutters)}</p>`:top.length?`<p class="c">⚽ ${top.map(x=>`${esc(x.naam)} (${x.g})`).join(', ')}</p>`:''}${row&&row.notitie?`<p class="pre">${esc(row.notitie)}</p>`:''}${row?edBtn('seizoenen',row.id):''}</div>`};
+ return `<section class="hero"><div class="wrap"><div class="top" style="margin-bottom:6px"><div><p class="kick">${esc(cname())}</p><h1 style="margin:0">Archief en clubrecords</h1></div><button class="add ed" data-new="seizoenen">+ Seizoen</button></div>
+ <p style="max-width:60ch">Alle records, topschutters aller tijden en de eindstand van elk seizoen. Wedstrijden worden automatisch bewaard. De stand wordt elk seizoen vanzelf vastgelegd zodra een beheerder de site opent.</p>${note()}${msg()}</div></section>
+ <section class="s"><div class="wrap"><h2 style="margin-bottom:18px">Clubrecords</h2><div class="two">${TEAMS.map(t=>{const r=records(t);return `<div><h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a></h3>${r.length?`<dl class="recs">${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'<p class="c">Nog geen uitslagen.</p>'}
+ <div class="r3"><div><h4>Topschutters aller tijden</h4>${top5(allScorers(t),'')}</div><div><h4>Meeste wedstrijden</h4>${top5(allApps(t),'×')}</div><div><h4>⭐ Man van de match</h4>${top5(allMotm(t),'×')}</div></div></div>`}).join('')}</div></div></section>
+ <section class="s alt"><div class="wrap"><h2 style="margin-bottom:18px">Seizoenen</h2>${seasons.length?seasons.map(s=>`<div class="szs"><h3>Seizoen ${esc(s.replace('-','–'))}${s===cs?' <span class="rb rb-c">Lopend</span>':''}</h3><div class="two">${TEAMS.map(t=>sCard(s,t)).join('')}</div></div>`).join(''):'<p class="empty">Nog geen seizoenen.</p>'}
+ <p class="hint" style="margin-top:14px">Oudere seizoenen toevoegen? Zet Bewerken aan en tik op "+ Seizoen".</p></div></section>`}
+
 function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
  const ch=isTeam(v)?HASH[v]:v;
- const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...(S.matches.some(nf)?[['fotos',"Foto's"]]:[]),...TEAMS.map(t=>[HASH[t],tname(t)]),...(myTok()?[['mijn','Mijn beschikbaarheid']]:[])];
+ const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...(S.matches.some(nf)?[['fotos',"Foto's"]]:[]),...TEAMS.map(t=>[HASH[t],tname(t)]),['archief','Archief'],...(myTok()?[['mijn','Mijn pagina']]:[])];
  const lk=withLogo=>links.map(([h,l])=>{const t=TEAMS.find(x=>HASH[x]===h);return `<a href="#${h}" ${ch===h?'aria-current="page"':''}>${withLogo&&t?logo(t):''}${esc(l)}</a>`}).join('');
  $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
  $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
  $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
- document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn beschikbaarheid':v==='fotos'?"Foto's":tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-open="priv">Privacy</button></p>`;
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn pagina':v==='fotos'?"Foto's":v==='archief'?'Archief':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-meld>🔔 Meldingen</button> · <button class="plink" data-agenda>📅 In je agenda</button> · <button class="plink" data-join>Kom bij ons spelen</button> · <button class="plink" data-open="priv">Privacy</button></p>`;
  {const pm=$('#privmail');if(pm)pm.textContent=S.club.email?' via '+S.club.email:'';}
- $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():team(v);
+ $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():v==='archief'?archief():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
 }
 const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
@@ -848,6 +1008,17 @@ document.addEventListener('click',e=>{
  const lbn=e.target.closest('[data-lbn]');if(lbn){LB.i+=+lbn.dataset.lbn;return drawLb()}
  const fd=e.target.closest('[data-fdel]');if(fd&&cur){cur.fotos.splice(+fd.dataset.fdel,1);return drawThumbs()}
  const bs=e.target.closest('[data-bes]');if(bs)return openBes(bs.dataset.bes);
+ const wa=e.target.closest('[data-wa]');if(wa){const m=S.matches.find(x=>x.id===wa.dataset.wa);if(m)waShare(waText(m));return}
+ const wb=e.target.closest('[data-wabes]');if(wb)return waShare(waBes(wb.dataset.wabes));
+ const mt=e.target.closest('[data-motm]');if(mt)return setMotm(mt.dataset.mid,mt.dataset.motm);
+ if(e.target.closest('[data-agenda]'))return openAgenda();
+ if(e.target.closest('[data-meld]'))return openMeld();
+ if(e.target.closest('#mlon'))return pushOn();
+ if(e.target.closest('#mloff'))return pushOff();
+ if(e.target.closest('[data-join]'))return openJoin();
+ const jd=e.target.closest('[data-jdone]');if(jd)return joinUpd(jd.dataset.jdone,false);
+ const jx=e.target.closest('[data-jdel]');if(jx){if(jx.textContent!=='Zeker weten?'){jx.textContent='Zeker weten?';return}return joinUpd(jx.dataset.jdel,true)}
+ if(e.target.closest('[data-morest]')){document.querySelectorAll('.sttab .more').forEach(x=>x.hidden=false);e.target.remove();return}
  const mb=e.target.closest('[data-mb]');if(mb)return setMijn(mb.dataset.mid,mb.dataset.mb);
  const cl=e.target.closest('[data-copy]');if(cl){navigator.clipboard?.writeText(cl.dataset.copy).then(()=>toast('Gekopieerd'),()=>toast('Kopiëren lukte niet'));return}
  const cb=e.target.closest('[data-cal]');if(cb){const d=+cb.dataset.cal;calM=d?new Date(calM.getFullYear(),calM.getMonth()+d,1):new Date(new Date().getFullYear(),new Date().getMonth(),1);if(!d)calSel=today();return render()}
@@ -901,7 +1072,7 @@ function collect(){
 $('#f').addEventListener('submit',async e=>{
  e.preventDefault();if(!cur)return;
  if(!db){$('#err').textContent='Log in als beheerder om te bewerken.';return}
- const o=collect(),{k,id}=cur,need={sponsors:'naam',players:'naam',matches:'tegenstander',news:'titel',events:'titel',team:'naam',club:'naam'}[k];
+ const o=collect(),{k,id}=cur,need={sponsors:'naam',players:'naam',matches:'tegenstander',news:'titel',events:'titel',team:'naam',club:'naam',seizoenen:'seizoen'}[k];
  if(!o[need]){$('#err').textContent='Vul minstens het eerste veld in.';return}
  $('#save').disabled=true;$('#err').textContent='Bezig met opslaan…';
  try{
@@ -912,7 +1083,8 @@ $('#f').addEventListener('submit',async e=>{
    if(k==='matches'){const fl=[...($('#x_fotos')?.files||[])],up=[];for(let i=0;i<fl.length;i++){$('#err').textContent=`Foto ${i+1} van ${fl.length} opladen…`;up.push(await upload(fl[i],false,1600))}if(cur.fotos||fl.length)o.fotos=[...(cur.fotos||[]),...up]}
    if(cur.pf){const fl=$('#x_foto')?.files?.[0];o[cur.pf]=fl?await upload(fl,k==='sponsors'):$('#x_nofoto')?.checked?'':cur.foto}
    if(k==='matches'&&id)o.opstelling=item(k,id)?.opstelling||[];
-   await db.doc(k+'/'+(id||newId())).set(o);
+   if(k==='seizoenen'){if(!/^\d{4}-\d{4}$/.test(o.seizoen.replace(/[–\/]/,'-'))){$('#err').textContent='Schrijf het seizoen als 2024-2025.';$('#save').disabled=false;return}o.seizoen=o.seizoen.replace(/[–\/]/,'-');if(!id&&(S.seizoenen||[]).some(x=>x.id===o.seizoen+'-'+o.team)){$('#err').textContent='Dit seizoen bestaat al voor deze ploeg: pas het bestaande aan.';$('#save').disabled=false;return}if(!id)o.bron='manueel'}
+   await db.doc(k+'/'+(id||(k==='seizoenen'?o.seizoen+'-'+o.team:newId()))).set(o);
   }
   close($('#dlg'));toast('Opgeslagen');
  }catch(x){$('#err').textContent=failMsg(x);$('#save').disabled=false}
@@ -984,8 +1156,8 @@ const start=d=>{d=d||{};if(d.edit)setEdit(true);if(d.dlg)openDlg(d.dlg.k,d.dlg.i
 render();
 h?.ready?h.ready(start):start(h?.data);
 
-const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status','schorsingen'];let sb=null,admin=false,session=null;
-async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(['sponsors','sync_status','schorsingen','beschikbaarheid'].includes(t)){S[t]=[];return}throw error}
+const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status','schorsingen','motm_uitslag','seizoenen'];let sb=null,admin=false,session=null;
+async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(['sponsors','sync_status','schorsingen','beschikbaarheid','motm_uitslag','seizoenen','aanmeldingen'].includes(t)){S[t]=[];return}throw error}
  if(t==='club')S.club=data[0]||{};else if(t==='teams')S.teams=Object.fromEntries(data.map(r=>[r.id,r]));else S[t]=data;}
 const clean=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=v===undefined?null:v;delete r.id;return r};
 const mkdb=()=>({doc:path=>{const[t,id0]=path.split('/'),id=t==='club'?1:id0;
@@ -995,7 +1167,7 @@ const mkassets=()=>({upload:async blob=>{const p=newId()+(blob.type==='image/png
 async function checkAdmin(){
  session=(await sb.auth.getSession()).data.session;admin=false;
  if(session){const{data}=await sb.from('admins').select('email').eq('email',String(session.user.email||'').toLowerCase());admin=!!data?.length;if(!admin)toast('Dit account heeft geen beheerrechten.')}
- db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);try{await load('players');if(admin)await load('beschikbaarheid');else S.beschikbaarheid=[];render()}catch(e){}
+ db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);try{await load('players');if(admin){await Promise.all([load('beschikbaarheid'),load('aanmeldingen')]);seasonSnap()}else{S.beschikbaarheid=[];S.aanmeldingen=[]}render()}catch(e){}
  $('#login').textContent=session?'Uitloggen':'Inloggen';if(!admin&&edit)setEdit(false);
 }
 $('#login').addEventListener('click',async()=>{if(!sb)return;if(session){await sb.auth.signOut();await checkAdmin();toast('Uitgelogd')}else{$('#aerr').textContent='';open('auth');setTimeout(()=>$('#ae').focus(),30)}});
