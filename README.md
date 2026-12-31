@@ -17,3 +17,5 @@ Website van The Magnificent 7 en The Magnificent 6.9: uitslagen, spelers, opstel
 
 1. In Supabase: Authentication → Users → Add user. Vul het e-mailadres en een wachtwoord in en vink "Auto confirm" aan.
 2. In de SQL Editor: `insert into admins(email) values (lower('naam@voorbeeld.be'));`
+
+
