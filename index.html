@@ -54,6 +54,7 @@ header{position:sticky}
 #menu a{display:flex;align-items:center;min-height:48px;padding:0 14px;border-radius:10px;text-decoration:none;font-weight:600}
 #menu a:hover{background:var(--card)}#menu a[aria-current]{background:var(--acc);color:#fff}
 @media(max-width:1280px){#mbtn{display:inline-flex;flex:0 1 auto;min-width:0;max-width:none}nav{display:none}header .wrap{flex-wrap:nowrap;gap:8px}body.editing header .wrap{flex-wrap:wrap}.crest{margin-right:auto}.crest img{height:34px}#login,#tog,#clubbtn{flex:none;padding:0 12px;font-size:15px}.ch h3{font-size:21px;white-space:nowrap}}
+body.navtight #mbtn{display:inline-flex;flex:0 1 auto;min-width:0;max-width:none}body.navtight nav{display:none}body.navtight .crest{margin-right:auto}
 #login{background:transparent;color:#fff;border:1px solid #ffffff60}
 #tog{background:#ffffff22;color:#fff;border:1px solid #ffffff60}
 body.editing #tog{background:var(--acc);border-color:#fff}
@@ -1168,7 +1169,11 @@ function render(){
  {const pm=$('#privmail');if(pm)pm.textContent=S.club.email?' via '+S.club.email:'';}
  $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():v==='archief'?archief():v==='sponsor'?sponsorPage():v==='lidgeld'?lidgeld():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
+ navFit();
 }
+// past het menu niet volledig in de balk (bv. ingelogd met extra knoppen), toon dan het uitklapmenu
+function navFit(){const b=document.body,n=$('#nav');b.classList.remove('navtight');if(innerWidth>1280&&n&&n.scrollWidth>n.clientWidth+2)b.classList.add('navtight')}
+addEventListener('resize',()=>{clearTimeout(navFit.t);navFit.t=setTimeout(navFit,120)});
 const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
 $('#mbtn').addEventListener('click',e=>{e.stopPropagation();menu($('#menu').hidden)});
 document.addEventListener('click',e=>{if(!e.target.closest('#menu,#mbtn'))menu(false)});
