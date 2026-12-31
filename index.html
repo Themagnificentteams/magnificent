@@ -351,6 +351,11 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 .spst{display:grid;grid-template-columns:1fr 1fr;gap:10px}.spst>div{background:#ffffff1a;border:1px solid #ffffff30;border-radius:14px;padding:14px;display:grid}.spst .num{font:800 40px/1 "Barlow Condensed",sans-serif}.spst .soc{grid-column:1/-1;justify-content:center}
 .spben{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}.spi2{font-size:30px;display:block;margin-bottom:6px}
 .spk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;align-items:start}.spkc{background:var(--bg);border-radius:16px;padding:20px;border-top:5px solid var(--acc);display:grid;gap:8px;position:relative}.spkc.hot{border:3px solid var(--acc);border-top-width:5px}.spkc h3{font-size:28px;margin:0}.spp{font:800 26px "Barlow Condensed",sans-serif;color:var(--acc);margin:0}.spkc ul{margin:0;padding-left:20px;display:grid;gap:4px}.spkc .rb{justify-self:start}
+.bdb{display:flex;flex-wrap:wrap;align-items:center;gap:10px;background:#ffd34d;color:#14201a;border-radius:14px;padding:10px 14px;margin:0 0 14px;font-size:17px}.bdb>span{flex:1 1 200px}.bdb .sm{color:#14201a;border-color:#14201a80}.bds{margin:10px 0 0;opacity:.9}
+.igs{display:flex;align-items:center;gap:10px}.igs span{flex:1;text-align:center;font-weight:700}.igs .sm{min-width:48px;min-height:44px;font-size:22px}
+.lgst .num{font-size:32px!important}.lgse{display:flex;align-items:center;gap:6px;font-size:14px}.lgse select{min-height:40px}
+.lgl{list-style:none;margin:0;padding:0;display:grid;gap:8px}.lgl li{display:grid;grid-template-columns:minmax(0,1fr) 92px 118px;gap:10px;align-items:center;background:var(--card);border-radius:12px;padding:10px 12px}.lgl li>div{display:grid;min-width:0}.lgl .c{color:var(--mute);font-size:13px}.lgl .mb{min-height:44px}.lgamt{min-height:44px;width:100%}.lgok{opacity:.8}
+@media(max-width:520px){.lgl li{grid-template-columns:96px minmax(0,1fr)}.lgl li>div{grid-column:1/-1}}
 #toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;display:none;z-index:30;max-width:90vw}
 </style>
 <div class="ov" id="dlg"><form class="panel" id="f" novalidate><h3 id="ft"></h3><div id="ff" style="display:grid;gap:12px"></div><p class="err" id="err"></p>
@@ -379,7 +384,7 @@ footer{background:var(--pitch);color:#fff;padding:22px 0;font-size:14px;white-sp
 <p>Geboortedatums worden niet openbaar getoond: bezoekers zien alleen de leeftijd. Alleen de beheerders van de club kunnen de gegevens aanpassen.</p>
 <p>We gebruiken geen advertenties en geen volgcookies. Wil je dat je foto of gegevens worden aangepast of verwijderd? Laat het weten aan het bestuur<span id="privmail"></span>.</p>
 <div class="acts"><button type="button" class="cancel" data-close>Sluiten</button></div></div></div>
-<div class="ov" id="ig"><div class="panel"><h3 id="igt">Instagram-post</h3><div class="igf"><button class="chip" data-igf="post" aria-pressed="true">Post (4:5)</button><button class="chip" data-igf="story" aria-pressed="false">Story (9:16)</button></div><canvas id="igc" class="igc"></canvas><p class="hint">Download de afbeelding en post ze op Instagram, Facebook of in WhatsApp.</p><div class="acts"><button class="cancel" data-close>Sluiten</button><button class="dark" id="igshare" hidden>Delen</button><button class="add" id="igdl">Downloaden</button></div></div></div>
+<div class="ov" id="ig"><div class="panel"><h3 id="igt">Instagram-post</h3><div class="igf" id="igk" hidden></div><div class="igf"><button class="chip" data-igf="post" aria-pressed="true">Post (4:5)</button><button class="chip" data-igf="story" aria-pressed="false">Story (9:16)</button></div><div id="igx" style="display:grid;gap:8px"></div><canvas id="igc" class="igc"></canvas><p class="hint">Download de afbeelding en post ze op Instagram, Facebook of in WhatsApp.</p><div class="acts"><button class="cancel" data-close>Sluiten</button><button class="dark" id="igshare" hidden>Delen</button><button class="add" id="igdl">Downloaden</button></div></div></div>
 <div class="ov" id="wd"><div class="panel" id="wdbody"></div></div>
 <div class="ov lbov" id="lb"><div class="lbw"><img id="lbimg" alt=""><div class="lbc"><button data-lbn="-1" aria-label="Vorige foto">‹</button><span id="lbn"></span><button data-lbn="1" aria-label="Volgende foto">›</button><button data-close aria-label="Sluiten">Sluiten</button></div></div></div>
 <div class="ov" id="prof"><div class="panel" id="profbody"></div></div>
@@ -435,7 +440,7 @@ const PL={Doelman:'Doelmannen',Verdediger:'Verdedigers',Middenvelder:'Middenveld
 const TEAMS=['t1','t2'],HASH={t1:'ploeg-1',t2:'ploeg-2'},DEF={t1:'The Magnificent 7',t2:'The Magnificent 6.9'};
 const SLOT=['Doelman','Linksachter','Centrale verdediger','Centrale verdediger','Rechtsachter','Linkermiddenvelder','Centrale middenvelder','Centrale middenvelder','Rechtermiddenvelder','Spits','Spits','Wissel 1','Wissel 2','Wissel 3','Wissel 4','Coach','Afgevaardigde'];
 const XY=[[160,405],[40,315],[120,315],[200,315],[280,315],[40,205],[120,205],[200,205],[280,205],[115,95],[205,95]];
-const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],motm_uitslag:[],aanmeldingen:[],seizoenen:[],sponsorpakketten:[],teams:{},club:{},msg:'Gegevens laden…'};
+const S={players:[],matches:[],news:[],events:[],sponsors:[],sync_status:[],schorsingen:[],beschikbaarheid:[],motm_uitslag:[],aanmeldingen:[],seizoenen:[],sponsorpakketten:[],lidgeld:[],teams:{},club:{},msg:'Gegevens laden…'};
 let db=null,assets=null,cur=null,lu=null,edit=false;
 const F={
  players:['speler',[['naam','Naam','text'],['nummer','Rugnummer','number'],['geboren','Geboortedatum','date'],['positie','Positie','select',POS],['team','Ploeg','teamsel'],['coach','Coach','checkbox'],['afgevaardigde','Afgevaardigde','checkbox'],['bestuur','Bestuur','checkbox'],['over','Over deze speler','textarea'],['foto','Foto','photo']]],
@@ -443,7 +448,7 @@ const F={
  news:['bericht',[['titel','Titel','text'],['datum','Datum','date'],['tekst','Bericht','textarea']]],
  events:['activiteit',[['titel','Titel','text'],['datum','Datum','date'],['tijd','Uur','time'],['soort','Soort','select',['Training','Activiteit','Vergadering','Andere']],['team','Ploeg','teamsel'],['plaats','Plaats','text'],['info','Meer info','textarea']]],
  team:['Ploeginfo',[['naam','Naam van de ploeg','text'],['kleur','Ploegkleur','color'],['over','Over de ploeg','textarea'],['training','Trainingen','textarea'],['terrein','Terrein en adres','textarea'],['contact','Contact','textarea']]],
- club:['Clubinfo',[['naam','Naam van de club (header, titel en voettekst)','text'],['kleur','Clubkleur','color'],['over','Voorstelling van de club (spelerspagina)','textarea'],['voet','Voettekst onderaan (leeg = clubnaam)','textarea'],['terrein','Terrein (naam)','text'],['adres','Adres van het terrein','textarea'],['contact','Contactpersoon','text'],['telefoon','Telefoon','text'],['email','E-mailadres','text'],['instagram','Instagram (link of @naam)','text'],['facebook','Facebook (link of paginanaam)','text'],['sponsor_intro','Tekst bovenaan de pagina Word sponsor (leeg = standaardtekst)','textarea']]],
+ club:['Clubinfo',[['naam','Naam van de club (header, titel en voettekst)','text'],['kleur','Clubkleur','color'],['over','Voorstelling van de club (spelerspagina)','textarea'],['voet','Voettekst onderaan (leeg = clubnaam)','textarea'],['terrein','Terrein (naam)','text'],['adres','Adres van het terrein','textarea'],['contact','Contactpersoon','text'],['telefoon','Telefoon','text'],['email','E-mailadres','text'],['instagram','Instagram (link of @naam)','text'],['facebook','Facebook (link of paginanaam)','text'],['sponsor_intro','Tekst bovenaan de pagina Word sponsor (leeg = standaardtekst)','textarea'],['lidgeld_bedrag','Lidgeld per speler per seizoen (€, alleen zichtbaar voor beheerders)','number'],['rekening','Rekeningnummer voor het lidgeld (IBAN)','text']]],
  sponsors:['sponsor',[['naam','Naam sponsor','text'],['url','Website (https://…)','text'],['volgorde','Volgorde (1 = eerst)','number'],['logo','Logo','photo']]],
  sponsorpakketten:['sponsorpakket',[['naam','Naam (bv. Brons, Zilver, Goud)','text'],['prijs','Prijs (bv. € 250 per seizoen)','text'],['voordelen','Wat krijgt de sponsor? (één voordeel per regel)','textarea'],['volgorde','Volgorde (1 = eerst)','number'],['uitgelicht','Uitlichten als populair','checkbox']]],
  seizoenen:['seizoen',[['seizoen','Seizoen (bv. 2024-2025)','text'],['team','Ploeg','teamsel'],['afdeling','Afdeling of reeks','text'],['positie','Eindpositie','number'],['punten','Punten','number'],['gespeeld','Gespeeld','number'],['w','Gewonnen','number'],['g','Gelijk','number'],['v','Verloren','number'],['dv','Doelpunten voor','number'],['dt','Doelpunten tegen','number'],['topschutters','Topschutters (bv. Jan Peeters (12), Tom Janssens (8))','textarea'],['notitie','Notitie (kampioen, beker, …)','textarea']]]
@@ -472,7 +477,7 @@ const seasonOf=d=>{const y=+String(d||'').slice(0,4),mo=+String(d||'').slice(5,7
 const curS=()=>{let mx='';for(const m of S.matches)if((m.datum||'')>mx)mx=m.datum;return seasonOf(mx||today())};
 const tmAll=t=>S.matches.filter(m=>m.team===t);
 const tm=t=>{const c=curS();return S.matches.filter(m=>m.team===t&&seasonOf(m.datum)===c)};
-const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h==='fotos'?'fotos':h==='archief'?'archief':h==='sponsor'?'sponsor':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
+const view=()=>{const h=location.hash.slice(1);return h==='ploeg-1'?'t1':h==='ploeg-2'?'t2':h==='spelers'?'spelers':h==='kalender'?'kalender':h==='klassement'?'klassement':h==='fotos'?'fotos':h==='archief'?'archief':h==='sponsor'?'sponsor':h==='lidgeld'?'lidgeld':h.startsWith('mijn-')?'mijn':h==='mijn'?'mijn':'home'};
 const isTeam=v=>v==='t1'||v==='t2';
 let fil='';
 const isColor=c=>/^#[0-9a-f]{6}$/i.test(c||'');
@@ -498,6 +503,7 @@ function pitch(arr,pre){
 const grow=(n,a)=>`<div class="gr"><input class="gn" list="dlp" value="${esc(n)}" placeholder="Naam speler" aria-label="Naam doelpuntenmaker"><input class="ga" type="number" min="1" inputmode="numeric" value="${esc(a||1)}" aria-label="Aantal doelpunten"><button type="button" class="sm" data-delgoal aria-label="Verwijderen">×</button></div>`;
 function gcount(){const el=$('#gcount');if(!el)return;const n=[...document.querySelectorAll('#goals .gr')].reduce((s,r)=>s+(r.querySelector('.gn').value.trim()?Math.max(1,parseInt(r.querySelector('.ga').value)||1):0),0),v=$('#x_voor')?.value;el.textContent=v!==''&&v!=null?`${n} van ${v} doelpunten ingevuld`:(n?`${n} doelpunten ingevuld`:'')}
 document.addEventListener('input',e=>{if(e.target.closest('#ff'))gcount()});
+document.addEventListener('change',e=>{if(e.target.id==='igmonth'){IGS.month=e.target.value;igDraw()}if(e.target.id==='lgse'){LGS=e.target.value;render()}const la=e.target.closest('[data-lgamt]');if(la){const v=la.value===''?null:Math.max(0,+la.value);lgSave(la.dataset.lgamt,{bedrag:v})}});
 const BALL='<svg class="ball" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><defs><clipPath id="bclip"><circle cx="12" cy="12" r="10.8"/></clipPath></defs><circle cx="12" cy="12" r="11" fill="#fff"/><g clip-path="url(#bclip)" fill="#1b1b1b"><polygon points="12.00,8.10 15.71,10.79 14.29,15.16 9.71,15.16 8.29,10.79"/><polygon points="12.00,3.50 9.24,1.50 10.30,-1.75 13.70,-1.75 14.76,1.50"/><polygon points="20.08,9.37 21.14,6.13 24.55,6.13 25.60,9.37 22.84,11.38"/><polygon points="17.00,18.88 20.41,18.88 21.46,22.12 18.70,24.12 15.94,22.12"/><polygon points="7.00,18.88 8.06,22.12 5.30,24.12 2.54,22.12 3.59,18.88"/><polygon points="3.92,9.37 1.16,11.38 -1.60,9.37 -0.55,6.13 2.86,6.13"/></g><path d="M12.00 8.10L12.00 3.40 M15.71 10.79L20.18 9.34 M14.29 15.16L17.05 18.96 M9.71 15.16L6.95 18.96 M8.29 10.79L3.82 9.34" stroke="#1b1b1b" stroke-width="1.1" fill="none"/><circle cx="12" cy="12" r="11" fill="none" stroke="#1b1b1b" stroke-width="1.3"/></svg>';
 const scl=m=>(m.doelpunten||[]).filter(g=>g&&g.naam).map(g=>`<em>${esc(g.naam)}</em>${(+g.aantal||1)>1?` <b class="x">${+g.aantal}×</b>`:''}`).join('<span class="sep">, </span>');
 function scorers(t){const map={};tm(t).forEach(m=>(m.doelpunten||[]).forEach(g=>{const n=String(g?.naam||'').trim();if(!n)return;const k=n.toLowerCase();(map[k]=map[k]||{naam:n,g:0,w:0}).g+=(+g.aantal||1);map[k].w++}));return Object.values(map).sort((a,b)=>b.g-a.g||a.naam.localeCompare(b.naam,'nl'))}
@@ -583,7 +589,7 @@ function home(){
  const upc=t=>tm(t).filter(m=>!played(m)&&(m.datum||'')>=td).sort((a,b)=>((a.datum||'')+(a.tijd||'')).localeCompare((b.datum||'')+(b.tijd||''))).slice(0,3);
  const news=[...S.news].sort((a,b)=>(b.datum||'').localeCompare(a.datum||'')).slice(0,3);
  const hd=(t,extra='')=>`<h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a>${extra}</h3>`;
- return `<section class="hero"><div class="wrap">${liveBanner()}<p class="kick">Laatste uitslagen</p><h1>${esc(cname())}</h1>
+ return `<section class="hero"><div class="wrap">${liveBanner()}${bdayBanner()}<p class="kick">Laatste uitslagen</p><h1>${esc(cname())}</h1>
  <div class="two">${TEAMS.map(t=>board(playedDesc(t)[0],tname(t),`${kLine(t)}<a class="go" href="#${HASH[t]}">Naar ${esc(tname(t))} →</a>`,t)).join('')}</div>${note()}${msg()}</div></section>
 
  <section class="s"><div class="wrap"><div class="top"><h2>Volgende wedstrijden</h2><a class="more" href="#kalender">Volledige kalender →</a></div>
@@ -614,7 +620,7 @@ function team(t){
  const rows=[['Over de ploeg',T.over],['Trainingen',T.training],['Terrein',T.terrein],['Contact',T.contact]].filter(r=>has(r[1]));
  return `<section class="hero"><div class="wrap">${liveBanner(t)}</div><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
- <div class="hbt">${meldBtn()}<button class="sm" data-agenda>📅 In je agenda</button></div><div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${note()}${msg()}</div>
+ ${bdayBanner(t)}<div class="hbt">${meldBtn()}<button class="sm" data-agenda>📅 In je agenda</button></div><div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${bdaySoon(t)}${note()}${msg()}</div>
  <div class="pw">${pitch(feat?.opstelling,'h')}${withL(feat)?benchHTML(feat.opstelling):''}${sponsorBar()}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc" data-prof="${esc(x.id)}">${avHTML(x)}<div>${isStaf(x)||warnB(x)?`<span class="rbs rbi">${warnB(x)}${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
@@ -713,7 +719,7 @@ async function syncNu(btn){if(!CFG.url)return;btn.disabled=true;btn.textContent=
 function openProf(id){const p=S.players.find(x=>x.id===id);if(!p)return;const teams=p.team==='beide'?TEAMS:isTeam(p.team)?[p.team]:[];
  const st=t=>{let basis=0,wissel=0,goals=0,y=0,r=0;const gl=[];tm(t).forEach(m=>{const i=played(m)?(m.opstelling||[]).slice(0,15).indexOf(p.id):-1;if(i>-1)i<11?basis++:wissel++;(m.doelpunten||[]).forEach(g=>{if(nn(g.naam)===nn(p.naam)){goals+=(+g.aantal||1);gl.push([m,+g.aantal||1])}});(m.kaarten||[]).forEach(k=>{if(nn(k.naam)===nn(p.naam))k.kleur==='rood'?r++:y++})});return{basis,wissel,goals,y,r,gl}};
  const sp=susp(p),a=pAge(p);
- $('#profbody').innerHTML=`<div class="prh"><div class="prp">${p.foto?`<img src="${esc(src(p.foto))}" alt="">`:`<span>${esc(p.nummer||'?')}</span>`}</div><div><div class="rbs rbi">${warnB(p)}${rolB(p)}</div><h3>${esc(p.naam)}</h3><p class="c">${[has(p.nummer)?'#'+esc(p.nummer):'',esc(p.positie||''),a!==null?a+' jaar':''].filter(Boolean).join(' · ')}</p><p class="c">${teams.map(t=>`<span class="tt">${logo(t)}${esc(tname(t))}</span>`).join(' ')}</p></div></div>
+ $('#profbody').innerHTML=`<div class="prh"><div class="prp">${p.foto?`<img src="${esc(src(p.foto))}" alt="">`:`<span>${esc(p.nummer||'?')}</span>`}</div><div><div class="rbs rbi">${warnB(p)}${rolB(p)}</div><h3>${esc(p.naam)}</h3><p class="c">${[has(p.nummer)?'#'+esc(p.nummer):'',esc(p.positie||''),a!==null?a+' jaar':'',bday(p)?'🎂 '+esc(bdayTxt(bday(p))):''].filter(Boolean).join(' · ')}</p><p class="c">${teams.map(t=>`<span class="tt">${logo(t)}${esc(tname(t))}</span>`).join(' ')}</p></div></div>
  ${p.over?`<p class="pre">${esc(p.over)}</p>`:''}${sp?`<p class="schb"><span class="rb rb-s">Geschorst</span> ${esc(sp.info||'')}</p>`:''}
  ${teams.map(t=>{const x=st(t);return `<div class="pst"><h4>${teams.length>1?esc(tname(t)):'Dit seizoen'}</h4><div class="stats ps5">${[[x.basis+x.wissel,'Gespeeld'],[x.goals,'Goals'],[motmCount(p.id,tm(t)),'Man v/d match'],[x.y,'Geel'],[x.r,'Rood']].map(q=>`<div><span class="num">${q[0]}</span><span>${q[1]}</span></div>`).join('')}</div>${x.basis+x.wissel?`<p class="c">${x.basis}× basis, ${x.wissel}× wissel</p>`:''}${x.gl.length?`<ul class="pgl">${x.gl.map(([m,n])=>`<li><span class="c">${esc(fmt(m.datum))}</span> ${esc(sides(m)[0])} – ${esc(sides(m)[1])}${n>1?` <b>${n}×</b>`:''}</li>`).join('')}</ul>`:''}</div>`}).join('')||'<p class="c">Nog niet aan een ploeg gekoppeld.</p>'}
  <div class="acts">${isAdm()?`<button class="dark" data-k="players" data-id="${esc(p.id)}">Bewerken</button>`:''}<button class="cancel" data-close>Sluiten</button></div>`;
@@ -775,7 +781,7 @@ function pvHTML(m){const t=m.team,ok=kTeam(t),ek=oppK(m),hh=h2h(m),us=tname(t),t
  ${isAdm()?`<button class="sm" data-ig="${esc(m.id)}">Instagram-post maken</button>`:''}</div>`}
 
 // ---------- Instagram-posts ----------
-let IGS={id:null,fmt:'post'};
+let IGS={kind:'match',id:null,fmt:'post'};
 function igFit(c,text,w,size,max,fam){let s2=size;c.font=`${w} ${s2}px ${fam}`;while(c.measureText(text).width>max&&s2>24){s2-=2;c.font=`${w} ${s2}px ${fam}`}return s2}
 function igWrap(c,text,max){const w=String(text).split(' '),out=[];let line='';for(const x of w){const t=line?line+' '+x:x;if(c.measureText(t).width>max&&line){out.push(line);line=x}else line=t}if(line)out.push(line);return out}
 const igImg=(u,co)=>new Promise(r=>{if(!u)return r(null);const im=new Image();if(co)im.crossOrigin='anonymous';im.onload=()=>r(im);im.onerror=()=>r(null);im.src=u});
@@ -822,10 +828,7 @@ async function igAnn(c,m,W,H){const BC='"Barlow Condensed", Impact, sans-serif',
   c.fillStyle='#fff';const lh=fs+6,st=bt+50+(bh-50-ls.length*lh)/2+fs*.82;ls.slice(0,2).forEach((l,i)=>c.fillText(l,W/2,st+i*lh))}
  else{c.fillStyle='#fff';c.font=`800 64px ${BC}`;c.fillText('KOM SUPPORTEREN!',W/2,bt+bh/2+22)}
  c.textAlign='center';c.font=`600 28px ${BA}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-42)}
-async function igDraw(){const m=S.matches.find(x=>x.id===IGS.id);if(!m)return;const cv=$('#igc'),W=1080,H=IGS.fmt==='story'?1920:1350,y0=(H-1350)/2;cv.width=W;cv.height=H;const c=cv.getContext('2d');
- try{await Promise.all([document.fonts.load('800 100px "Barlow Condensed"'),document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('600 36px Barlow'),document.fonts.load('italic 400 34px Barlow')])}catch(e){}
- const shareBtn=()=>{$('#igshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([new Blob()],'x.png',{type:'image/png'})]}))};
- if(!played(m)){await igAnn(c,m,W,H);shareBtn();return}
+async function igMatch(c,m,W,H){const y0=(H-1350)/2;
  const BC='"Barlow Condensed", Impact, sans-serif',BA='Barlow, system-ui, sans-serif';
  c.fillStyle='#1d6a3a';c.fillRect(0,0,W,H);for(let x=0;x<W;x+=135)if((x/135)%2){c.fillStyle='rgba(255,255,255,.045)';c.fillRect(x,0,135,H)}
  const g=c.createLinearGradient(0,H*.55,0,H);g.addColorStop(0,'rgba(6,26,14,0)');g.addColorStop(1,'rgba(6,26,14,.85)');c.fillStyle=g;c.fillRect(0,0,W,H);
@@ -841,10 +844,155 @@ async function igDraw(){const m=S.matches.find(x=>x.id===IGS.id);if(!m)return;co
  let yy=y0+1040;if(gl.length){c.font=`700 34px ${BC}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText('DOELPUNTEN',W/2,yy);yy+=48;c.font=`italic 400 36px ${BA}`;c.fillStyle='#fff';igWrap(c,gl.join(', '),900).slice(0,S.sponsors.some(x=>x.logo)?2:3).forEach(l=>{c.fillText(l,W/2,yy);yy+=46})}
  c.font=`600 32px ${BA}`;c.fillStyle='rgba(255,255,255,.8)';c.fillText(`${fmtY(m.datum)}${m.thuis?' · Thuis':' · Uit'}`,W/2,y0+985);
  await igSponsors(c,W,H);
- c.textAlign='center';c.font=`600 30px ${BA}`;c.fillStyle='rgba(255,255,255,.85)';c.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-42);
- shareBtn()}
-function openIg(id){const m=S.matches.find(x=>x.id===id);if(!m)return;IGS={id,fmt:IGS.fmt||'post'};$('#igt').textContent=played(m)?'Instagram-post: uitslag':'Instagram-post: aankondiging';document.querySelectorAll('[data-igf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.igf===IGS.fmt));open('ig');igDraw()}
-const igName=()=>{const m=S.matches.find(x=>x.id===IGS.id);return `${played(m)?'uitslag':'wedstrijd'}-${m.datum}-${String(m.tegenstander).toLowerCase().replace(/[^a-z0-9]+/g,'-')}${IGS.fmt==='story'?'-story':''}.png`};
+ c.textAlign='center';c.font=`600 30px ${BA}`;c.fillStyle='rgba(255,255,255,.85)';c.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-42)}
+// ---------- Extra Instagram-posts ----------
+const IGBC='"Barlow Condensed", Impact, sans-serif',IGBA='Barlow, system-ui, sans-serif';
+async function igFonts(){try{await Promise.all([document.fonts.load('800 100px "Barlow Condensed"'),document.fonts.load('700 40px "Barlow Condensed"'),document.fonts.load('600 36px Barlow'),document.fonts.load('italic 400 34px Barlow')])}catch(e){}}
+function igBg(c,W,H,y0,hue){const g=c.createRadialGradient(W/2,y0+330,60,W/2,y0+560,H*.8);g.addColorStop(0,hue||'#1f6e3e');g.addColorStop(1,'#071510');c.fillStyle=g;c.fillRect(0,0,W,H)}
+function igHead(c,W,y0,title,sub){c.textAlign='center';igFit(c,cname().toUpperCase(),700,34,900,IGBC);c.fillStyle='#bff0d0';c.fillText(cname().toUpperCase(),W/2,y0+68);c.fillStyle='#fff';igFit(c,title,800,84,980,IGBC);c.fillText(title,W/2,y0+150);if(sub){c.fillStyle='rgba(255,255,255,.75)';igFit(c,sub,600,32,960,IGBA);c.fillText(sub,W/2,y0+198)}}
+function igFoot(c,W,H){c.textAlign='center';c.font=`600 28px ${IGBA}`;c.fillStyle='rgba(255,255,255,.75)';c.fillText(location.host+location.pathname.replace(/\/$/,''),W/2,H-42)}
+async function igPlayer(c,p,cx,cy,d,ring){const img=p&&p.foto?await igImg(src(p.foto),/^https:/.test(src(p.foto))):null;
+ c.save();c.beginPath();c.arc(cx,cy,d/2,0,Math.PI*2);c.closePath();c.fillStyle='#e9f3ec';c.fill();c.clip();
+ if(img){const s=Math.max(d/img.width,d/img.height);c.drawImage(img,cx-img.width*s/2,cy-img.height*s/2.6,img.width*s,img.height*s)}
+ else{c.fillStyle='#1d6a3a';c.fillRect(cx-d/2,cy-d/2,d,d);c.fillStyle='#fff';c.textAlign='center';c.font=`800 ${Math.round(d*.38)}px ${IGBC}`;c.fillText(p?(has(p.nummer)&&d<140?String(p.nummer):ini(p.naam)):'?',cx,cy+d*.13)}
+ c.restore();if(ring){c.strokeStyle=ring;c.lineWidth=Math.max(4,d*.035);c.beginPath();c.arc(cx,cy,d/2,0,Math.PI*2);c.stroke()}}
+function igStar(c,cx,cy,r,col){c.fillStyle=col||'#ffd34d';c.beginPath();for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5,rr=i%2?r*.45:r;c.lineTo(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr)}c.closePath();c.fill()}
+function igConfetti(c,W,H,n){const cols=['#ffd34d','#1fa055','#ffffff','#d71920','#7fd3a0'];let s=7;const r=()=>{s=(s*9301+49297)%233280;return s/233280};for(let i=0;i<n;i++){c.fillStyle=cols[i%cols.length];c.save();c.translate(r()*W,r()*H);c.rotate(r()*Math.PI);c.globalAlpha=.55+r()*.45;c.fillRect(-9,-4,18,8);c.restore()}c.globalAlpha=1}
+const pById=id=>S.players.find(p=>p.id===id);
+const resLine=m=>{const[a,b,x,y]=sides(m);return `${a} ${x}–${y} ${b}`};
+
+// Opstelling
+async function igLineup(c,m,W,H){const story=H>1350,y0=story?260:0,ar=m.opstelling||[];igBg(c,W,H,y0);
+ const d=new Date((m.datum||'')+'T12:00'),dl=isNaN(d)?'':d.toLocaleDateString('nl-BE',{weekday:'short',day:'numeric',month:'short'});
+ igHead(c,W,y0,'OPSTELLING',`${sides(m)[0]} – ${sides(m)[1]} · ${dl}${m.tijd?' · '+m.tijd:''}`);
+ const s=story?2.6:1.95,fw=320*s,fh=450*s,fx=(W-fw)/2,fy=y0+230;
+ c.fillStyle='#1d6a3a';c.fillRect(fx,fy,fw,fh);for(let i=0;i<9;i++)if(i%2){c.fillStyle='rgba(255,255,255,.05)';c.fillRect(fx,fy+i*fh/9,fw,fh/9)}
+ c.strokeStyle='rgba(255,255,255,.75)';c.lineWidth=4;c.strokeRect(fx,fy,fw,fh);c.beginPath();c.moveTo(fx,fy+fh/2);c.lineTo(fx+fw,fy+fh/2);c.stroke();c.beginPath();c.arc(W/2,fy+fh/2,45*s,0,Math.PI*2);c.stroke();
+ c.strokeRect(W/2-90*s,fy,180*s,60*s);c.strokeRect(W/2-90*s,fy+fh-60*s,180*s,60*s);
+ for(let i=0;i<11;i++){const p=pById(ar[i]),[x,y]=XY[i],cx=fx+x*s,cy=fy+y*s,dd=story?120:92;
+  if(!p){c.setLineDash([8,8]);c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(cx,cy,dd/2,0,Math.PI*2);c.stroke();c.setLineDash([]);continue}
+  await igPlayer(c,p,cx,cy,dd,'#fff');c.textAlign='center';c.font=`800 ${story?34:28}px ${IGBC}`;const nm=short(p.naam).toUpperCase(),tw=c.measureText(nm).width+18;
+  c.fillStyle='rgba(0,0,0,.6)';c.beginPath();c.roundRect(cx-tw/2,cy+dd/2+6,tw,story?42:36,8);c.fill();c.fillStyle='#fff';c.fillText(nm,cx,cy+dd/2+(story?38:32))}
+ const bank=ar.slice(11,15).map(pById).filter(Boolean).map(p=>p.naam),co=pById(ar[15]),af=pById(ar[16]);let ty=fy+fh+(story?70:52);
+ c.textAlign='center';c.fillStyle='#fff';c.font=`600 ${story?34:28}px ${IGBA}`;
+ if(bank.length){const t='Wissels: '+bank.join(', ');igWrap(c,t,960).slice(0,2).forEach(l=>{c.fillText(l,W/2,ty);ty+=story?44:36})}
+ const st=[co&&'Coach: '+co.naam,af&&'Afgevaardigde: '+af.naam].filter(Boolean).join(' · ');if(st){c.fillStyle='rgba(255,255,255,.8)';igFit(c,st,600,story?32:26,960,IGBA);c.fillText(st,W/2,ty)}
+ await igSponsors(c,W,H);igFoot(c,W,H)}
+
+// Man van de match
+async function igMotmPost(c,m,W,H){const story=H>1350,y0=story?280:0,w=motmOf(m);igBg(c,W,H,y0,'#2a6a3c');igConfetti(c,W,y0+700,40);
+ igHead(c,W,y0,'MAN VAN DE MATCH',resLine(m)+' · '+fmt(m.datum));
+ const ps=(w?w.ids:[]).map(pById).filter(Boolean),cy=y0+500;
+ if(!ps.length){c.fillStyle='#fff';c.font=`600 40px ${IGBA}`;c.fillText('Nog geen stemmen',W/2,cy);await igSponsors(c,W,H);igFoot(c,W,H);return}
+ if(ps.length===1){await igPlayer(c,ps[0],W/2,cy,380,'#ffd34d');igStar(c,W/2+150,cy-150,56)}
+ else{const n=Math.min(ps.length,3),gap=W/(n+1);for(let i=0;i<n;i++){await igPlayer(c,ps[i],gap*(i+1),cy,260,'#ffd34d')}igStar(c,W/2,cy-170,48)}
+ c.fillStyle='#fff';c.textAlign='center';const nm=ps.map(p=>p.naam.toUpperCase()).join(' & ');igFit(c,nm,800,96,980,IGBC);c.fillText(nm,W/2,cy+300);
+ c.fillStyle='#ffd34d';c.font=`700 40px ${IGBC}`;c.fillText(`${w.n} ${w.n===1?'STEM':'STEMMEN'} VAN DE SPELERS`,W/2,cy+360);
+ await igSponsors(c,W,H);igFoot(c,W,H)}
+
+// Topschutter van de maand
+const realName=n=>(S.players.find(p=>nn(p.naam)===nn(n))||{}).naam||n;
+function monthGoals(t,ym){const map={};tmAll(t).filter(m=>(m.datum||'').slice(0,7)===ym).forEach(m=>(m.doelpunten||[]).forEach(g=>{const n=String(g?.naam||'').trim();if(!n)return;const k=nn(n);(map[k]=map[k]||{naam:n,g:0}).g+=(+g.aantal||1)}));return Object.values(map).map(x=>({...x,naam:realName(x.naam)})).sort((a,b)=>b.g-a.g||a.naam.localeCompare(b.naam,'nl'))}
+async function igTop(c,W,H){const story=H>1350,y0=story?280:0,t=IGS.team,ym=IGS.month,l=monthGoals(t,ym);igBg(c,W,H,y0);
+ const mn=new Date(ym+'-15T12:00').toLocaleDateString('nl-BE',{month:'long',year:'numeric'}).toUpperCase();
+ igHead(c,W,y0,'TOPSCHUTTER VAN '+mn.split(' ')[0],tname(t));
+ if(!l.length){c.fillStyle='#fff';c.font=`600 40px ${IGBA}`;c.fillText('Geen doelpunten deze maand',W/2,y0+500);await igSponsors(c,W,H);igFoot(c,W,H);return}
+ const top=l.filter(x=>x.g===l[0].g),ps=top.map(x=>S.players.find(p=>nn(p.naam)===nn(x.naam))||{naam:x.naam}),cy=y0+470;
+ if(ps.length===1)await igPlayer(c,ps[0],W/2,cy,340,'#ffd34d');else{const n=Math.min(ps.length,3),gap=W/(n+1);for(let i=0;i<n;i++)await igPlayer(c,ps[i],gap*(i+1),cy,240,'#ffd34d')}
+ c.textAlign='center';c.fillStyle='#fff';const nm=top.map(x=>x.naam.toUpperCase()).join(' & ');igFit(c,nm,800,88,980,IGBC);c.fillText(nm,W/2,cy+260);
+ c.fillStyle='#ffd34d';c.font=`800 64px ${IGBC}`;c.fillText(`${l[0].g} ${l[0].g===1?'DOELPUNT':'DOELPUNTEN'}`,W/2,cy+335);
+ const rest=l.filter(x=>x.g<l[0].g).slice(0,4);let ry=cy+410;c.font=`600 34px ${IGBA}`;c.fillStyle='rgba(255,255,255,.85)';
+ rest.forEach((x,i)=>{c.fillText(`${top.length+i+1}. ${x.naam} · ${x.g}`,W/2,ry);ry+=46});
+ await igSponsors(c,W,H);igFoot(c,W,H)}
+
+// Verjaardag
+async function igJarig(c,W,H){const story=H>1350,y0=story?280:0,p=pById(IGS.pid);igBg(c,W,H,y0,'#2b7a49');igConfetti(c,W,H,90);if(!p)return;
+ c.textAlign='center';igFit(c,cname().toUpperCase(),700,34,900,IGBC);c.fillStyle='#bff0d0';c.fillText(cname().toUpperCase(),W/2,y0+80);
+ c.fillStyle='#ffd34d';c.font=`800 92px ${IGBC}`;c.fillText('GELUKKIGE',W/2,y0+200);c.fillText('VERJAARDAG',W/2,y0+290);
+ await igPlayer(c,p,W/2,y0+560,400,'#ffd34d');c.fillStyle='#fff';igFit(c,p.naam.toUpperCase(),800,96,980,IGBC);c.fillText(p.naam.toUpperCase(),W/2,y0+860);
+ c.font=`600 34px ${IGBA}`;c.fillStyle='rgba(255,255,255,.9)';const tt=p.team==='beide'?TEAMS.map(tname).join(' en '):tname(p.team);igWrap(c,`Een fantastische dag gewenst van iedereen bij ${tt}! 🎉`,900).slice(0,2).forEach((l,i)=>c.fillText(l,W/2,y0+925+i*44));
+ await igSponsors(c,W,H);igFoot(c,W,H)}
+
+// Seizoen-Wrapped
+function wrapData(t,se){const ms=S.matches.filter(m=>m.team===t&&seasonOf(m.datum)===se&&played(m)).sort((a,b)=>(a.datum||'').localeCompare(b.datum||''));
+ const c={W:0,G:0,V:0};let gv=0,gt=0;ms.forEach(m=>{c[res(m)]++;gv+=+m.voor;gt+=+m.tegen});
+ const row=(S.seizoenen||[]).find(x=>x.seizoen===se&&x.team===t),k=se===curS()?kTeam(t):null;
+ const sc={};ms.forEach(m=>(m.doelpunten||[]).forEach(g=>{const n=String(g?.naam||'').trim();if(n){const kk=nn(n);(sc[kk]=sc[kk]||{naam:n,g:0}).g+=(+g.aantal||1)}}));let scl=Object.values(sc).map(x=>({...x,naam:realName(x.naam)})).sort((a,b)=>b.g-a.g);if(!scl.length&&row)scl=parseTop(row.topschutters).sort((a,b)=>b.g-a.g);
+ const ap={};ms.forEach(m=>(m.opstelling||[]).slice(0,15).forEach(id=>{if(id)ap[id]=(ap[id]||0)+1}));const apl=Object.entries(ap).map(([id,n])=>({p:pById(id),n})).filter(x=>x.p).sort((a,b)=>b.n-a.n);
+ const mm={};ms.forEach(m=>{const w=motmOf(m);if(w&&!w.open)w.ids.forEach(id=>mm[id]=(mm[id]||0)+1)});const mml=Object.entries(mm).map(([id,n])=>({p:pById(id),n})).filter(x=>x.p).sort((a,b)=>b.n-a.n);
+ const win=[...ms].sort((a,b)=>(b.voor-b.tegen)-(a.voor-a.tegen)||b.voor-a.voor)[0];
+ let cu=0,bu=0;ms.forEach(m=>{cu=res(m)==='V'?0:cu+1;bu=Math.max(bu,cu)});
+ return{ms,c,gv,gt,pos:k?k.rij.pos:row?.positie,afd:k?afd(k.afd.naam):row?.afdeling,pt:k?k.rij.pt:row?.punten,scl,apl,mml,win:win&&win.voor>win.tegen?win:null,bu}}
+const WRAP=['Intro','Cijfers','Topschutter','IJzeren man','Grootste zege','Man van het seizoen','Bedankt'];
+async function igWrapped(c,W,H){const story=H>1350,y0=story?280:0,t=IGS.team,se=IGS.season,D=wrapData(t,se),i=IGS.slide,cols=['#1f6e3e','#22573f','#5b3a8a','#1e4d7a','#8a4b1f','#7a6a1e','#1f6e3e'];
+ igBg(c,W,H,y0,cols[i]);const seT=se.replace('-','–'),big=(txt,y,sz,col)=>{c.fillStyle=col||'#fff';igFit(c,txt,800,sz,980,IGBC);c.fillText(txt,W/2,y)},sm=(txt,y,col)=>{c.fillStyle=col||'rgba(255,255,255,.85)';c.font=`600 36px ${IGBA}`;igWrap(c,txt,940).slice(0,2).forEach((l,j)=>c.fillText(l,W/2,y+j*46))};
+ c.textAlign='center';c.font=`700 30px ${IGBC}`;c.fillStyle='rgba(255,255,255,.7)';c.fillText(`${tname(t).toUpperCase()} · SEIZOEN ${seT} · ${i+1}/${WRAP.length}`,W/2,y0+60);
+ if(i===0){igConfetti(c,W,H,50);const img=await igImg(LOGO[t]);if(img){const lh=380,lw=img.width*lh/img.height;c.drawImage(img,W/2-lw/2,y0+170,lw,lh)}big('SEIZOEN '+seT,y0+670,104);big('WRAPPED',y0+830,160,'#ffd34d');sm('Swipe voor de hoogtepunten van ons seizoen →',y0+915)}
+ else if(i===1){big('HET SEIZOEN IN CIJFERS',y0+170,80);const cells=[[D.ms.length,'gespeeld'],[D.c.W,'gewonnen'],[D.c.G,'gelijk'],[D.c.V,'verloren'],[D.gv,'gescoord'],[D.gt,'tegen']];
+  cells.forEach(([n,l],j)=>{const cx=W/2+((j%3)-1)*320,cy=y0+330+Math.floor(j/3)*250;c.fillStyle='rgba(255,255,255,.1)';c.beginPath();c.roundRect(cx-145,cy-90,290,210,24);c.fill();c.fillStyle=j===1?'#7fe3a5':j===4?'#ffd34d':'#fff';c.font=`800 110px ${IGBC}`;c.fillText(String(n),cx,cy+40);c.fillStyle='rgba(255,255,255,.8)';c.font=`700 34px ${IGBC}`;c.fillText(l.toUpperCase(),cx,cy+90)});
+  if(D.pos){big(`${D.pos}E PLAATS${D.pt!=null?' · '+D.pt+' PUNTEN':''}`,y0+880,72,'#ffd34d');if(D.afd)sm(D.afd,y0+935)}else if(D.bu>1)sm(`Langste reeks zonder verlies: ${D.bu} wedstrijden`,y0+880)}
+ else if(i===2){big('TOPSCHUTTER',y0+170,96,'#ffd34d');const x=D.scl[0];if(!x){sm('Nog geen doelpuntenmakers',y0+500)}else{const p=S.players.find(q=>nn(q.naam)===nn(x.naam))||{naam:x.naam};await igPlayer(c,p,W/2,y0+430,340,'#ffd34d');big(x.naam.toUpperCase(),y0+680,92);big(`${x.g} ${x.g===1?'DOELPUNT':'DOELPUNTEN'}`,y0+760,64,'#ffd34d');
+  D.scl.slice(1,4).forEach((s2,j)=>sm(`${j+2}. ${s2.naam} · ${s2.g}`,y0+840+j*48))}}
+ else if(i===3){big('IJZEREN MAN',y0+170,96,'#ffd34d');sm('Meeste wedstrijden in de opstelling',y0+220);const x=D.apl[0];if(!x){sm('Nog geen opstellingen ingevuld',y0+500)}else{await igPlayer(c,x.p,W/2,y0+470,340,'#ffd34d');big(x.p.naam.toUpperCase(),y0+720,92);big(`${x.n} ${x.n===1?'WEDSTRIJD':'WEDSTRIJDEN'}`,y0+800,64,'#ffd34d');D.apl.slice(1,3).forEach((s2,j)=>sm(`${j+2}. ${s2.p.naam} · ${s2.n}`,y0+880+j*48))}}
+ else if(i===4){big('GROOTSTE ZEGE',y0+170,96,'#ffd34d');const m=D.win;if(!m){sm('Volgend seizoen komt ze eraan!',y0+500)}else{const[a,b,x,y]=sides(m);big(`${x}–${y}`,y0+520,300);big(a.toUpperCase(),y0+640,60);sm('tegen',y0+690);big(b.toUpperCase(),y0+760,60);sm(fmtY(m.datum),y0+830)}}
+ else if(i===5){big('MAN VAN HET SEIZOEN',y0+170,90,'#ffd34d');const x=D.mml[0];if(!x){sm('Volgend seizoen stemmen de spelers na elke wedstrijd',y0+500)}else{await igPlayer(c,x.p,W/2,y0+460,360,'#ffd34d');igStar(c,W/2+140,y0+310,54);big(x.p.naam.toUpperCase(),y0+720,92);big(`${x.n}× MAN VAN DE MATCH`,y0+800,60,'#ffd34d')}}
+ else{igConfetti(c,W,H,60);big('BEDANKT!',y0+300,170,'#ffd34d');sm('Aan alle spelers, supporters, vrijwilligers en sponsors. Op naar volgend seizoen! 💚',y0+420);const img=await igImg(LOGO[t]);if(img){const lh=300,lw=img.width*lh/img.height;c.drawImage(img,W/2-lw/2,y0+520,lw,lh)}}
+ await igSponsors(c,W,H);igFoot(c,W,H)}
+
+async function igDraw(){const cv=$('#igc'),W=1080,H=IGS.fmt==='story'?1920:1350;cv.width=W;cv.height=H;const c=cv.getContext('2d');await igFonts();
+ const m=S.matches.find(x=>x.id===IGS.id),k=IGS.kind;
+ if(k==='lineup'&&m)await igLineup(c,m,W,H);else if(k==='motm'&&m)await igMotmPost(c,m,W,H);else if(k==='top')await igTop(c,W,H);else if(k==='jarig')await igJarig(c,W,H);else if(k==='wrapped')await igWrapped(c,W,H);else if(m){if(!played(m))await igAnn(c,m,W,H);else await igMatch(c,m,W,H)}
+ $('#igshare').hidden=!(navigator.canShare&&navigator.canShare({files:[new File([new Blob()],'x.png',{type:'image/png'})]}))}
+function igOpen(o,title,kinds,extra){IGS={fmt:IGS.fmt||'post',...o};$('#igt').textContent=title;
+ $('#igk').innerHTML=(kinds||[]).map(([k,l])=>`<button class="chip" data-igk="${k}" aria-pressed="${IGS.kind===k}">${l}</button>`).join('');$('#igk').hidden=!(kinds||[]).length;
+ $('#igx').innerHTML=extra||'';document.querySelectorAll('[data-igf]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.igf===IGS.fmt));open('ig');igDraw()}
+function openIg(id){const m=S.matches.find(x=>x.id===id);if(!m)return;const ks=[['match',played(m)?'Uitslag':'Aankondiging']];
+ if((m.opstelling||[]).slice(0,11).some(Boolean))ks.push(['lineup','Opstelling']);if(played(m)&&motmOf(m))ks.push(['motm','Man van de match']);
+ igOpen({kind:'match',id},'Instagram-post',ks.length>1?ks:null)}
+function openIgTop(t){const ms=tm(t).filter(m=>(m.doelpunten||[]).length),yms=[...new Set(ms.map(m=>(m.datum||'').slice(0,7)))].sort().reverse();
+ const cur=today().slice(0,7),ym=yms.includes(cur)?cur:yms[0]||cur;
+ igOpen({kind:'top',team:t,month:ym},'Topschutter van de maand',null,`<label>Maand<select id="igmonth">${(yms.length?yms:[cur]).map(x=>`<option value="${x}" ${x===ym?'selected':''}>${new Date(x+'-15T12:00').toLocaleDateString('nl-BE',{month:'long',year:'numeric'})}</option>`).join('')}</select></label>`)}
+function openIgJarig(pid){igOpen({kind:'jarig',pid},'Verjaardagspost')}
+function openWrapped(t,se){igOpen({kind:'wrapped',team:t,season:se||curS(),slide:0},`Seizoen-Wrapped · ${tname(t)}`,null,`<div class="igs"><button class="sm" data-igs="-1" aria-label="Vorige">‹</button><span id="igsn"></span><button class="sm" data-igs="1" aria-label="Volgende">›</button></div><p class="hint" style="margin:0">Download elke slide apart en post ze samen als carrousel of story.</p>`);wrapLbl()}
+const wrapLbl=()=>{const e=$('#igsn');if(e)e.textContent=`${IGS.slide+1}/${WRAP.length} · ${WRAP[IGS.slide]}`};
+const igName=()=>{const fm=IGS.fmt==='story'?'-story':'',sl=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ if(IGS.kind==='top')return `topschutter-${IGS.month}-${IGS.team}${fm}.png`;if(IGS.kind==='jarig')return `verjaardag-${sl(pname(IGS.pid))}${fm}.png`;
+ if(IGS.kind==='wrapped')return `wrapped-${IGS.season}-${IGS.team}-${IGS.slide+1}${fm}.png`;const m=S.matches.find(x=>x.id===IGS.id);
+ return `${IGS.kind==='lineup'?'opstelling':IGS.kind==='motm'?'man-van-de-match':played(m)?'uitslag':'wedstrijd'}-${m.datum}-${sl(m.tegenstander)}${fm}.png`};
+
+// ---------- Verjaardagen ----------
+const bday=p=>p.verjaardag||(/^\d{4}-(\d\d-\d\d)$/.exec(p.geboren||'')||[])[1]||'';
+const bdayTxt=md=>md?new Date('2000-'+md+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'long'}):'';
+function upcomingBdays(t,days){const now=new Date(),res2=[];S.players.filter(p=>t?inT(p,t):hasT(p)).forEach(p=>{const md=bday(p);if(!md)return;let d=new Date(now.getFullYear()+'-'+md+'T12:00');const t0=new Date(today()+'T12:00');if(d<t0)d.setFullYear(d.getFullYear()+1);const n=Math.round((d-t0)/864e5);if(n<=days)res2.push({p,n,md})});return res2.sort((a,b)=>a.n-b.n||String(a.p.naam).localeCompare(String(b.p.naam),'nl'))}
+function bdayBanner(t){const l=upcomingBdays(t,0);if(!l.length)return '';return `<div class="bdb">🎂 <span><b>Vandaag jarig:</b> ${l.map(x=>esc(x.p.naam)).join(', ')}! Een fijne verjaardag gewenst! 🎉</span>${isAdm()?l.map(x=>`<button class="sm" data-igjarig="${esc(x.p.id)}">Instagram${l.length>1?': '+esc(x.p.naam.split(' ')[0]):''}</button>`).join(''):''}</div>`}
+function bdaySoon(t){const l=upcomingBdays(t,30).filter(x=>x.n>0).slice(0,4);return l.length?`<p class="bds">🎂 Binnenkort jarig: ${l.map(x=>`<b>${esc(x.p.naam.split(' ')[0])}</b> (${x.n===1?'morgen':esc(bdayTxt(x.md))})`).join(', ')}</p>`:''}
+
+// ---------- Lidgeld (enkel beheerders) ----------
+let LGF='',LGS='';
+const lgSeason=()=>LGS||curS();
+const lgRow=(pid,se)=>(S.lidgeld||[]).find(x=>x.player_id===pid&&x.seizoen===se);
+const lgAmt=r=>r&&r.bedrag!=null?+r.bedrag:(S.club.lidgeld_bedrag!=null?+S.club.lidgeld_bedrag:null);
+const eur=n=>n==null||isNaN(n)?'–':'€ '+(+n).toLocaleString('nl-BE',{minimumFractionDigits:+n%1?2:0,maximumFractionDigits:2});
+function lidgeld(){if(!isAdm())return `<section class="hero"><div class="wrap"><h1>Lidgeld</h1><p>Deze pagina is alleen voor beheerders. Log in om verder te gaan.</p></div></section>`;
+ const se=lgSeason(),all=S.players.filter(hasT).sort((a,b)=>String(a.naam).localeCompare(String(b.naam),'nl'));
+ const rows=all.map(p=>({p,r:lgRow(p.id,se)})).map(x=>({...x,amt:lgAmt(x.r),ok:!!x.r?.betaald}));
+ const vis=rows.filter(x=>!LGF||(LGF==='open'?!x.ok:inT(x.p,LGF)));
+ const nOk=rows.filter(x=>x.ok).length,ont=rows.filter(x=>x.ok).reduce((a,x)=>a+(x.amt||0),0),openB=rows.filter(x=>!x.ok).reduce((a,x)=>a+(x.amt||0),0);
+ const seasons=[...new Set([curS(),...(S.lidgeld||[]).map(x=>x.seizoen)])].sort().reverse();
+ return `<section class="hero"><div class="wrap"><p class="kick">${esc(cname())} · alleen voor beheerders</p><h1 style="margin:0 0 10px">Lidgeld</h1>
+ <div class="spst lgst">${[[`${nOk}/${rows.length}`,'betaald'],[eur(ont),'ontvangen'],[eur(openB),'nog open'],[eur(S.club.lidgeld_bedrag),'standaardbedrag']].map(([n,l])=>`<div><span class="num">${n}</span><span>${l}</span></div>`).join('')}</div>
+ <p class="hint" style="color:inherit;opacity:.85">Standaardbedrag en rekeningnummer pas je aan via <button class="plink" data-k="club">Clubinfo</button>${S.club.rekening?' · Rekening: '+esc(S.club.rekening):''}</p></div></section>
+ <section class="s"><div class="wrap"><div class="top"><div class="chips">${[['','Iedereen'],...TEAMS.map(t=>[t,tname(t)]),['open','Nog niet betaald']].map(([k,l])=>`<button class="chip" data-lgf="${k}" aria-pressed="${LGF===k}">${esc(l)}</button>`).join('')}</div>
+ <div class="btns"><label class="lgse">Seizoen <select id="lgse">${seasons.map(s=>`<option ${s===se?'selected':''}>${s}</option>`).join('')}</select></label><button class="dark" data-lgwa>Herinnering via WhatsApp</button></div></div>
+ <ul class="lgl">${vis.map(({p,r,amt,ok})=>`<li class="${ok?'lgok':''}"><div><b>${esc(p.naam)}</b><span class="c">${p.team==='beide'?'Beide ploegen':esc(tname(p.team))}${isStaf(p)&&!p.positie?' · staf':''}${ok&&r?.betaald_op?' · betaald op '+esc(new Date(r.betaald_op+'T12:00').toLocaleDateString('nl-BE',{day:'numeric',month:'short'})):''}</span></div>
+ <input class="lgamt" type="number" inputmode="decimal" min="0" step="0.01" value="${amt??''}" placeholder="€" data-lgamt="${esc(p.id)}" aria-label="Bedrag voor ${esc(p.naam)}">
+ <button class="mb ${ok?'on mb-ja':''}" data-lgpay="${esc(p.id)}" aria-pressed="${ok}">${ok?'✓ Betaald':'Open'}</button></li>`).join('')||'<li class="c">Niemand in deze selectie.</li>'}</ul>
+ <p class="hint" style="margin-top:12px">Tik op "Open" als iemand betaald heeft. Een afwijkend bedrag (korting, half seizoen) vul je per speler in. Alleen beheerders zien deze pagina.</p></div></section>`}
+async function lgSave(pid,patch){const se=lgSeason(),r=lgRow(pid,se),row={id:pid+'-'+se,player_id:pid,seizoen:se,bedrag:r?r.bedrag:(S.club.lidgeld_bedrag??null),betaald:!!r?.betaald,betaald_op:r?.betaald_op||null,notitie:r?.notitie||null,...patch,bijgewerkt:new Date().toISOString()};
+ try{const{error}=await sb.from('lidgeld').upsert(row);if(error)throw error;await load('lidgeld');render()}catch(e){toast(failMsg(e))}}
+function lgWa(){const se=lgSeason(),open2=S.players.filter(hasT).filter(p=>!lgRow(p.id,se)?.betaald).filter(p=>!LGF||LGF==='open'||inT(p,LGF)).sort((a,b)=>String(a.naam).localeCompare(String(b.naam),'nl'));
+ const amt=S.club.lidgeld_bedrag;return `💶 Lidgeld seizoen ${se.replace('-','–')}${amt?` (${eur(amt)})`:''}\n${open2.length?`Nog niet ontvangen van:\n${open2.map(p=>'• '+p.naam).join('\n')}\n\n${S.club.rekening?`Graag overschrijven naar ${S.club.rekening} met vermelding "Lidgeld + je naam".`:'Graag zo snel mogelijk betalen.'} Bedankt! 🙏`:'Iedereen heeft betaald. Bedankt! 🙌'}`}
+
 async function igBlob(){return await new Promise(r=>$('#igc').toBlob(r,'image/png'))}
 
 function benchHTML(arr,always){const by=Object.fromEntries(S.players.map(p=>[p.id,p])),a=arr||[],b=a.slice(11,15).map(id=>by[id]).filter(Boolean),co=by[a[15]],af=by[a[16]];
@@ -865,7 +1013,7 @@ function statsHTML(t){const ms=tm(t),ps=tp(t).filter(p=>!isStaf(p)||p.positie);
  const rows=ps.map(p=>{let b=0,w=0,g=0;ms.forEach(m=>{const i=played(m)?(m.opstelling||[]).slice(0,15).indexOf(p.id):-1;if(i>-1)i<11?b++:w++;(m.doelpunten||[]).forEach(x=>{if(nn(x.naam)===nn(p.naam))g+=(+x.aantal||1)})});return{p,b,w,g,mm:motmCount(p.id,ms)}}).filter(r=>r.b+r.w+r.g+r.mm).sort((a,b2)=>(b2.b+b2.w)-(a.b+a.w)||b2.b-a.b||b2.g-a.g||String(a.p.naam).localeCompare(String(b2.p.naam),'nl'));
  const mm=rows.filter(r=>r.mm).sort((a,b2)=>b2.mm-a.mm||String(a.p.naam).localeCompare(String(b2.p.naam),'nl'));
  const withL=ms.filter(m=>played(m)&&(m.opstelling||[]).some(Boolean)).length;
- return `<section class="s"><div class="wrap"><div class="top"><h2>Spelers in actie</h2><span class="hint">${withL} ${withL===1?'wedstrijd':'wedstrijden'} met een ingevulde opstelling</span></div>
+ return `<section class="s"><div class="wrap"><div class="top"><div><h2>Spelers in actie</h2><span class="hint">${withL} ${withL===1?'wedstrijd':'wedstrijden'} met een ingevulde opstelling</span></div>${isAdm()?`<div class="btns"><button class="sm" data-igtop="${t}">📸 Topschutter van de maand</button><button class="sm" data-wrapped="${t}|${curS()}">🎬 Seizoen-Wrapped</button></div>`:''}</div>
  ${mm.length?`<div class="mmw"><h3 class="sub">⭐ Man van de match</h3><ol class="mmr">${mm.slice(0,5).map((r,i)=>`<li><span class="rk">${i+1}</span>${avHTML(r.p)}<b>${esc(r.p.naam)}</b><span class="mmn">${r.mm}×</span></li>`).join('')}</ol></div>`:''}
  ${rows.length?`<div class="ktw"><table class="ktab sttab"><thead><tr><th class="kt-t">Speler</th><th title="In de basis">Basis</th><th title="Als wisselspeler">Wissel</th><th>Totaal</th><th title="Doelpunten">Goals</th><th title="Man van de match">⭐</th></tr></thead><tbody>${rows.map((r,i)=>`<tr${i>=12?' class="more" hidden':''}><td class="kt-t"><button class="stp" data-prof="${esc(r.p.id)}">${esc(r.p.naam)}</button></td><td>${r.b}</td><td>${r.w}</td><td class="kpt">${r.b+r.w}</td><td>${r.g}</td><td>${r.mm||''}</td></tr>`).join('')}</tbody></table></div>${rows.length>12?`<button class="sm" style="margin-top:12px" data-morest>Toon alle ${rows.length} spelers</button>`:''}`:'<p class="empty">Nog geen opstellingen ingevuld. Vul ze in via "Bekijk opstelling" bij een wedstrijd.</p>'}
  <p class="hint" style="margin-top:10px">Spelers stemmen na elke wedstrijd voor de man van de match via hun persoonlijke link (tot 7 dagen na de wedstrijd).</p></div></section>`}
@@ -973,7 +1121,7 @@ function archief(){const cs=curS();
   const sc={};ms.forEach(m=>(m.doelpunten||[]).forEach(g=>{const n=String(g?.naam||'').trim();if(n){const k=nn(n);(sc[k]=sc[k]||{naam:n,g:0}).g+=(+g.aantal||1)}}));const top=Object.values(sc).sort((a,b)=>b.g-a.g).slice(0,3);
   return `<div class="sz"><h4>${logo(t)}${esc(tname(t))}</h4>${row&&row.positie?`<p class="szp"><span class="num">${esc(row.positie)}e</span><span>${esc(row.afdeling||'')}${row.punten!=null?`<br><b>${esc(row.punten)} punten</b>`:''}${s===cs?' <span class="c">(stand nu)</span>':''}</span></p>`:''}
   ${row&&row.gespeeld>=ms.length?`<p class="c">${row.gespeeld} gespeeld · ${row.w??'?'}W ${row.g??'?'}G ${row.v??'?'}V${row.dv!=null?` · ${row.dv}–${row.dt}`:''}</p>`:ms.length?`<p class="c">${ms.length} gespeeld · ${c.W}W ${c.G}G ${c.V}V · ${gv}–${gt}</p>`:''}
-  ${row&&row.topschutters&&(s!==cs||!top.length)?`<p class="c">⚽ ${(()=>{const l=parseTop(row.topschutters);return l.length?l.slice(0,5).map(x=>`${esc(x.naam)} (${x.g})`).join(', ')+(l.length>5?` <span>+${l.length-5}</span>`:''):esc(row.topschutters)})()}</p>`:top.length?`<p class="c">⚽ ${top.map(x=>`${esc(x.naam)} (${x.g})`).join(', ')}</p>`:''}${row&&row.notitie?`<p class="pre">${esc(row.notitie)}</p>`:''}${row?edBtn('seizoenen',row.id):''}</div>`};
+  ${row&&row.topschutters&&(s!==cs||!top.length)?`<p class="c">⚽ ${(()=>{const l=parseTop(row.topschutters);return l.length?l.slice(0,5).map(x=>`${esc(x.naam)} (${x.g})`).join(', ')+(l.length>5?` <span>+${l.length-5}</span>`:''):esc(row.topschutters)})()}</p>`:top.length?`<p class="c">⚽ ${top.map(x=>`${esc(x.naam)} (${x.g})`).join(', ')}</p>`:''}${row&&row.notitie?`<p class="pre">${esc(row.notitie)}</p>`:''}<div class="btns">${row?edBtn('seizoenen',row.id):''}${isAdm()?`<button class="sm" data-wrapped="${t}|${s}">🎬 Wrapped</button>`:''}</div></div>`};
  return `<section class="hero"><div class="wrap"><div class="top" style="margin-bottom:6px"><div><p class="kick">${esc(cname())}</p><h1 style="margin:0">Archief en clubrecords</h1></div><button class="add ed" data-new="seizoenen">+ Seizoen</button></div>
  <p style="max-width:60ch">Alle records, topschutters aller tijden en de eindstand van elk seizoen. Wedstrijden worden automatisch bewaard. De stand wordt elk seizoen vanzelf vastgelegd zodra een beheerder de site opent.</p>${note()}${msg()}</div></section>
  <section class="s"><div class="wrap"><h2 style="margin-bottom:18px">Clubrecords</h2><div class="two">${TEAMS.map(t=>{const r=records(t);return `<div><h3 class="th"><a href="#${HASH[t]}">${logo(t)}${esc(tname(t))}</a></h3>${r.length?`<dl class="recs">${r.map(([k,v])=>`<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`:'<p class="c">Nog geen uitslagen.</p>'}
@@ -1011,14 +1159,14 @@ function render(){
  const v=view(),c=isTeam(v)?S.teams[v]?.kleur:S.club.kleur;
  document.documentElement.style.setProperty('--acc',isColor(c)?c:isColor(S.club.kleur)?S.club.kleur:'#d71920');
  const ch=isTeam(v)?HASH[v]:v;
- const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...(S.matches.some(nf)?[['fotos',"Foto's"]]:[]),...TEAMS.map(t=>[HASH[t],tname(t)]),['archief','Archief'],['sponsor','Word sponsor'],...(myTok()?[['mijn','Mijn pagina']]:[])];
+ const links=[['home','Home'],['spelers','Spelers'],['kalender','Kalender'],['klassement','Klassement'],...(S.matches.some(nf)?[['fotos',"Foto's"]]:[]),...TEAMS.map(t=>[HASH[t],tname(t)]),['archief','Archief'],['sponsor','Word sponsor'],...(isAdm()?[['lidgeld','Lidgeld']]:[]),...(myTok()?[['mijn','Mijn pagina']]:[])];
  const lk=withLogo=>links.map(([h,l])=>{const t=TEAMS.find(x=>HASH[x]===h);return `<a href="#${h}" ${ch===h?'aria-current="page"':''}>${withLogo&&t?logo(t):''}${esc(l)}</a>`}).join('');
  $('#nav').innerHTML=lk(0);$('#menu').innerHTML=lk(1);
  $('#mcur').textContent=(links.find(x=>x[0]===ch)||links[0])[1];
  $('#crest').innerHTML=(isTeam(v)?[v]:TEAMS).map(t=>logo(t)).join('');
- document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn pagina':v==='fotos'?"Foto's":v==='archief'?'Archief':v==='sponsor'?'Word sponsor':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-meld>🔔 Meldingen</button> · <button class="plink" data-agenda>📅 In je agenda</button> · <button class="plink" data-join>Kom bij ons spelen</button> · <a class="plink" href="#sponsor">Word sponsor</a> · <button class="plink" data-open="priv">Privacy</button></p>`;
+ document.title=v==='home'?cname():(v==='spelers'?'Spelers':v==='kalender'?'Kalender':v==='klassement'?'Klassement':v==='mijn'?'Mijn pagina':v==='fotos'?"Foto's":v==='archief'?'Archief':v==='sponsor'?'Word sponsor':v==='lidgeld'?'Lidgeld':tname(v))+' · '+cname();$('#foot').innerHTML=`<div class="fl">${TEAMS.map(t=>logo(t)).join('')}</div>`+esc(S.club.voet||cname())+(socials()?`<div class="socs fs">${socials()}</div>`:'')+`<p class="fp"><button class="plink" data-meld>🔔 Meldingen</button> · <button class="plink" data-agenda>📅 In je agenda</button> · <button class="plink" data-join>Kom bij ons spelen</button> · <a class="plink" href="#sponsor">Word sponsor</a> · <button class="plink" data-open="priv">Privacy</button></p>`;
  {const pm=$('#privmail');if(pm)pm.textContent=S.club.email?' via '+S.club.email:'';}
- $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():v==='archief'?archief():v==='sponsor'?sponsorPage():team(v);
+ $('#app').innerHTML=v==='home'?home():v==='spelers'?spelers():v==='kalender'?kalender():v==='klassement'?klassement():v==='mijn'?mijn():v==='fotos'?fotos():v==='archief'?archief():v==='sponsor'?sponsorPage():v==='lidgeld'?lidgeld():team(v);
  if(lu&&$('#lu').classList.contains('open'))luPreview();
 }
 const menu=v=>{$('#menu').hidden=!v;$('#mbtn').setAttribute('aria-expanded',v)};
@@ -1046,6 +1194,14 @@ document.addEventListener('click',e=>{
  const cd=e.target.closest('[data-card]');if(cd&&edit)return openDlg('players',cd.dataset.card);if(cd&&!e.target.closest('button'))return openProf(cd.dataset.card);
  const pf2=e.target.closest('[data-prof]');if(pf2&&!edit&&!e.target.closest('button'))return openProf(pf2.dataset.prof);
  const ig=e.target.closest('[data-ig]');if(ig)return openIg(ig.dataset.ig);
+ const igk=e.target.closest('[data-igk]');if(igk){IGS.kind=igk.dataset.igk;document.querySelectorAll('[data-igk]').forEach(b=>b.setAttribute('aria-pressed',b===igk));return igDraw()}
+ const igs=e.target.closest('[data-igs]');if(igs){IGS.slide=(IGS.slide+ +igs.dataset.igs+WRAP.length)%WRAP.length;wrapLbl();return igDraw()}
+ const igt2=e.target.closest('[data-igtop]');if(igt2)return openIgTop(igt2.dataset.igtop);
+ const igw=e.target.closest('[data-wrapped]');if(igw){const[t,se]=igw.dataset.wrapped.split('|');return openWrapped(t,se)}
+ const igj=e.target.closest('[data-igjarig]');if(igj)return openIgJarig(igj.dataset.igjarig);
+ const lgf=e.target.closest('[data-lgf]');if(lgf){LGF=lgf.dataset.lgf;return render()}
+ const lgp=e.target.closest('[data-lgpay]');if(lgp){const r=lgRow(lgp.dataset.lgpay,lgSeason()),ok=!r?.betaald;return lgSave(lgp.dataset.lgpay,{betaald:ok,betaald_op:ok?today():null})}
+ if(e.target.closest('[data-lgwa]'))return waShare(lgWa());
  const igf=e.target.closest('[data-igf]');if(igf){IGS.fmt=igf.dataset.igf;document.querySelectorAll('[data-igf]').forEach(b=>b.setAttribute('aria-pressed',b===igf));return igDraw()}
  if(e.target.closest('#igdl')){igBlob().then(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=igName();document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},2000)});return}
  if(e.target.closest('#igshare')){igBlob().then(b=>navigator.share({files:[new File([b],igName(),{type:'image/png'})]}).catch(()=>{}));return}
@@ -1204,7 +1360,7 @@ render();
 h?.ready?h.ready(start):start(h?.data);
 
 const CFG=window.CONFIG||{},TB=['club','teams','players','matches','news','events','sponsors','sync_status','schorsingen','motm_uitslag','seizoenen','sponsorpakketten'];let sb=null,admin=false,session=null;
-async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(['sponsors','sync_status','schorsingen','beschikbaarheid','motm_uitslag','seizoenen','aanmeldingen','sponsorpakketten'].includes(t)){S[t]=[];return}throw error}
+async function load(t){const src=t==='players'&&!admin?'players_public':t;let{data,error}=await sb.from(src).select('*');if(error&&src==='players_public')({data,error}=await sb.from('players').select('*'));if(error){if(['sponsors','sync_status','schorsingen','beschikbaarheid','motm_uitslag','seizoenen','aanmeldingen','sponsorpakketten','lidgeld'].includes(t)){S[t]=[];return}throw error}
  if(t==='club')S.club=data[0]||{};else if(t==='teams')S.teams=Object.fromEntries(data.map(r=>[r.id,r]));else S[t]=data;}
 const clean=o=>{const r={};for(const[k,v]of Object.entries(o))r[k]=v===undefined?null:v;delete r.id;return r};
 const mkdb=()=>({doc:path=>{const[t,id0]=path.split('/'),id=t==='club'?1:id0;
@@ -1214,7 +1370,7 @@ const mkassets=()=>({upload:async blob=>{const p=newId()+(blob.type==='image/png
 async function checkAdmin(){
  session=(await sb.auth.getSession()).data.session;admin=false;
  if(session){const{data}=await sb.from('admins').select('email').eq('email',String(session.user.email||'').toLowerCase());admin=!!data?.length;if(!admin)toast('Dit account heeft geen beheerrechten.')}
- db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);try{await load('players');if(admin){await Promise.all([load('beschikbaarheid'),load('aanmeldingen')]);seasonSnap()}else{S.beschikbaarheid=[];S.aanmeldingen=[]}render()}catch(e){}
+ db=admin?mkdb():null;assets=admin?mkassets():null;document.body.classList.toggle('admin',admin);try{await load('players');if(admin){await Promise.all([load('beschikbaarheid'),load('aanmeldingen'),load('lidgeld')]);seasonSnap()}else{S.beschikbaarheid=[];S.aanmeldingen=[];S.lidgeld=[]}render()}catch(e){}
  $('#login').textContent=session?'Uitloggen':'Inloggen';if(!admin&&edit)setEdit(false);
 }
 $('#login').addEventListener('click',async()=>{if(!sb)return;if(session){await sb.auth.signOut();await checkAdmin();toast('Uitgelogd')}else{$('#aerr').textContent='';open('auth');setTimeout(()=>$('#ae').focus(),30)}});
