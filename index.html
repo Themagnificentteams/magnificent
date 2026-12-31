@@ -513,18 +513,26 @@ const edBtn=(k,id)=>`<button class="sm ed" data-k="${k}" data-id="${esc(id)}">Be
 const ini=n=>{const w=String(n||'').trim().split(/\s+/).filter(Boolean);return ((w[0]||'?').charAt(0)+(w.length>1?w[w.length-1].charAt(0):'')).toUpperCase()};
 const avHTML=p=>`<div class="av">${p.foto?`<img src="${esc(src(p.foto))}" alt="" loading="lazy">`:esc(ini(p.naam))}</div>`;
 
+// Korte naam voor op het veld: voornaam, met beginletter van de familienaam als er meerdere spelers met die voornaam zijn
+const fnm=n=>String(n||'').trim().split(/\s+/)[0]||'',lnm=n=>{const w=String(n||'').trim().split(/\s+/);return w.length>1?w[w.length-1]:''};
+function plabel(p){const n=String(p?.naam||'').trim(),f=fnm(n);if(!f)return '';const same=S.players.filter(q=>q.id!==p.id&&nn(fnm(q.naam))===nn(f));if(!same.length)return f;
+ const li=lnm(n).charAt(0).toUpperCase(),lab=li?`${f} ${li}.`:f;return same.some(q=>nn(`${fnm(q.naam)} ${lnm(q.naam).charAt(0)}`)===nn(`${f} ${li}`))?n:lab}
 function svgAv(p,x,y,r,pre,i){
  let g=`<circle cx="${x}" cy="${y}" r="${r}" fill="var(--acc)"/>`;
  if(p.foto)g+=`<clipPath id="${pre}${i}"><circle cx="${x}" cy="${y}" r="${r}"/></clipPath><image href="${esc(src(p.foto))}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" preserveAspectRatio="xMidYMid slice" clip-path="url(#${pre}${i})"/>`;
  else g+=`<text x="${x}" y="${y+6}" text-anchor="middle" fill="#fff" font-family="Barlow Condensed" font-weight="800" font-size="18">${esc(p.nummer)}</text>`;
  g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#fff" stroke-width="2.5"/>`;
  if(p.foto&&has(p.nummer))g+=`<circle cx="${x+r*.78}" cy="${y-r*.78}" r="9" fill="#fff"/><text x="${x+r*.78}" y="${y-r*.78+4}" text-anchor="middle" fill="#14201a" font-family="Barlow Condensed" font-weight="800" font-size="12">${esc(p.nummer)}</text>`;
- return g+`<text x="${x}" y="${y+r+15}" text-anchor="middle" fill="#fff" font-family="Barlow" font-weight="600" font-size="12">${esc(short(p.naam))}</text>`;
+ const lb=plabel(p);return g+`<text x="${x}" y="${y+r+15}" text-anchor="middle" fill="#fff" font-family="Barlow" font-weight="600" font-size="${lb.length>11?10.5:12}">${esc(lb)}</text>`;
 }
-function pitch(arr,pre,form){const F=fOk(form);
+function pitch(arr,pre,form,showB){const F=fOk(form),a0=arr||[],benchP=a0.slice(11,15),st=[a0[15],a0[16]],hasB=showB||benchP.some(Boolean)||st.some(Boolean),HH=hasB?572:460;
  const by=Object.fromEntries(S.players.map(p=>[p.id,p]));
- let g=`<svg viewBox="0 0 320 460" role="img" aria-label="Opstelling ${F}"><rect width="320" height="460" rx="12" fill="#1d6a3a"/>${[0,1,2,3,4,5,6,7,8].map(i=>i%2?`<rect y="${i*51.1}" width="320" height="51.1" fill="#ffffff0d"/>`:'').join('')}<g fill="none" stroke="#ffffff90" stroke-width="2"><rect x="6" y="6" width="308" height="448" rx="4"/><line x1="6" y1="230" x2="314" y2="230"/><circle cx="160" cy="230" r="40"/><rect x="80" y="6" width="160" height="64"/><rect x="80" y="390" width="160" height="64"/><rect x="125" y="6" width="70" height="24"/><rect x="125" y="430" width="70" height="24"/></g><text x="300" y="448" text-anchor="end" fill="#ffffffb0" font-family="Barlow Condensed" font-weight="700" font-size="16">${F}</text>`;
+ let g=`<svg viewBox="0 0 320 ${HH}" role="img" aria-label="Opstelling ${F}">${hasB?`<rect y="452" width="320" height="120" rx="12" fill="#0b2414"/>`:''}<rect width="320" height="460" rx="12" fill="#1d6a3a"/>${[0,1,2,3,4,5,6,7,8].map(i=>i%2?`<rect y="${i*51.1}" width="320" height="51.1" fill="#ffffff0d"/>`:'').join('')}<g fill="none" stroke="#ffffff90" stroke-width="2"><rect x="6" y="6" width="308" height="448" rx="4"/><line x1="6" y1="230" x2="314" y2="230"/><circle cx="160" cy="230" r="40"/><rect x="80" y="6" width="160" height="64"/><rect x="80" y="390" width="160" height="64"/><rect x="125" y="6" width="70" height="24"/><rect x="125" y="430" width="70" height="24"/></g><text x="300" y="448" text-anchor="end" fill="#ffffffb0" font-family="Barlow Condensed" font-weight="700" font-size="16">${F}</text>`;
  formXY(F).forEach(([x,y],i)=>{const p=by[(arr||[])[i]];g+=p?svgAv(p,x,y,20,pre,i):`<circle cx="${x}" cy="${y}" r="20" fill="#ffffff14" stroke="#ffffff80" stroke-width="2" stroke-dasharray="4 4"/>`});
+ if(hasB){g+=`<text x="12" y="480" fill="#ffffffb0" font-family="Barlow Condensed" font-weight="700" font-size="13" letter-spacing=".5">WISSELS</text>`;
+  [50,123,196,269].forEach((x,j)=>{const p=by[benchP[j]];g+=p?svgAv(p,x+12,512,16,pre,'b'+j):`<circle cx="${x+12}" cy="512" r="16" fill="#ffffff10" stroke="#ffffff55" stroke-width="1.5" stroke-dasharray="3 4"/>`});
+  const co=by[st[0]],af=by[st[1]],stt=[co&&'Coach: '+co.naam,af&&'Afgevaardigde: '+af.naam].filter(Boolean).join('  ·  ');
+  g+=`<text x="160" y="560" text-anchor="middle" fill="#ffffffd0" font-family="Barlow" font-weight="600" font-size="${stt.length>48?10:11.5}">${esc(stt||(showB?'Nog geen coach of afgevaardigde':''))}</text>`}
  return g+'</svg>';
 }
 const grow=(n,a)=>`<div class="gr"><input class="gn" list="dlp" value="${esc(n)}" placeholder="Naam speler" aria-label="Naam doelpuntenmaker"><input class="ga" type="number" min="1" inputmode="numeric" value="${esc(a||1)}" aria-label="Aantal doelpunten"><button type="button" class="sm" data-delgoal aria-label="Verwijderen">×</button></div>`;
@@ -648,7 +656,7 @@ function team(t){
  return `<section class="hero"><div class="wrap">${liveBanner(t)}</div><div class="wrap tg"><div><div class="tt1">${logo(t,'big')}<div><p class="kick">${esc(cname())}</p><h1>${esc(tname(t))}</h1></div></div>
  ${board(last,'Laatste uitslag')}
  ${bdayBanner(t)}<div class="hbt">${meldBtn()}<button class="sm" data-agenda>📅 In je agenda</button></div><div class="next">${next?`<div>Volgende wedstrijd · ${esc(fmt(next.datum))}${next.tijd?' · '+esc(next.tijd):''}</div><b>${esc(sides(next)[0])} – ${esc(sides(next)[1])}</b>`:'<div>Geen komende wedstrijden gepland.</div>'}</div>${kLine(t)}${bdaySoon(t)}${note()}${msg()}</div>
- <div class="pw">${pitch(feat?.opstelling,'h',feat?.formatie)}${withL(feat)?benchHTML(feat.opstelling):''}${sponsorBar()}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
+ <div class="pw">${pitch(withL(feat)?feat.opstelling:[],'h',feat?.formatie)}${sponsorBar()}<div class="cap"><span>${feat?`Opstelling tegen ${esc(feat.tegenstander)} · ${esc(fmt(feat.datum))}${withL(feat)?'':' · nog niet ingevuld'}`:'Nog geen wedstrijden'}</span>${feat?`<button class="wb" data-lu="${esc(feat.id)}">Bekijk opstelling</button>`:''}</div></div></div></section>
  <section class="s"><div class="wrap"><div class="top"><h2>Spelers <span style="color:var(--mute);font-size:.6em">${ps.length}</span></h2><div class="btns"><button class="add ed" data-new="players">+ Speler</button><button class="dark ed" data-open="imp">Spelers importeren</button><button class="dark ed" data-open="bulk">Foto's in bulk</button></div></div>
  ${groups.length?groups.map(([p,l])=>`<h3 class="pos">${p==='staf'?'Staf':p?PL[p]:'Zonder positie'}</h3><div class="grid">${l.map(x=>`<div class="pc" data-prof="${esc(x.id)}">${avHTML(x)}<div>${isStaf(x)||warnB(x)?`<span class="rbs rbi">${warnB(x)}${rolB(x)}</span>`:''}<span class="nr">${esc(x.nummer)}</span>${pAge(x)!==null?` <span class="ag">${has(x.nummer)?'· ':''}${pAge(x)} jaar</span>`:''}<h3>${esc(x.naam)}</h3><p>${esc(x.over)}</p>${edBtn('players',x.id)}</div></div>`).join('')}</div>`).join(''):'<p class="empty">Nog geen spelers. Zet Bewerken aan om spelers toe te voegen of een lijst te importeren.</p>'}
  </div></section>
@@ -900,7 +908,7 @@ async function igLineup(c,m,W,H){const story=H>1350,y0=story?260:0,ar=m.opstelli
  c.strokeRect(W/2-90*s,fy,180*s,60*s);c.strokeRect(W/2-90*s,fy+fh-60*s,180*s,60*s);
  const FXY=formXY(m.formatie);for(let i=0;i<11;i++){const p=pById(ar[i]),[x,y]=FXY[i],cx=fx+x*s,cy=fy+y*s,dd=story?120:92;
   if(!p){c.setLineDash([8,8]);c.strokeStyle='rgba(255,255,255,.5)';c.beginPath();c.arc(cx,cy,dd/2,0,Math.PI*2);c.stroke();c.setLineDash([]);continue}
-  await igPlayer(c,p,cx,cy,dd,'#fff');c.textAlign='center';c.font=`800 ${story?34:28}px ${IGBC}`;const nm=short(p.naam).toUpperCase(),tw=c.measureText(nm).width+18;
+  await igPlayer(c,p,cx,cy,dd,'#fff');c.textAlign='center';c.font=`800 ${story?34:28}px ${IGBC}`;const nm=plabel(p).toUpperCase(),tw=c.measureText(nm).width+18;
   c.fillStyle='rgba(0,0,0,.6)';c.beginPath();c.roundRect(cx-tw/2,cy+dd/2+6,tw,story?42:36,8);c.fill();c.fillStyle='#fff';c.fillText(nm,cx,cy+dd/2+(story?38:32))}
  const bank=ar.slice(11,15).map(pById).filter(Boolean).map(p=>p.naam),co=pById(ar[15]),af=pById(ar[16]);let ty=fy+fh+(story?70:52);
  c.textAlign='center';c.fillStyle='#fff';c.font=`600 ${story?34:28}px ${IGBA}`;
@@ -1439,8 +1447,8 @@ function openLu(id,draft){
 }
 function luPreview(){
  if(!lu)return;const by=Object.fromEntries(S.players.map(p=>[p.id,p]));
- $('#lupitch').innerHTML=pitch(lu.draft,'l',lu.form);
- $('#lubank').innerHTML=benchHTML(lu.draft,true)+sponsorBar()+`<p class="hint" style="margin:6px 0 0">${lu.draft.slice(0,15).filter(Boolean).length}/15 spelers geselecteerd</p>`;
+ $('#lupitch').innerHTML=pitch(lu.draft,'l',lu.form,true);
+ $('#lubank').innerHTML=sponsorBar()+`<p class="hint" style="margin:6px 0 0">${lu.draft.slice(0,15).filter(Boolean).length}/15 spelers geselecteerd</p>`;
 }
 $('#lusel').addEventListener('change',e=>{
  if(e.target.id==='luform'&&lu){lu.form=fOk(e.target.value);const m=S.matches.find(x=>x.id===lu.id);$('#lusel').querySelectorAll('select[data-slot]').forEach((sl,i)=>{const lab=sl.closest('label');if(lab&&lab.firstChild&&lab.firstChild.nodeType===3)lab.firstChild.nodeValue=formSlots(lu.form)[+sl.dataset.slot]});$('#luh').textContent=$('#luh').textContent.replace(/\d-\d(-\d)*(-\d)?/,lu.form);return luPreview()}
